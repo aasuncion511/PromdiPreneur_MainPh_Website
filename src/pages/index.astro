@@ -335,12 +335,7 @@ const h2 = '!text-[#004C25] font-heading text-3xl md:text-[2.25rem] font-extrabo
           </div>
         </li>
         <li class="flex flex-col overflow-hidden rounded-[14px] border border-[#E3E6DF] bg-white">
-          <TrackedLink
-            dest="socri"
-            placement="home_work"
-            class="block no-underline"
-            ariaLabel="Socri Private Resort website (socriresort.com)"
-          >
+          <TrackedLink dest="socri" placement="home_work" class="block no-underline">
             <div class="border-b border-[#E3E6DF] bg-[#eef0ea] px-3 py-2 flex items-center gap-2" aria-hidden="true">
               <span class="w-2.5 h-2.5 rounded-full bg-[#c9d0c6]"></span>
               <span class="w-2.5 h-2.5 rounded-full bg-[#c9d0c6]"></span>
@@ -426,7 +421,12 @@ const h2 = '!text-[#004C25] font-heading text-3xl md:text-[2.25rem] font-extrabo
         <TrackedLink dest="payroll" placement="home_diy" class="btn bg-white !px-5">PromdiPreneur Payroll →</TrackedLink
         >
         <TrackedLink dest="kits" placement="home_diy" class="btn bg-white !px-5">Cleaning Business Kits →</TrackedLink>
-        <a href={getPermalink(EBOOK.route)} class="btn bg-white !px-5">Free Business Opening Checklist →</a>
+        <a
+          href={getPermalink(EBOOK.route)}
+          data-track="ebook_cta_click"
+          data-placement="home_diy"
+          class="btn bg-white !px-5">Free Business Opening Checklist →</a
+        >
       </div>
     </div>
   </section>

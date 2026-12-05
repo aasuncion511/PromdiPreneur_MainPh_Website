@@ -27,8 +27,9 @@ const clear = () =>
 const read = (d) => readdirSync(join(data, d)).map((f) => JSON.parse(readFileSync(join(data, d, f), 'utf8')));
 const PAGES = [
   '/',
-  '/services',
-  '/work',
+  '/salesassist',
+  '/business-improvement',
+  '/our-work',
   '/products',
   '/about',
   '/resources',
@@ -143,15 +144,23 @@ const consent = (page, v) => page.evaluate((v) => localStorage.setItem('pp-analy
     .locator('nav[aria-label=Main] a')
     .evaluateAll((as) => as.map((a) => `${a.textContent.trim()}=${a.getAttribute('href')}`));
   check(
-    'nav (v2): Solutions, Results, Pricing, Store → homepage anchors',
+    'nav (Website v2): Get Customers, Improve Operations, All Services, Our Work, Tools, About',
     JSON.stringify(navLinks) ===
-      JSON.stringify(['Solutions=/#solutions', 'Results=/#results', 'Pricing=/#pricing', 'Store=/#store'])
+      JSON.stringify([
+        'Get Customers=/salesassist',
+        'Improve Operations=/business-improvement',
+        'All Services=/#services',
+        'Our Work=/our-work',
+        'Tools=/products',
+        'About=/about',
+      ]),
+    JSON.stringify(navLinks)
   );
   check(
-    'nav: header CTA "Start My Discovery" → /go/dst_discovery, same tab',
-    (await page.locator('header a[data-placement=header]').getAttribute('href')) === '/go/dst_discovery' &&
+    'nav: header CTA "Book a Free Call" → BOOKING_URL (/contact), same tab',
+    (await page.locator('header a[data-placement=header]').getAttribute('href')) === '/contact' &&
       (await page.locator('header a[data-placement=header]').getAttribute('target')) === null &&
-      (await page.locator('header a[data-placement=header]').innerText()).includes('Start My Discovery')
+      (await page.locator('header a[data-placement=header]').innerText()).includes('Book a')
   );
 
   // Brand + content rules on the rendered homepage
@@ -162,49 +171,51 @@ const consent = (page, v) => page.evaluate((v) => localStorage.setItem('pp-analy
       !/\bBASA\b|Solutions Architect/i.test(body)
   );
   check(
-    'home: v2 hero (H1, Discovery CTA → /discovery, Messenger → m.me)',
+    'home (Website v2): hero H1, Messenger → m.me, Book a call → /contact',
     (await page.locator('h1').innerText()).includes('Kulang ka sa sistema.') &&
-      (await page
-        .locator('section a[data-placement=hero]', { hasText: 'Start My Free Business Discovery' })
-        .getAttribute('href')) === '/go/dst_discovery' &&
-      (await page.locator('a[data-dest=messenger][data-placement=hero]').getAttribute('href')) === '/go/dst_messenger'
+      (await page.locator('a[data-dest=messenger][data-placement=hero]').getAttribute('href')) ===
+        '/go/dst_messenger' &&
+      (await page.locator('a[data-placement=hero][href="/contact"]').count()) === 1
   );
   check(
-    'home: pricing shows 5 packages with exact §3.9 prices; GROW marked most popular; cost box says Metro Manila',
-    JSON.stringify(
-      await page.locator('#pricing ul > li').evaluateAll((lis) => lis.map((l) => l.innerText.replace(/\s+/g, ' ')))
-    ).match(
-      /₱2,800.*₱7,500.*₱3,500.*₱15,000.*₱3,500.*₱15,000.*MOST POPULAR.*₱8,000.*₱25,000.*from ₱10,000.*from ₱35,000/
-    ) !== null && (await page.locator('#pricing').innerText()).includes('sa Metro Manila?')
+    'home: 8 problem tiles; no PSGS pricing, cost box, FAQ or Business Check link while it names old packages',
+    (await page.locator('a[data-event=problem_tile_click]').count()) === 8 &&
+      (await page.locator('#pricing').count()) === 0 &&
+      (await page.locator('#faq').count()) === 0 &&
+      !/₱(?!1,950)\d/.test(body) &&
+      !(await page.content()).includes('/go/dst_discovery')
+  );
+  check(
+    'home: All Services menu (#services) has two pillars of chips and no prices',
+    (await page.locator('#services h3').count()) === 2 && !/₱/.test(await page.locator('#services').innerText())
   );
   check(
     'home: DIY strip → payroll, kits (tracked outbound) and the free ebook page',
-    (await page.locator('#store a[data-dest=payroll]').getAttribute('href')) === '/go/dst_payroll' &&
-      (await page.locator('#store a[data-dest=kits]').getAttribute('href')) === '/go/dst_cleaning_kits' &&
-      (await page.locator('#store a[data-track=ebook_cta_click]').getAttribute('href')) === '/resources/free-ebook'
+    (await page.locator('#tools a[data-dest=payroll]').getAttribute('href')) === '/go/dst_payroll' &&
+      (await page.locator('#tools a[data-dest=kits]').getAttribute('href')) === '/go/dst_cleaning_kits' &&
+      (await page.locator('#tools a[data-track=ebook_cta_click]').getAttribute('href')) === '/resources/free-ebook'
   );
   check(
-    'home: founder (LinkedIn/Facebook/portfolio tracked), 9 native FAQ items, final CTA → /discovery + m.me + contact',
-    (await page.locator('#about a[data-dest=linkedin]').getAttribute('href')) === '/go/dst_linkedin_allan' &&
-      (await page.locator('#faq details > summary').count()) === 9 &&
-      (await page
-        .locator('#book a[data-placement=home_final]', { hasText: 'Start My Free Business Discovery' })
-        .getAttribute('href')) === '/go/dst_discovery' &&
-      (await page.locator('#book a[data-dest=messenger]').getAttribute('href')) === '/go/dst_messenger' &&
-      (await page.locator('#book a', { hasText: 'Business Systems Diagnostic' }).getAttribute('href')) === '/diagnostic'
+    'home: Our Work (Socri via /go/dst_socri), founder quote, final CTA → m.me + /contact',
+    (await page.locator('#work a[data-dest=socri]').getAttribute('href')) === '/go/dst_socri' &&
+      (await page.locator('#about blockquote').innerText()).includes('Hindi ako nagbebenta ng software') &&
+      (await page.locator('#start a[data-dest=messenger]').getAttribute('href')) === '/go/dst_messenger' &&
+      (await page.locator('#start a[data-placement=home_final][href="/contact"]').count()) === 1
   );
   check(
-    'footer: no "Cagayan de Oro" (Allan), tagline line, Privacy + Terms kept, About + Free Ebook still reachable',
+    'footer (Website v2): full company name + slogan, admin@ only, service links, Privacy + Terms',
     await page
       .locator('footer')
       .evaluate(
         (f) =>
           !f.innerText.includes('Cagayan de Oro') &&
-          f.innerText.includes('From Diskarte to Systems.') &&
+          f.innerText.includes('PromdiPreneur Business & AI Solutions') &&
+          f.innerText.includes('Smarter Systems. Better Business.') &&
+          !f.innerText.includes('allan@') &&
           !!f.querySelector('a[href="/privacy"]') &&
           !!f.querySelector('a[href="/terms"]') &&
-          !!f.querySelector('a[href="/about"]') &&
-          !!f.querySelector('a[href="/resources/free-ebook"]')
+          !!f.querySelector('a[href="/salesassist"]') &&
+          !!f.querySelector('a[href="/business-improvement"]')
       )
   );
   check(
@@ -277,36 +288,20 @@ const consent = (page, v) => page.evaluate((v) => localStorage.setItem('pp-analy
       JSON.stringify(e)
     );
   }
-  await page.goto(BASE + '/work');
-  const cs = await page.$$eval('a[data-event=case_study_click]', (as) => as.map((a) => a.href));
+  await page.goto(BASE + '/our-work');
   check(
-    `link: all ${cs.length} case-study links point at real portfolio work pages`,
-    cs.length >= 5 && cs.every((h) => h.startsWith('https://portfolio.promdipreneur.com/work/'))
+    'our-work: 11 projects with status badges; portfolio button tracked via /go/',
+    (await page.locator('main ul > li h2').count()) === 11 &&
+      (await page.locator('main a[data-dest=portfolio]').getAttribute('href')) === '/go/dst_portfolio'
   );
-  const [pop] = await Promise.all([
-    ctx.waitForEvent('page'),
-    page.locator('a[data-event=case_study_click]').first().click(),
-  ]);
-  await pop.close();
-  check(
-    'analytics: case_study_click fired',
-    (await events(page)).some((x) => x[0] === 'case_study_click')
-  );
-  // Addendum 1: "Start My Discovery" and Messenger clicks are separate events (navigation blocked so the log survives).
+  // Website v2: Messenger clicks and Book-a-call clicks are separate events (navigation blocked so the log survives).
   await page.goto(BASE + '/');
   await page.evaluate(() => window.addEventListener('click', (e) => e.preventDefault()));
-  await page.locator('section a[data-placement=hero]', { hasText: 'Start My Free Business Discovery' }).click();
-  await page.locator('header a[data-placement=header]').click();
   await page.locator('a[data-dest=messenger][data-placement=hero]').click();
   {
     const ev = await events(page);
-    const d = ev.filter((x) => x[0] === 'discovery_start_click').map((x) => x[1].placement);
     const m = ev.filter((x) => x[0] === 'contact_messenger_click').map((x) => x[1].placement);
-    check(
-      'analytics: discovery_start_click (hero, header) and contact_messenger_click (hero) are separate events',
-      JSON.stringify(d) === '["hero","header"]' && JSON.stringify(m) === '["hero"]',
-      JSON.stringify(ev)
-    );
+    check('analytics: contact_messenger_click (hero) fires once', JSON.stringify(m) === '["hero"]', JSON.stringify(ev));
   }
   check(
     'links: legacy flyer and international booking widget not linked anywhere',
@@ -475,10 +470,10 @@ for (const [label, q, txt] of [
     (await page.locator('a[href$=".pdf"], a[download]').count()) === 0
   );
   check(
-    'ebook: secondary CTA → What We Do',
+    'ebook: secondary CTA → All Services menu on Home',
     (await page
       .locator('a', { hasText: 'Explore What PromdiPreneur Can Build for My Business' })
-      .getAttribute('href')) === '/services'
+      .getAttribute('href')) === '/#services'
   );
   await page.screenshot({ path: join(out, 'ebook-mobile.png'), fullPage: false });
   const api = await fetch(`${BASE}/api/guide-request`, {
@@ -508,7 +503,9 @@ for (const [label, q, txt] of [
   );
   for (const [from, to] of [
     ['/free-guide', '/resources/free-ebook'],
-    ['/our-work', '/work'],
+    ['/work', '/our-work'],
+    ['/services', '/#services'],
+    ['/growth-services', '/salesassist#services'],
   ]) {
     const r = await fetch(BASE + from, { redirect: 'manual' });
     check(
@@ -565,15 +562,17 @@ for (const [label, q, txt] of [
   );
   await page.locator('#pp-menu-toggle').click();
   check(
-    'mobile menu: opens with aria-expanded, lists Solutions/Results/Pricing/Store + Discovery CTA',
+    'mobile menu: opens with aria-expanded, lists v2 links + Book a call CTA',
     (await page.locator('#pp-menu-toggle').getAttribute('aria-expanded')) === 'true' &&
-      (await page.locator('#pp-mobile-nav a', { hasText: 'Pricing' }).isVisible()) &&
-      (await page.locator('#pp-mobile-nav a[data-placement=mobile_nav]').getAttribute('href')) === '/go/dst_discovery'
+      (await page.locator('#pp-mobile-nav a', { hasText: 'Improve Operations' }).isVisible()) &&
+      (await page.locator('#pp-mobile-nav a[data-placement=mobile_nav][href="/contact"]').count()) === 1
   );
   check(
-    'mobile: sticky Messenger button visible on phones → m.me (tracked sticky_mobile)',
-    (await page.locator('a[data-placement=sticky_mobile]').isVisible()) &&
-      (await page.locator('a[data-placement=sticky_mobile]').getAttribute('href')) === '/go/dst_messenger'
+    'mobile: sticky bar on phones: Message us → m.me + Book a call → /contact',
+    (await page.locator('a[data-dest=messenger][data-placement=sticky_mobile]').isVisible()) &&
+      (await page.locator('a[data-dest=messenger][data-placement=sticky_mobile]').getAttribute('href')) ===
+        '/go/dst_messenger' &&
+      (await page.locator('a[data-placement=sticky_mobile][href="/contact"]').isVisible())
   );
   await page.screenshot({ path: join(out, 'mobile-menu-open.png') });
   await page.keyboard.press('Escape');
@@ -633,8 +632,9 @@ for (const [label, q, txt] of [
   await consent(p, 'denied');
   for (const path of [
     '/',
-    '/services',
-    '/work',
+    '/salesassist',
+    '/business-improvement',
+    '/our-work',
     '/products',
     '/about',
     '/resources/free-ebook',
