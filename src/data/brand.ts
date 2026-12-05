@@ -28,6 +28,13 @@ export const BRAND = {
  */
 export const BOOKING_URL = '/contact';
 
+/**
+ * Website v2 §5/§6: link the free 5-minute Business Check only once its results no longer name the old
+ * START/SELL/BOOK/GROW/PRO packages (separate PR on the Discovery site). Until then this stays false and the
+ * "not sure where to start" links go to /contact instead.
+ */
+export const BUSINESS_CHECK_LIVE = false;
+
 /** Website v2 CTA labels. */
 export const CTA_V2 = {
   book: 'Book a Free Call',
@@ -89,7 +96,8 @@ export type DestinationId =
   | 'messenger'
   | 'email'
   | 'discoveryBooking'
-  | 'discovery';
+  | 'discovery'
+  | 'socri';
 
 export interface Destination {
   url: string | null;
@@ -219,6 +227,17 @@ export const DESTINATIONS: Record<DestinationId, Destination> = {
     status: 'verified',
     verifiedAt: '2026-11-01',
     note: 'URL supplied by Allan. Move to a promdipreneur.com address later by changing it here only.',
+  },
+  socri: {
+    // Website v2 §5 (Allan, 2026-12-05): the live client site, linked from the Our Work cards.
+    goId: 'dst_socri',
+    url: 'https://socriresort.com/',
+    label: 'Socri Private Resort website',
+    event: 'outbound_socri_click',
+    kind: 'site',
+    forwardUtm: false,
+    status: 'verified',
+    verifiedAt: '2026-11-30',
   },
 };
 
