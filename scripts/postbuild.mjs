@@ -78,6 +78,8 @@ writeFileSync(
   new URL('_redirects', dist),
   [
     '/our-work  /work  301',
+    // Website v2 decision 2 (Allan, 2026-12-05): SalesAssist and Growth Services are one page.
+    '/growth-services  /salesassist#services  301',
     '/free-guide  /resources/free-ebook  301',
     '/free-guide/thank-you  /resources/free-ebook/thank-you  301',
     // Addendum 1: "Discovery" is now the online questionnaire; the 30-min session with Allan is the Diagnostic.

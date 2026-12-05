@@ -1,0 +1,231 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/PageLayout.astro';
+import TrackedLink from '~/components/promdi/TrackedLink.astro';
+import { CTA_V2 } from '~/data/brand';
+import { CONTENT_MIX_LINE, SALESASSIST_PLANS } from '~/data/pricing';
+import { SERVICE_MENU } from '~/data/serviceMenu';
+
+// Website v2 §5 "Get Customers" (Allan, 2026-12-05). SalesAssist + Growth Services on one page;
+// /growth-services 301s to /salesassist#services (scripts/postbuild.mjs). Prices come only from src/data/pricing.ts.
+const metadata = {
+  title: 'SalesAssist | Get Customers | PromdiPreneur',
+  ignoreTitleTemplate: true,
+  description:
+    'Stop losing customers in the chat. Fast Messenger replies, every lead tracked, no customer forgotten. SalesAssist plans and one-time growth services for Filipino businesses.',
+};
+
+const PAINS = [
+  { t: '“Seen,” walang reply', d: 'Customers buy from whoever answers first.' },
+  { t: 'Same questions, every day', d: '“HM?” “Available pa?” “Saan location?”' },
+  { t: 'Leads lost in the chat', d: 'No list of who is still waiting.' },
+  { t: 'No follow-up', d: 'Interested customers go quiet and are never contacted again.' },
+];
+
+// Copy v1.1 FAQ. The lock-in / minimum-term question stays hidden (Website v2 decision 4).
+const FAQS = [
+  {
+    q: 'Will a bot replace my staff?',
+    a: 'No. It handles the repeat questions and captures the lead. Your team takes over whenever a real person is needed.',
+  },
+  {
+    q: 'Do I need GoHighLevel or other software?',
+    a: 'No. Lite uses your own Google Sheets. Grow includes the CRM. We set everything up.',
+  },
+  {
+    q: 'Can I upgrade later?',
+    a: 'Yes. Most businesses start with Lite and move to Grow once quotations and follow-ups need a system.',
+  },
+];
+
+const customers = SERVICE_MENU.find((m) => m.id === 'customers')!;
+const wrap = 'max-w-[1200px] mx-auto px-4 sm:px-6';
+const h2 = '!text-[#004C25] font-heading text-3xl md:text-[2.25rem] font-extrabold leading-tight';
+const eyebrow = 'font-heading text-[13px] font-semibold uppercase tracking-[0.08em] text-[#754000]';
+---
+
+<Layout metadata={metadata}>
+  <!-- Hero -->
+  <section class="bg-[#F7F7F3]">
+    <div class={`${wrap} pt-12 pb-12 md:pt-16 md:pb-16 grid lg:grid-cols-[1.1fr_.9fr] gap-10 lg:gap-12 items-center`}>
+      <div class="flex flex-col gap-5">
+        <p class={eyebrow}>SalesAssist + Growth Services</p>
+        <h1 class="!text-[#004C25] text-[2.4rem] sm:text-5xl font-extrabold leading-[1.1]">
+          Stop losing customers in the chat.
+        </h1>
+        <p class="text-lg md:text-xl leading-relaxed text-[#3f5047] max-w-xl">
+          Fast replies, every lead tracked, no customer forgotten. For businesses that sell through Facebook and
+          Messenger.
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <TrackedLink dest="messenger" placement="sa_hero" class="btn-bright text-lg !px-6"
+            >{CTA_V2.growthCheck}</TrackedLink
+          >
+          <a href="#plans" class="pp-text-link font-bold inline-flex min-h-[44px] items-center">See plans →</a>
+        </div>
+      </div>
+      <!-- Coded Messenger mock, labelled Example (not a real customer chat) -->
+      <div class="flex justify-center">
+        <div
+          role="img"
+          aria-label="Example Messenger conversation: a customer asks about sofa cleaning and the lead is saved"
+          class="w-[min(340px,100%)] rounded-3xl border border-[#E3E6DF] bg-white p-5 flex flex-col gap-2.5 text-sm shadow-[0_10px_30px_rgba(0,40,20,0.10)]"
+        >
+          <div class="flex items-center gap-2.5 border-b border-[#eef0ea] pb-2.5" aria-hidden="true">
+            <span class="w-8 h-8 rounded-full bg-[#004C25]"></span>
+            <span class="font-semibold text-[#14231a]">Your Business</span>
+            <span class="ml-auto rounded-full border border-[#E3E6DF] px-2 py-0.5 text-xs text-[#4f5f55]">Example</span>
+          </div>
+          <div class="self-end max-w-[230px] rounded-[14px] bg-[#e8f0ea] px-3 py-2 text-[#14231a]" aria-hidden="true">
+            Hi! HM po sofa cleaning? Available pa this Sat?
+          </div>
+          <div
+            class="self-start max-w-[250px] rounded-[14px] border border-[#E3E6DF] bg-[#F7F7F3] px-3 py-2 text-[#14231a]"
+            aria-hidden="true"
+          >
+            Hello! Yes po, Saturday slots are open. What size is your sofa?
+          </div>
+          <div class="flex flex-wrap gap-1.5" aria-hidden="true">
+            {
+              ['2-seater', '3-seater', 'L-shape'].map((c) => (
+                <span class="rounded-full border border-[#004C25] px-2.5 py-1 text-[13px] text-[#004C25]">{c}</span>
+              ))
+            }
+          </div>
+          <div class="mt-1.5 rounded-[10px] bg-[#F7F7F3] px-3 py-2.5 text-[13px] text-[#3f5047]" aria-hidden="true">
+            Lead saved to tracker · Owner notified
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Four pain cards -->
+  <section class="bg-[#F7F7F3]">
+    <div class={`${wrap} pb-16`}>
+      <ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        {
+          PAINS.map((p) => (
+            <li class="rounded-xl border border-[#E3E6DF] bg-white p-5 flex flex-col gap-1.5">
+              <span class="font-heading font-bold text-[16px] text-[#14231a]">{p.t}</span>
+              <span class="text-[14px] leading-relaxed text-[#4f5f55]">{p.d}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- Plans (#plans): the only place on this page with prices -->
+  <section id="plans" class="scroll-mt-24 bg-white border-y border-[#E3E6DF]">
+    <div class={`${wrap} py-16 md:py-[72px] flex flex-col gap-8`}>
+      <div>
+        <h2 class={h2}>SalesAssist plans</h2>
+        <p class="mt-2 text-lg text-[#4f5f55]">Monthly. We set it up, keep it running and adjust it with you.</p>
+      </div>
+      <ul class="grid md:grid-cols-3 gap-5">
+        {
+          SALESASSIST_PLANS.map((pl) => (
+            <li
+              class:list={[
+                'rounded-2xl bg-white p-6 md:p-7 flex flex-col gap-3',
+                pl.highlight ? 'border-2 border-[#004C25]' : 'border border-[#E3E6DF]',
+              ]}
+            >
+              <span class="font-heading text-[12px] font-semibold uppercase tracking-[0.08em] text-[#754000]">
+                {pl.tag}
+              </span>
+              <span class="font-heading text-2xl font-bold text-[#14231a]">{pl.name}</span>
+              <span class="font-heading text-[1.9rem] font-extrabold text-[#004C25]">{pl.price}</span>
+              <span class="text-[15px] text-[#4f5f55]">{pl.forWho}</span>
+              <ul class="flex flex-col gap-2 text-[15px] text-[#14231a]">
+                {pl.items.map((it) => (
+                  <li class="flex gap-2">
+                    <Icon name="tabler:check" class="w-5 h-5 shrink-0 text-[#0B7339]" aria-hidden="true" />
+                    {it}
+                  </li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="text-[15px] text-[#14231a]"><strong>{CONTENT_MIX_LINE}</strong></p>
+      <p class="text-[13px] leading-relaxed text-[#4f5f55]">
+        SMS, calls, premium AI usage and ad spend are not included unless budgeted. Websites, calendars and ads are
+        scoped separately. No plan guarantees a number of sales.
+      </p>
+    </div>
+  </section>
+
+  <!-- One-time services (#services), from the shared service list -->
+  <section id="services" class="scroll-mt-24 bg-[#F7F7F3]">
+    <div class={`${wrap} py-16 md:py-[72px] flex flex-col gap-7`}>
+      <div>
+        <h2 class={h2}>Or start with one service.</h2>
+        <p class="mt-2 text-lg text-[#4f5f55]">One-time setups, quoted in writing after your free Growth Check.</p>
+      </div>
+      <ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {
+          customers.groups.map((g, i) => (
+            <li
+              id={g.id}
+              class="scroll-mt-24 rounded-[14px] border border-[#E3E6DF] bg-white p-6 flex flex-col gap-2.5"
+            >
+              <span class="font-heading text-sm font-bold text-[#754000]">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="!text-[#14231a] font-heading text-xl font-bold">{g.title}</h3>
+              <ul class="list-disc pl-5 text-[15px] leading-[1.8] text-[#3f5047]">
+                {g.items.map((it) => (
+                  <li>{it}</li>
+                ))}
+              </ul>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="text-[13px] text-[#4f5f55]">
+        Listings, ad approvals and rankings depend on each platform and are never guaranteed.
+      </p>
+    </div>
+  </section>
+
+  <!-- Growth Check band -->
+  <section id="check" class="bg-[#F7F7F3]">
+    <div class={`${wrap} pb-16`}>
+      <div
+        class="rounded-[20px] bg-[#004C25] text-white px-6 py-10 md:px-10 md:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+      >
+        <div class="flex flex-col gap-2.5 max-w-2xl">
+          <h2 class="!text-white font-heading text-3xl font-extrabold">Free Growth Check, 10 to 15 minutes.</h2>
+          <p class="text-[16px] leading-relaxed text-[#d6eadc]">
+            We look at how customers find and reach you, then recommend one first step. No logins, no edits, no
+            commitment.
+          </p>
+        </div>
+        <TrackedLink dest="messenger" placement="sa_check" class="btn-bright text-lg !px-6 gap-2.5 shrink-0">
+          <Icon name="tabler:brand-messenger" class="w-5 h-5" aria-hidden="true" />
+          {CTA_V2.messenger}
+        </TrackedLink>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ (Copy v1.1; lock-in question hidden) -->
+  <section class="bg-[#F7F7F3]">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 pb-20">
+      <h2 class={h2}>Questions</h2>
+      <div class="mt-6 flex flex-col gap-2.5">
+        {
+          FAQS.map((f) => (
+            <details class="rounded-[10px] border border-[#E3E6DF] bg-white px-5 py-1">
+              <summary class="cursor-pointer min-h-[48px] flex items-center font-heading font-semibold text-[16px] text-[#14231a]">
+                {f.q}
+              </summary>
+              <p class="pb-4 text-[15px] leading-relaxed text-[#3f5047]">{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</Layout>

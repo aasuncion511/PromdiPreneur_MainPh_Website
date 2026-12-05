@@ -94,3 +94,51 @@ export const SALESASSIST = {
 
 /** Every ₱ amount the built site is allowed to contain (see scripts/check-brand.mjs). */
 export const APPROVED_PRICES = ['₱1,950', '₱3,500', '₱3,000', '₱6,500'] as const;
+
+/** SalesAssist plan cards on /salesassist#plans (bullets from Playbook v1.3, as in the Website v2 design). */
+export const SALESASSIST_PLANS = [
+  {
+    id: 'lite',
+    tag: 'Start here',
+    name: SALESASSIST.lite.name,
+    price: `${SALESASSIST.lite.monthly}${SALESASSIST.period}`,
+    forWho: 'Owner or one staff answers the Facebook Page.',
+    items: [
+      'One Messenger FAQ and inquiry flow',
+      'Up to 15 approved FAQs',
+      'Leads saved to your own Google Sheet',
+      'Owner alerts and human takeover',
+    ],
+    highlight: false,
+  },
+  {
+    id: 'grow',
+    tag: 'For businesses that quote',
+    name: SALESASSIST.grow.name,
+    price: `${SALESASSIST.grow.monthly}${SALESASSIST.period}`,
+    forWho: 'Contractors, caterers, rentals, trading and suppliers.',
+    items: [
+      'Up to 25 FAQs and lead qualification',
+      'Basic quotes, up to 10 items',
+      'CRM with one sales pipeline and reminders',
+      '6 Facebook feed posts monthly',
+    ],
+    highlight: true,
+  },
+  {
+    id: 'custom',
+    tag: 'For growing teams',
+    name: 'SalesAssist Custom',
+    price: 'Quoted in writing',
+    forWho: 'Branches, several teams or multi-step orders.',
+    items: [
+      'Booking and payment workflows',
+      'Job and order tracking',
+      'Multi-team systems',
+      'Written milestones for every build',
+    ],
+    highlight: false,
+  },
+] as const;
+
+export const CONTENT_MIX_LINE = `Add-on: Content Mix ${SALESASSIST.contentMix.monthly}/month · 2 reels, 2 stories, 4 feed posts. Grow + Content Mix = ${SALESASSIST.growPlusContent.monthly}/month.`;
