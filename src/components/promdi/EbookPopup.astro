@@ -1,0 +1,249 @@
+---
+import { Image } from 'astro:assets';
+import cover from '~/assets/images/ebook/business-opening-checklist-ph-cover.webp';
+import { EBOOK, FEATURES } from '~/data/brand';
+import { getPermalink } from '~/utils/permalinks';
+
+// Website v2.1 (Allan, 2026-12-05): free ebook pop-up, 2 fields (first name + email), same pipeline as the ebook
+// page (/api/guide-request → GHL tag "LM | Ebook" → GHL workflow emails the PDF link).
+// Rules: never on first load. Opens after 45 s, at 60% scroll, or on desktop exit intent; once per 7 days;
+// never on booking, contact, ebook or thank-you pages. Shown only when FEATURES.ebookLive is true, so nobody signs
+// up while delivery is off. Preview review: add ?popup=1 to any page to open it immediately.
+const path = Astro.url.pathname;
+const excluded = /^\/(diagnostic|contact|resources\/free-ebook|thank-you)/.test(path);
+const live = FEATURES.ebookLive;
+---
+
+{
+  !excluded && (
+    <div
+      id="pp-ebook-pop"
+      class="pp-pop fixed inset-0 z-50 hidden items-end sm:items-center justify-center bg-black/50 p-0 sm:p-4"
+      data-live={live ? '1' : '0'}
+      data-thanks={getPermalink(`${EBOOK.route}/thank-you`)}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="pp-pop-title"
+        class="relative w-full sm:max-w-[640px] max-h-[92dvh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl grid sm:grid-cols-[200px_1fr]"
+      >
+        <button
+          type="button"
+          data-pop-close
+          class="absolute right-2 top-2 z-10 grid place-items-center w-11 h-11 rounded-full text-[#14231a] hover:bg-black/5"
+          aria-label="Close"
+        >
+          <svg
+            aria-hidden="true"
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+          >
+            <path d="M6 6l12 12M18 6L6 18" />
+          </svg>
+        </button>
+        <div class="hidden sm:flex items-center justify-center bg-[#004C25] p-5 rounded-l-3xl">
+          <Image
+            src={cover}
+            alt=""
+            widths={[320]}
+            sizes="160px"
+            class="w-40 h-auto rounded-md shadow-lg"
+            loading="lazy"
+          />
+        </div>
+        <form id="pp-pop-form" class="flex flex-col gap-3.5 p-6 sm:p-7" novalidate>
+          <p class="font-heading text-[12px] font-semibold uppercase tracking-[0.08em] text-[#754000]">Free guide</p>
+          <h2 id="pp-pop-title" class="!text-[#004C25] font-heading text-2xl font-extrabold leading-tight pr-8">
+            {EBOOK.title}
+          </h2>
+          <p class="text-[15px] text-[#3f5047]">
+            109 practical checks to plan, open and run your business. Free, sent to your email.
+          </p>
+          {!live && (
+            <p class="rounded-lg bg-[#fff6e5] border border-[#ecd3a3] px-3 py-2 text-[13px] text-[#4d3300]">
+              Preview only: delivery is switched off, so nothing will be sent yet.
+            </p>
+          )}
+          <div>
+            <label for="pop-firstName" class="pp-label">
+              First name
+            </label>
+            <input
+              id="pop-firstName"
+              name="firstName"
+              class="pp-field"
+              autocomplete="given-name"
+              maxlength="80"
+              required
+            />
+          </div>
+          <div>
+            <label for="pop-email" class="pp-label">
+              Email
+            </label>
+            <input
+              id="pop-email"
+              name="email"
+              type="email"
+              inputmode="email"
+              class="pp-field"
+              autocomplete="email"
+              maxlength="254"
+              required
+            />
+          </div>
+          <label class="flex items-start gap-3 text-sm text-[#3f5047] min-h-[44px]">
+            <input name="marketingConsent" type="checkbox" class="w-5 h-5 mt-0.5 accent-[#004C25] shrink-0" />
+            <span>Also send me practical tips now and then. I can unsubscribe anytime.</span>
+          </label>
+          <div class="absolute -left-[10000px] w-px h-px overflow-hidden" aria-hidden="true">
+            <label>
+              Leave this empty <input type="text" name="pp_extra_info" tabindex="-1" autocomplete="off" />
+            </label>
+          </div>
+          <p id="pp-pop-err" class="hidden text-sm font-medium text-[#a3261b]" role="alert" />
+          <button type="submit" class="btn-bright w-full text-lg">
+            Send me the free guide
+          </button>
+          <p class="text-xs text-[#4f5f55]">
+            We use your details to email you the guide. See our{' '}
+            <a href={getPermalink('/privacy')} class="underline">
+              Privacy Policy
+            </a>
+            .
+          </p>
+        </form>
+      </div>
+    </div>
+  )
+}
+
+<script>
+  const pop = document.getElementById('pp-ebook-pop');
+  if (pop) {
+    const KEY = 'pp-pop-seen';
+    const WEEK = 7 * 24 * 3600 * 1000;
+    const forced = new URLSearchParams(location.search).get('popup') === '1';
+    const live = pop.dataset.live === '1';
+    const seenRecently = () => {
+      try {
+        return Date.now() - Number(localStorage.getItem(KEY) || 0) < WEEK;
+      } catch {
+        return false;
+      }
+    };
+    const markSeen = () => {
+      try {
+        localStorage.setItem(KEY, String(Date.now()));
+      } catch {
+        /* private mode: show again next visit */
+      }
+    };
+    let opened = false;
+    let lastFocus: Element | null = null;
+    const open = () => {
+      if (opened) return;
+      opened = true;
+      markSeen();
+      lastFocus = document.activeElement;
+      pop.classList.remove('hidden');
+      pop.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+      (pop.querySelector('#pop-firstName') as HTMLElement | null)?.focus();
+      window.ppTrack?.('ebook_popup_open');
+    };
+    const close = () => {
+      pop.classList.add('hidden');
+      pop.classList.remove('flex');
+      document.body.classList.remove('overflow-hidden');
+      (lastFocus as HTMLElement | null)?.focus?.();
+    };
+    pop.querySelectorAll('[data-pop-close]').forEach((b) => b.addEventListener('click', close));
+    pop.addEventListener('click', (e) => {
+      if (e.target === pop) close();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !pop.classList.contains('hidden')) close();
+    });
+
+    if (forced) open();
+    else if (live && !seenRecently()) {
+      const timer = window.setTimeout(open, 45000);
+      const onScroll = () => {
+        const h = document.documentElement.scrollHeight - window.innerHeight;
+        if (h > 0 && window.scrollY / h >= 0.6) {
+          window.removeEventListener('scroll', onScroll);
+          window.clearTimeout(timer);
+          open();
+        }
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      document.addEventListener('mouseout', (e) => {
+        if (!e.relatedTarget && e.clientY <= 0 && window.innerWidth >= 1024) open();
+      });
+    }
+
+    const form = document.getElementById('pp-pop-form') as HTMLFormElement;
+    const err = document.getElementById('pp-pop-err')!;
+    const button = form.querySelector('button[type=submit]') as HTMLButtonElement;
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    let sending = false;
+    const fail = (m: string) => {
+      err.textContent = m;
+      err.classList.remove('hidden');
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (sending) return;
+      const fd = new FormData(form);
+      const data = {
+        firstName: String(fd.get('firstName') || '').trim(),
+        email: String(fd.get('email') || '').trim(),
+        marketingConsent: fd.get('marketingConsent') === 'on',
+        pp_extra_info: String(fd.get('pp_extra_info') || ''),
+        source: window.ppAttribution?.() ?? {},
+      };
+      if (!data.firstName) return fail('Please tell us your first name.');
+      if (!EMAIL_RE.test(data.email)) return fail('Please enter a valid email so we can send your guide.');
+      err.classList.add('hidden');
+      sending = true;
+      button.disabled = true;
+      button.textContent = 'Sending…';
+      try {
+        const res = await fetch('/api/guide-request', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data),
+        });
+        const body = await res.json().catch(() => ({}));
+        if (res.ok && body.ok === true) {
+          window.ppTrack?.('ebook_form_success', { placement: 'popup' });
+          try {
+            sessionStorage.setItem('pp-ebook-ok', '1');
+          } catch {
+            /* thank-you page still confirms the email */
+          }
+          location.assign(pop.dataset.thanks!);
+          return;
+        }
+        fail(
+          res.status === 503
+            ? 'The free guide isn’t available yet. Please try again soon, or email admin@promdipreneur.com.'
+            : 'Your request was not sent. Please try again, or email admin@promdipreneur.com.'
+        );
+      } catch {
+        fail('We couldn’t reach our server. Please check your connection and try again.');
+      } finally {
+        sending = false;
+        button.disabled = false;
+        button.textContent = 'Send me the free guide';
+      }
+    });
+  }
+</script>

@@ -77,6 +77,16 @@ test('ebook: validation (business type must be from the list)', async () => {
   if (!r.body.ok) assert.deepEqual(Object.keys(r.body.fields!).sort(), ['businessType', 'email']);
 });
 
+test('ebook: pop-up (2 fields) works without business type, stored as "Not given"', async () => {
+  const { d, sent } = deps();
+  const noType: Record<string, unknown> = { ...good };
+  delete noType.businessType;
+  const r = await handleGuideRequest(noType, '1.1.1.1', d);
+  assert.equal(r.status, 200);
+  assert.equal(sent.length, 1);
+  assert.equal(sent[0].fields!.business_type, 'Not given');
+});
+
 test('ebook: GHL failure is reported as failure, never success', async () => {
   const { d } = deps({
     upsert: async () => {

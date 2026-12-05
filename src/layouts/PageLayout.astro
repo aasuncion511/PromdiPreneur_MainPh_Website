@@ -2,6 +2,7 @@
 import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/promdi/Header.astro';
 import Footer from '~/components/promdi/Footer.astro';
+import EbookPopup from '~/components/promdi/EbookPopup.astro';
 import TrackedLink from '~/components/promdi/TrackedLink.astro';
 import { Icon } from 'astro-icon/components';
 import { BOOKING_URL, CTA_V2 } from '~/data/brand';
@@ -39,6 +40,7 @@ const meta: MetaData = preview ? { ...metadata, robots: { index: false, follow: 
     <slot />
   </main>
   <Footer />
+  <EbookPopup />
   {
     showSticky && (
       <>

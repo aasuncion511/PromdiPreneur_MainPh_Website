@@ -28,6 +28,8 @@ export const BUSINESS_TYPES = [
 ] as const;
 
 export const EBOOK_TAG = 'LM | Ebook';
+/** Stored as business_type when the visitor used the 2-field pop-up. */
+export const NOT_GIVEN = 'Not given';
 export const LEAD_MAGNET_NAME = 'The Business Opening Checklist PH';
 /** Bump when the consent wording on the form changes (stored with each contact). */
 export const CONSENT_VERSION = 'ebook-form-v1';
@@ -54,10 +56,13 @@ export function validateGuide(
   const errors: GuideErrors = {};
   const firstName = clean(r.firstName, 80);
   const email = clean(r.email, 254).toLowerCase();
-  const businessType = clean(r.businessType, 60);
+  // Website v2.1 pop-up (Allan, 2026-12-05): business type is optional. Missing → "Not given"; a value that is not
+  // one of the listed types is still rejected.
+  const givenType = clean(r.businessType, 60);
+  const businessType = givenType || NOT_GIVEN;
   if (!firstName) errors.firstName = 'Please tell us your first name.';
   if (!email || !EMAIL_RE.test(email)) errors.email = 'Please enter a valid email so we can send your guide.';
-  if (!(BUSINESS_TYPES as readonly string[]).includes(businessType))
+  if (givenType && !(BUSINESS_TYPES as readonly string[]).includes(givenType))
     errors.businessType = 'Please choose your business type.';
   if (Object.keys(errors).length) return { ok: false, errors };
   // Marketing consent is optional and must be an explicit `true`; anything else is "no".
