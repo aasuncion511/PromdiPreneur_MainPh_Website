@@ -112,6 +112,19 @@ export async function handleInquiry(raw: unknown, ip: string, userAgent: string,
         return 'failed' as const;
       }
     );
+    if (crmStatus === 'failed') {
+      // Tell admin so the lead can be added to GHL by hand. No visitor data beyond the record id.
+      const text = `Inquiry ${id} was emailed to you, but adding it to GoHighLevel failed.\n\nGHL said: ${crmError}\n\nAdd this contact to GHL by hand (tag: website-inquiry).`;
+      await deps.mailer
+        .send({
+          to: deps.notifyTo,
+          subject: `[PromdiPreneur] GHL sync failed: ${id}`,
+          text,
+          html: `<p>${escapeHtml(text).replace(/\n/g, '<br>')}</p>`,
+          replyTo: deps.notifyTo,
+        })
+        .catch(() => {});
+    }
     if (crmStatus === 'synced') console.log(`[inquiry ${id}] GHL sync ok`);
   }
   await deps.store.put({ ...record, status: 'notified', crmStatus, crmError }).catch(() => {});
