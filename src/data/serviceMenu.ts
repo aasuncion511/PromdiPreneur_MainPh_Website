@@ -29,14 +29,14 @@ export const SERVICE_MENU: ServicePillar[] = [
       {
         id: 'get-found',
         title: 'Get found',
-        items: ['Google Business Profile', 'Facebook & Instagram page setup', 'Waze & Apple Maps'],
+        items: ['Business website', 'Google Business Profile', 'Facebook & Instagram page setup', 'Waze & Apple Maps'],
       },
       {
         id: 'get-inquiries',
         title: 'Get more inquiries',
         items: [
           'SalesAssist Messenger replies',
-          'One-page website & inquiry form',
+          'Landing page & inquiry form',
           'Local ads campaign launch',
           'Monthly social media content',
         ],
