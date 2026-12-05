@@ -78,3 +78,19 @@ export const COST_BARS = [
 
 export const COST_FOOTNOTE =
   'Estimate per rep: Metro Manila minimum wage of ₱755/day (Sept 2026) × 26 days, plus employer SSS, PhilHealth, Pag-IBIG and 13th-month pay ≈ ₱24,000/mo. Experienced reps usually earn more. Setup fee and usage charges are separate.';
+
+/**
+ * Website v2 (Allan, 2026-12-05): the ONLY prices the public site may show. SalesAssist + Content Mix,
+ * approved in SalesAssist + Growth Master Playbook v1.3. Everything else on the site says "Quoted in writing".
+ * scripts/check-brand.mjs fails the build if any other ₱ amount appears in the built site.
+ */
+export const SALESASSIST = {
+  lite: { name: 'SalesAssist Lite', monthly: '₱1,950' },
+  grow: { name: 'SalesAssist Grow', monthly: '₱3,500' },
+  contentMix: { name: 'Content Mix', monthly: '₱3,000' },
+  growPlusContent: { name: 'Grow + Content Mix', monthly: '₱6,500' },
+  period: '/mo',
+} as const;
+
+/** Every ₱ amount the built site is allowed to contain (see scripts/check-brand.mjs). */
+export const APPROVED_PRICES = ['₱1,950', '₱3,500', '₱3,000', '₱6,500'] as const;

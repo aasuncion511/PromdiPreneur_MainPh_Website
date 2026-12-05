@@ -10,14 +10,14 @@ const isActive = (href?: string) =>
   !!href && (trimSlash(href) === '' ? current === '/' : current.startsWith(`/${trimSlash(href)}`));
 ---
 
-<header id="site-header" class="sticky top-0 z-40 bg-white border-b border-[#e3e8e4]">
+<header id="site-header" class="sticky top-0 z-40 bg-white border-b border-[#E3E6DF]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 lg:h-[72px] flex items-center gap-2 sm:gap-3">
     <a href={getPermalink('/')} class="flex items-center min-h-[48px] shrink-0">
       <Logo height={40} />
     </a>
 
-    <nav aria-label="Main" class="hidden lg:block ml-auto">
-      <ul class="flex items-center gap-2 font-heading font-semibold text-[0.95rem] text-primary">
+    <nav aria-label="Main" class="hidden xl:block ml-auto">
+      <ul class="flex items-center gap-1 font-heading font-semibold text-[0.92rem] text-primary">
         {
           headerData.links.map((l) =>
             'links' in l && l.links ? (
@@ -67,19 +67,19 @@ const isActive = (href?: string) =>
       </ul>
     </nav>
 
-    <TrackedLink
-      dest="discovery"
-      placement="header"
-      sameTab
-      class="btn-primary ml-auto lg:ml-3 !py-2.5 !px-3.5 sm:!px-5 text-[0.8rem] sm:text-sm whitespace-nowrap"
+    <a
+      href={headerData.cta.href}
+      data-event="book_call_click"
+      data-placement="header"
+      class="btn-bright ml-auto xl:ml-3 !py-2.5 !px-3.5 sm:!px-5 text-[0.8rem] sm:text-sm whitespace-nowrap"
     >
-      {headerData.cta.short}
-    </TrackedLink>
+      <span class="sm:hidden">{headerData.cta.short}</span><span class="hidden sm:inline">{headerData.cta.text}</span>
+    </a>
 
     <button
       type="button"
       id="pp-menu-toggle"
-      class="lg:hidden inline-grid place-items-center w-12 h-12 rounded-xl border border-black/10 bg-white text-primary"
+      class="xl:hidden inline-grid place-items-center w-12 h-12 rounded-xl border border-black/10 bg-white text-primary"
       aria-expanded="false"
       aria-controls="pp-mobile-nav"
     >
@@ -89,7 +89,7 @@ const isActive = (href?: string) =>
     </button>
   </div>
 
-  <div id="pp-mobile-nav" class="lg:hidden border-t border-black/5 bg-white" hidden>
+  <div id="pp-mobile-nav" class="xl:hidden border-t border-black/5 bg-white" hidden>
     <nav aria-label="Mobile" class="max-w-7xl mx-auto px-4 sm:px-6 pb-6 max-h-[calc(100dvh-64px)] overflow-y-auto">
       <ul class="font-heading font-semibold text-lg text-primary">
         {
@@ -112,9 +112,13 @@ const isActive = (href?: string) =>
           )
         }
       </ul>
-      <TrackedLink dest="discovery" placement="mobile_nav" sameTab class="btn-primary w-full mt-5"
-        >{headerData.cta.text}</TrackedLink
+      <a
+        href={headerData.cta.href}
+        data-event="book_call_click"
+        data-placement="mobile_nav"
+        class="btn-bright w-full mt-5">{headerData.cta.text}</a
       >
+      <TrackedLink dest="messenger" placement="mobile_nav" class="btn w-full mt-3">Message us on Messenger</TrackedLink>
     </nav>
   </div>
 </header>

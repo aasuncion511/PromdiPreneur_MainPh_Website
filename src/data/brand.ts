@@ -5,6 +5,10 @@
 
 export const BRAND = {
   name: 'PromdiPreneur',
+  // Website v2 (Allan, 2026-12-05): full company name for footers/About; legal names inside /privacy and /terms stay.
+  fullName: 'PromdiPreneur Business & AI Solutions',
+  // Website v2 tagline. "From diskarte to systems." stays as the store line.
+  slogan: 'Smarter Systems. Better Business.',
   role: 'Business Systems & Automation Implementer',
   tagline: 'FROM DISKARTE TO SYSTEMS.',
   principle: ['Business first', 'Systems second', 'Technology third'],
@@ -15,6 +19,24 @@ export const BRAND = {
   email: 'admin@promdipreneur.com',
   location: 'Cagayan de Oro, Philippines',
   founder: 'Allan',
+} as const;
+
+/**
+ * Website v2 decision 3 (Allan, 2026-12-05): every "Book a free call" button reads this ONE value.
+ * Today it goes to /contact. To switch to the PH booking calendar later, change only this line
+ * (e.g. to '/go/dst_diagnostic_booking').
+ */
+export const BOOKING_URL = '/contact';
+
+/** Website v2 CTA labels. */
+export const CTA_V2 = {
+  book: 'Book a Free Call',
+  bookLong: 'Book a free 30-min call',
+  bookShort: 'Book a call',
+  messenger: 'Message us on Messenger',
+  messengerShort: 'Message us',
+  assessment: 'Book a free assessment call',
+  growthCheck: 'Get a Free Growth Check',
 } as const;
 
 export const CTA = {

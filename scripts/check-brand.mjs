@@ -19,7 +19,13 @@ const RULES = [
 // the source of truth is src/data/pricing.ts, and in the build only <section id="pricing"> may show ₱ amounts.
 const PRICE_SOURCE = join('src', 'data', 'pricing.ts');
 const stripPricing = (f, text) =>
-  f.endsWith('.html') ? text.replace(/<section\b[^>]*\bid="?pricing"?[^>]*>[\s\S]*?<\/section>/, '') : text;
+  f.endsWith('.html')
+    ? text
+        .replace(/<section\b[^>]*\bid="?pricing"?[^>]*>[\s\S]*?<\/section>/, '')
+        // Website v2: approved SalesAssist prices may show in #plans and in elements marked data-price-ok.
+        .replace(/<section\b[^>]*\bid="?plans"?[^>]*>[\s\S]*?<\/section>/, '')
+        .replace(/<([a-z]+)\b[^>]*\bdata-price-ok\b[^>]*>[\s\S]*?<\/\1>/g, '')
+    : text;
 const TEXT = new Set(['.html', '.js', '.css', '.txt', '.xml', '.astro', '.ts', '.md', '.mjs']);
 const walk = (d) =>
   readdirSync(d).flatMap((f) => {
@@ -49,6 +55,21 @@ for (const dir of ['dist', 'src']) {
 }
 
 const pages = walk(join(root, 'dist')).filter((f) => f.endsWith('.html'));
+
+// Website v2 (Allan, 2026-12-05): outside the legacy #pricing section, the built site may only show the four
+// approved SalesAssist amounts (src/data/pricing.ts → APPROVED_PRICES). Any other ₱ amount fails.
+const APPROVED = new Set(['₱1,950', '₱3,500', '₱3,000', '₱6,500']);
+const badPrices = [];
+for (const f of pages) {
+  const html = readFileSync(f, 'utf8')
+    .replace(/<section\b[^>]*\bid="?pricing"?[^>]*>[\s\S]*?<\/section>/, '')
+    .replace(/<script[\s\S]*?<\/script>/g, '');
+  for (const m of html.matchAll(/₱\s?[\d,]+/g))
+    if (!APPROVED.has(m[0].replace(/\s/, '').replace(/,$/, ''))) badPrices.push(`${relative(root, f)} -> ${m[0]}`);
+}
+console.log(`${badPrices.length ? 'FAIL' : 'PASS'}  dist/: only approved SalesAssist prices (${badPrices.length})`);
+badPrices.slice(0, 15).forEach((h) => console.log('      ' + h));
+if (badPrices.length) failed = true;
 
 // Fake-download guard: every PDF link in the built site must point at a file that actually ships.
 const deadPdf = [];

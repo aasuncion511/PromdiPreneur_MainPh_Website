@@ -1,5 +1,5 @@
 import { getPermalink } from './utils/permalinks';
-import { CTA } from './data/brand';
+import { BOOKING_URL, CTA_V2 } from './data/brand';
 
 interface NavLink {
   text: string;
@@ -7,15 +7,15 @@ interface NavLink {
   links?: { text: string; href: string }[];
 }
 
-// Primary navigation. Contact, Privacy and Terms live in the footer.
+// Primary navigation. Website v2 §4 (Allan, 2026-12-05). Contact, Privacy and Terms live in the footer.
 export const headerData = {
-  // Homepage v2 §3.1: 4 links + 1 CTA, site-wide (Allan, 2026-11-01, option 2A). About and the ebook stay
-  // reachable from the footer and the homepage DIY strip.
   links: <NavLink[]>[
-    { text: 'Solutions', href: `${getPermalink('/')}#solutions` },
-    { text: 'Results', href: `${getPermalink('/')}#results` },
-    { text: 'Pricing', href: `${getPermalink('/')}#pricing` },
-    { text: 'Store', href: `${getPermalink('/')}#store` },
+    { text: 'Get Customers', href: getPermalink('/salesassist') },
+    { text: 'Improve Operations', href: getPermalink('/business-improvement') },
+    { text: 'All Services', href: `${getPermalink('/')}#services` },
+    { text: 'Our Work', href: getPermalink('/our-work') },
+    { text: 'Tools', href: getPermalink('/products') },
+    { text: 'About', href: getPermalink('/about') },
   ],
-  cta: { text: CTA.primary, short: CTA.primaryShort },
+  cta: { text: CTA_V2.book, short: CTA_V2.bookShort, href: BOOKING_URL },
 };

@@ -115,9 +115,9 @@ h3 {
   .btn-primary {
     @apply btn bg-primary text-white border-primary hover:bg-secondary hover:border-secondary hover:text-white;
   }
-  /* Homepage v2: bright-green CTA on dark sections. Text is deep green, never white (contrast 5.1:1). */
+  /* Website v2: #18B957 CTA, text #003318, never white (contrast 5.3:1). Used on light and dark sections. */
   .btn-bright {
-    @apply btn bg-[#1db259] text-[#00330f] border-[#1db259] font-bold hover:bg-[#3fc777] hover:border-[#3fc777];
+    @apply btn bg-[#18B957] text-[#003318] border-[#18B957] font-bold hover:bg-[#3fc777] hover:border-[#3fc777];
   }
   .btn-ghost-dark {
     @apply btn bg-transparent text-white border-2 border-white/40 hover:bg-white/10 hover:border-white/70;
@@ -147,7 +147,7 @@ h3 {
     @apply font-heading text-xs font-bold uppercase tracking-[0.12em] text-[#5fd68f] mb-2;
   }
   .pp-footer-link {
-    @apply inline-flex items-center min-h-[40px] text-[#c9dccf] hover:text-white hover:underline underline-offset-4;
+    @apply inline-flex items-center min-h-[44px] text-[#c9dccf] hover:text-white hover:underline underline-offset-4;
   }
   .pp-field {
     @apply w-full rounded-xl border-[1.5px] border-[#c9d0c6] bg-white px-3.5 py-3 text-base min-h-[48px] focus:outline-none focus:border-primary focus:ring-4 focus:ring-[#1db259]/25 disabled:bg-gray-100 disabled:text-gray-500 disabled:cursor-not-allowed;

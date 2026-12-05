@@ -4,6 +4,7 @@ import Header from '~/components/promdi/Header.astro';
 import Footer from '~/components/promdi/Footer.astro';
 import TrackedLink from '~/components/promdi/TrackedLink.astro';
 import { Icon } from 'astro-icon/components';
+import { BOOKING_URL, CTA_V2 } from '~/data/brand';
 
 import type { MetaData } from '~/types';
 
@@ -14,7 +15,7 @@ export interface Props {
 // Preview builds (PUBLIC_PREVIEW=1, set for Netlify deploy previews/branch deploys) are never indexable.
 const preview = import.meta.env.PUBLIC_PREVIEW === '1';
 const { metadata = {} } = Astro.props;
-// Sticky Messenger button on phones (Allan, 2026-11-01). Hidden on thank-you pages, where the visitor already acted.
+// Sticky bottom bar on phones (Website v2 §4). Hidden on thank-you pages, where the visitor already acted.
 const showSticky = !/thank-you/.test(Astro.url.pathname);
 const meta: MetaData = preview ? { ...metadata, robots: { index: false, follow: false } } : metadata;
 ---
@@ -41,16 +42,28 @@ const meta: MetaData = preview ? { ...metadata, robots: { index: false, follow: 
   {
     showSticky && (
       <>
-        <div class="h-20 lg:hidden" aria-hidden="true" />
-        <aside aria-label="Quick contact" class="lg:hidden">
+        <div class="h-20 xl:hidden" aria-hidden="true" />
+        {/* Website v2 §4: sticky bottom bar on phones and tablets — Message us · Book a call */}
+        <aside
+          aria-label="Quick contact"
+          class="xl:hidden fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-[#E3E6DF] bg-white/95 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-[0_-6px_20px_rgba(0,0,0,.08)]"
+        >
           <TrackedLink
             dest="messenger"
             placement="sticky_mobile"
-            class="pp-sticky-msg lg:hidden fixed bottom-4 right-4 z-30 inline-flex items-center gap-2 min-h-[52px] rounded-full bg-[#00441b] px-5 font-heading text-[15px] font-bold text-white shadow-[0_10px_30px_rgba(0,0,0,.3)] ring-2 ring-white"
+            class="btn flex-1 !px-3 !py-2.5 gap-2 text-[15px] bg-white"
           >
             <Icon name="tabler:brand-messenger" class="w-5 h-5" aria-hidden="true" />
-            Message us
+            {CTA_V2.messengerShort}
           </TrackedLink>
+          <a
+            href={BOOKING_URL}
+            data-event="book_call_click"
+            data-placement="sticky_mobile"
+            class="btn-bright flex-1 !px-3 !py-2.5 text-[15px]"
+          >
+            {CTA_V2.bookShort}
+          </a>
         </aside>
       </>
     )
