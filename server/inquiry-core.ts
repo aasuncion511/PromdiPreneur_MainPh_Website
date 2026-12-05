@@ -16,6 +16,8 @@ export type InquiryRecord = InquiryInput & {
   status: 'received' | 'notified' | 'notify_failed';
   notifyError?: string;
   crmStatus?: 'synced' | 'failed' | 'not_configured';
+  /** GHL's error reply (status + first 200 chars), kept only when the sync failed. */
+  crmError?: string;
 };
 
 export type Deps = {
@@ -99,13 +101,20 @@ export async function handleInquiry(raw: unknown, ip: string, userAgent: string,
   }
 
   let crmStatus: InquiryRecord['crmStatus'] = 'not_configured';
+  let crmError: string | undefined;
   if (deps.crm) {
     crmStatus = await deps.crm.sync(record).then(
       () => 'synced' as const,
-      () => 'failed' as const
+      (err: unknown) => {
+        crmError = String(err instanceof Error ? err.message : err).slice(0, 300);
+        // Visible in Netlify → Logs → Functions → inquiry. No personal data: only GHL's status and error text.
+        console.error(`[inquiry ${id}] GHL sync failed: ${crmError}`);
+        return 'failed' as const;
+      }
     );
+    if (crmStatus === 'synced') console.log(`[inquiry ${id}] GHL sync ok`);
   }
-  await deps.store.put({ ...record, status: 'notified', crmStatus }).catch(() => {});
+  await deps.store.put({ ...record, status: 'notified', crmStatus, crmError }).catch(() => {});
   return { status: 200, body: { ok: true, id } };
 }
 
