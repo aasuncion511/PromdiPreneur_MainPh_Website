@@ -2,11 +2,11 @@
 import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
 import TrackedLink from '~/components/promdi/TrackedLink.astro';
-import { CTA_V2 } from '~/data/brand';
+import { BOOKING_URL, CTA_V2, FREE_STEP } from '~/data/brand';
 import { CONTENT_MIX_LINE, SALESASSIST_PLANS } from '~/data/pricing';
 import { SERVICE_MENU } from '~/data/serviceMenu';
 
-// Website v2 §5 "Get Customers" (Allan, 2026-12-05). SalesAssist + Growth Services on one page;
+// Website v2.1 (Allan, 2026-12-05): SalesAssist + its add-ons on one page;
 // /growth-services 301s to /salesassist#services (scripts/postbuild.mjs). Prices come only from src/data/pricing.ts.
 const metadata = {
   title: 'SalesAssist | Get Customers | PromdiPreneur',
@@ -16,10 +16,10 @@ const metadata = {
 };
 
 const PAINS = [
-  { t: '“Seen,” walang reply', d: 'Customers buy from whoever answers first.' },
-  { t: 'Same questions, every day', d: '“HM?” “Available pa?” “Saan location?”' },
-  { t: 'Leads lost in the chat', d: 'No list of who is still waiting.' },
-  { t: 'No follow-up', d: 'Interested customers go quiet and are never contacted again.' },
+  { t: '“Seen,” walang reply' },
+  { t: 'Same questions, every day' },
+  { t: 'Leads lost in the chat' },
+  { t: 'No follow-up' },
 ];
 
 // Copy v1.1 FAQ. The lock-in / minimum-term question stays hidden (Website v2 decision 4).
@@ -32,12 +32,15 @@ const FAQS = [
     q: 'Do I need GoHighLevel or other software?',
     a: 'No. Lite uses your own Google Sheets. Grow includes the CRM. We set everything up.',
   },
-  {
-    q: 'Can I upgrade later?',
-    a: 'Yes. Most businesses start with Lite and move to Grow once quotations and follow-ups need a system.',
-  },
 ];
 
+// One plain line per add-on group (v2.1: what the owner gets, not a list of jargon).
+const ADDON_LINES: Record<string, string> = {
+  'get-found': 'Customers find you on Google Maps, Waze and Facebook.',
+  'get-inquiries': 'More people message you, from a page, a form or local ads.',
+  'follow-up': 'No lead forgotten: reminders, follow-ups and bookings.',
+  'keep-customers': 'Reviews, repeat orders and referrals from happy customers.',
+};
 const customers = SERVICE_MENU.find((m) => m.id === 'customers')!;
 const wrap = 'max-w-[1200px] mx-auto px-4 sm:px-6';
 const h2 = '!text-[#004C25] font-heading text-3xl md:text-[2.25rem] font-extrabold leading-tight';
@@ -49,7 +52,7 @@ const eyebrow = 'font-heading text-[13px] font-semibold uppercase tracking-[0.08
   <section class="bg-[#F7F7F3]">
     <div class={`${wrap} pt-12 pb-12 md:pt-16 md:pb-16 grid lg:grid-cols-[1.1fr_.9fr] gap-10 lg:gap-12 items-center`}>
       <div class="flex flex-col gap-5">
-        <p class={eyebrow}>SalesAssist + Growth Services</p>
+        <p class={eyebrow}>SalesAssist + add-ons</p>
         <h1 class="!text-[#004C25] text-[2.4rem] sm:text-5xl font-extrabold leading-[1.1]">
           Stop losing customers in the chat.
         </h1>
@@ -58,8 +61,8 @@ const eyebrow = 'font-heading text-[13px] font-semibold uppercase tracking-[0.08
           Messenger.
         </p>
         <div class="flex flex-wrap items-center gap-3">
-          <TrackedLink dest="messenger" placement="sa_hero" class="btn-bright text-lg !px-6"
-            >{CTA_V2.growthCheck}</TrackedLink
+          <TrackedLink dest="messenger" placement="sa_hero" class="btn-bright text-lg !px-6 gap-2.5"
+            ><Icon name="tabler:brand-messenger" class="w-5 h-5" aria-hidden="true" />{CTA_V2.messenger}</TrackedLink
           >
           <a href="#plans" class="pp-text-link font-bold inline-flex min-h-[44px] items-center">See plans →</a>
         </div>
@@ -108,7 +111,6 @@ const eyebrow = 'font-heading text-[13px] font-semibold uppercase tracking-[0.08
           PAINS.map((p) => (
             <li class="rounded-xl border border-[#E3E6DF] bg-white p-5 flex flex-col gap-1.5">
               <span class="font-heading font-bold text-[16px] text-[#14231a]">{p.t}</span>
-              <span class="text-[14px] leading-relaxed text-[#4f5f55]">{p.d}</span>
             </li>
           ))
         }
@@ -121,7 +123,7 @@ const eyebrow = 'font-heading text-[13px] font-semibold uppercase tracking-[0.08
     <div class={`${wrap} py-16 md:py-[72px] flex flex-col gap-8`}>
       <div>
         <h2 class={h2}>SalesAssist plans</h2>
-        <p class="mt-2 text-lg text-[#4f5f55]">Monthly. We set it up, keep it running and adjust it with you.</p>
+        <p class="mt-2 text-lg text-[#4f5f55]">Monthly. We set it up and keep it running.</p>
       </div>
       <ul class="grid md:grid-cols-3 gap-5">
         {
@@ -162,8 +164,8 @@ const eyebrow = 'font-heading text-[13px] font-semibold uppercase tracking-[0.08
   <section id="services" class="scroll-mt-24 bg-[#F7F7F3]">
     <div class={`${wrap} py-16 md:py-[72px] flex flex-col gap-7`}>
       <div>
-        <h2 class={h2}>Or start with one service.</h2>
-        <p class="mt-2 text-lg text-[#4f5f55]">One-time setups, quoted in writing after your free Growth Check.</p>
+        <h2 class={h2}>Add-ons</h2>
+        <p class="mt-2 text-lg text-[#4f5f55]">Add one when you need it. One-time setups, quoted in writing.</p>
       </div>
       <ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
         {
@@ -174,6 +176,7 @@ const eyebrow = 'font-heading text-[13px] font-semibold uppercase tracking-[0.08
             >
               <span class="font-heading text-sm font-bold text-[#754000]">{String(i + 1).padStart(2, '0')}</span>
               <h3 class="!text-[#14231a] font-heading text-xl font-bold">{g.title}</h3>
+              <p class="text-[15px] text-[#3f5047]">{ADDON_LINES[g.id]}</p>
               <ul class="list-disc pl-5 text-[15px] leading-[1.8] text-[#3f5047]">
                 {g.items.map((it) => (
                   <li>{it}</li>
@@ -189,23 +192,26 @@ const eyebrow = 'font-heading text-[13px] font-semibold uppercase tracking-[0.08
     </div>
   </section>
 
-  <!-- Growth Check band -->
+  <!-- Free Business Check-up band (v2.1: one name for the free first step) -->
   <section id="check" class="bg-[#F7F7F3]">
     <div class={`${wrap} pb-16`}>
       <div
         class="rounded-[20px] bg-[#004C25] text-white px-6 py-10 md:px-10 md:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
       >
         <div class="flex flex-col gap-2.5 max-w-2xl">
-          <h2 class="!text-white font-heading text-3xl font-extrabold">Free Growth Check, 10 to 15 minutes.</h2>
+          <h2 class="!text-white font-heading text-3xl font-extrabold">Not sure which plan fits?</h2>
           <p class="text-[16px] leading-relaxed text-[#d6eadc]">
-            We look at how customers find and reach you, then recommend one first step. No logins, no edits, no
-            commitment.
+            {FREE_STEP}: we look at how customers find and reach you, then recommend one first step.
           </p>
         </div>
-        <TrackedLink dest="messenger" placement="sa_check" class="btn-bright text-lg !px-6 gap-2.5 shrink-0">
-          <Icon name="tabler:brand-messenger" class="w-5 h-5" aria-hidden="true" />
-          {CTA_V2.messenger}
-        </TrackedLink>
+        <div class="flex flex-col sm:flex-row gap-3 shrink-0">
+          <a href={BOOKING_URL} data-event="book_call_click" data-placement="sa_check" class="btn-bright text-lg !px-6"
+            >{CTA_V2.bookLong}</a
+          >
+          <TrackedLink dest="messenger" placement="sa_check" class="btn-ghost-dark text-lg !px-6"
+            >{CTA_V2.messengerShort}</TrackedLink
+          >
+        </div>
       </div>
     </div>
   </section>

@@ -144,21 +144,20 @@ const consent = (page, v) => page.evaluate((v) => localStorage.setItem('pp-analy
     .locator('nav[aria-label=Main] a')
     .evaluateAll((as) => as.map((a) => `${a.textContent.trim()}=${a.getAttribute('href')}`));
   check(
-    'nav (Website v2): Get Customers, Improve Operations, All Services, Our Work, Tools, About',
+    'nav (Website v2.1): Business Improvement, SalesAssist, Digital Store, Our Work, About',
     JSON.stringify(navLinks) ===
       JSON.stringify([
-        'Get Customers=/salesassist',
-        'Improve Operations=/business-improvement',
-        'All Services=/#services',
+        'Business Improvement=/business-improvement',
+        'SalesAssist=/salesassist',
+        'Digital Store=/products',
         'Our Work=/our-work',
-        'Tools=/products',
         'About=/about',
       ]),
     JSON.stringify(navLinks)
   );
   check(
-    'nav: header CTA "Book a Free Call" → BOOKING_URL (/contact), same tab',
-    (await page.locator('header a[data-placement=header]').getAttribute('href')) === '/contact' &&
+    'nav: header CTA "Book a Free Call" → BOOKING_URL (/diagnostic, the live calendar), same tab',
+    (await page.locator('header a[data-placement=header]').getAttribute('href')) === '/diagnostic' &&
       (await page.locator('header a[data-placement=header]').getAttribute('target')) === null &&
       (await page.locator('header a[data-placement=header]').innerText()).includes('Book a')
   );
@@ -171,36 +170,28 @@ const consent = (page, v) => page.evaluate((v) => localStorage.setItem('pp-analy
       !/\bBASA\b|Solutions Architect/i.test(body)
   );
   check(
-    'home (Website v2): hero H1, Messenger → m.me, Book a call → /contact',
+    'home (v2.1): flagship hero (H1 + ISO 9001-aligned badge), Book → /diagnostic, Messenger → m.me',
     (await page.locator('h1').innerText()).includes('Kulang ka sa sistema.') &&
-      (await page.locator('a[data-dest=messenger][data-placement=hero]').getAttribute('href')) ===
-        '/go/dst_messenger' &&
-      (await page.locator('a[data-placement=hero][href="/contact"]').count()) === 1
+      (await page.locator('#top').innerText()).includes('ISO 9001-aligned') &&
+      (await page.locator('a[data-placement=hero][href="/diagnostic"]').count()) === 1 &&
+      (await page.locator('a[data-dest=messenger][data-placement=hero]').getAttribute('href')) === '/go/dst_messenger'
   );
   check(
-    'home: 8 problem tiles; no PSGS pricing, cost box, FAQ or Business Check link while it names old packages',
-    (await page.locator('a[data-event=problem_tile_click]').count()) === 8 &&
+    'home: 3 services (Business Systems Improvement first), no PSGS pricing/FAQ/Business Check link, only ₱1,950 shown',
+    (await page.locator('#services > div > ul > li').count()) === 3 &&
+      (await page.locator('#services h3').first().innerText()) === 'Business Systems Improvement' &&
       (await page.locator('#pricing').count()) === 0 &&
       (await page.locator('#faq').count()) === 0 &&
       !/₱(?!1,950)\d/.test(body) &&
       !(await page.content()).includes('/go/dst_discovery')
   );
   check(
-    'home: All Services menu (#services) has two pillars of chips and no prices',
-    (await page.locator('#services h3').count()) === 2 && !/₱/.test(await page.locator('#services').innerText())
-  );
-  check(
-    'home: DIY strip → payroll, kits (tracked outbound) and the free ebook page',
-    (await page.locator('#tools a[data-dest=payroll]').getAttribute('href')) === '/go/dst_payroll' &&
-      (await page.locator('#tools a[data-dest=kits]').getAttribute('href')) === '/go/dst_cleaning_kits' &&
-      (await page.locator('#tools a[data-track=ebook_cta_click]').getAttribute('href')) === '/resources/free-ebook'
-  );
-  check(
-    'home: Our Work (Socri via /go/dst_socri), founder quote, final CTA → m.me + /contact',
-    (await page.locator('#work a[data-dest=socri]').getAttribute('href')) === '/go/dst_socri' &&
-      (await page.locator('#about blockquote').innerText()).includes('Hindi ako nagbebenta ng software') &&
+    'home: tool stack shows local logos; proof cards; final CTA → /diagnostic + m.me + free ebook',
+    (await page.locator('#tools img').count()) >= 10 &&
+      (await page.locator('#work ul > li').count()) === 3 &&
+      (await page.locator('#start a[data-placement=home_final][href="/diagnostic"]').count()) === 1 &&
       (await page.locator('#start a[data-dest=messenger]').getAttribute('href')) === '/go/dst_messenger' &&
-      (await page.locator('#start a[data-placement=home_final][href="/contact"]').count()) === 1
+      (await page.locator('#start a[data-track=ebook_cta_click]').getAttribute('href')) === '/resources/free-ebook'
   );
   check(
     'footer (Website v2): full company name + slogan, admin@ only, service links, Privacy + Terms',
@@ -215,7 +206,8 @@ const consent = (page, v) => page.evaluate((v) => localStorage.setItem('pp-analy
           !!f.querySelector('a[href="/privacy"]') &&
           !!f.querySelector('a[href="/terms"]') &&
           !!f.querySelector('a[href="/salesassist"]') &&
-          !!f.querySelector('a[href="/business-improvement"]')
+          !!f.querySelector('a[href="/business-improvement"]') &&
+          !!f.querySelector('a[href="/products"]')
       )
   );
   check(
@@ -564,15 +556,15 @@ for (const [label, q, txt] of [
   check(
     'mobile menu: opens with aria-expanded, lists v2 links + Book a call CTA',
     (await page.locator('#pp-menu-toggle').getAttribute('aria-expanded')) === 'true' &&
-      (await page.locator('#pp-mobile-nav a', { hasText: 'Improve Operations' }).isVisible()) &&
-      (await page.locator('#pp-mobile-nav a[data-placement=mobile_nav][href="/contact"]').count()) === 1
+      (await page.locator('#pp-mobile-nav a', { hasText: 'Business Improvement' }).isVisible()) &&
+      (await page.locator('#pp-mobile-nav a[data-placement=mobile_nav][href="/diagnostic"]').count()) === 1
   );
   check(
-    'mobile: sticky bar on phones: Message us → m.me + Book a call → /contact',
+    'mobile: sticky bar on phones: Message us → m.me + Book a call → /diagnostic',
     (await page.locator('a[data-dest=messenger][data-placement=sticky_mobile]').isVisible()) &&
       (await page.locator('a[data-dest=messenger][data-placement=sticky_mobile]').getAttribute('href')) ===
         '/go/dst_messenger' &&
-      (await page.locator('a[data-placement=sticky_mobile][href="/contact"]').isVisible())
+      (await page.locator('a[data-placement=sticky_mobile][href="/diagnostic"]').isVisible())
   );
   await page.screenshot({ path: join(out, 'mobile-menu-open.png') });
   await page.keyboard.press('Escape');

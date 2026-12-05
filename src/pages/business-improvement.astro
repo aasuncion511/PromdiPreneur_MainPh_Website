@@ -1,7 +1,7 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
 import { BOOKING_URL, CTA_V2 } from '~/data/brand';
-import { SERVICE_MENU } from '~/data/serviceMenu';
+import IsoBadge from '~/components/promdi/IsoBadge.astro';
 
 // Website v2 §5 "Improve Operations" (Allan, 2026-12-05). ISO-HOLD: no auditor/specialist credentials, no
 // experience figures, no readiness-pathway or "auditor-led validation" section. The certification box is always on.
@@ -30,34 +30,25 @@ const PAINS = [
   'Everything waits for the owner',
 ];
 
-const METHOD = ['Understand', 'Simplify', 'Standardize', 'Control', 'Automate', 'Measure'];
-
-// Path cards read their service lines from the shared list (src/data/serviceMenu.ts).
-const ops = SERVICE_MENU.find((m) => m.id === 'operations')!;
-const items = (...ids: string[]) => ops.groups.filter((g) => ids.includes(g.id)).flatMap((g) => g.items);
 const PATHS = [
   {
     t: 'Assess',
     d: 'A diagnostic or full blueprint: where work gets stuck and what to fix first.',
-    list: items('assess'),
     f: 'Diagnostic or blueprint · quoted in writing',
   },
   {
     t: 'Transform',
-    d: 'SOPs, roles, controls, systems and automation for your priority processes.',
-    list: items('fix', 'systems'),
+    d: 'SOPs, roles and controls, then systems, automation and AI for your priority processes.',
     f: 'Scoped modules · quoted in writing',
   },
   {
     t: 'ISO 9001 Readiness',
     d: 'Align your processes and records with ISO 9001 and prepare for audit.',
-    list: items('quality').filter((i) => /ISO/.test(i)),
     f: 'Readiness support, not certification · quoted in writing',
   },
   {
     t: 'Managed Improvement',
     d: 'Monthly support: review the numbers, fix what slips, keep improving.',
-    list: items('quality').filter((i) => !/ISO/.test(i)),
     f: 'Monthly · quoted in writing',
   },
 ];
@@ -66,10 +57,6 @@ const FAQS = [
   {
     q: 'Do you certify my business for ISO 9001?',
     a: 'No. We help you align and prepare. Certification is done only by an independent certification body.',
-  },
-  {
-    q: 'Do I need ISO certification to work with you?',
-    a: 'No. Many clients just want clearer processes and fewer mistakes. ISO 9001 principles guide our work either way.',
   },
   {
     q: 'How long does it take?',
@@ -91,20 +78,21 @@ const h2 = '!text-[#004C25] font-heading text-3xl md:text-[2.25rem] font-extrabo
     <div class={`${wrap} pt-12 pb-12 md:pt-16 md:pb-16 grid lg:grid-cols-[1.05fr_.95fr] gap-10 lg:gap-12 items-center`}>
       <div class="flex flex-col gap-5">
         <p class="font-heading text-[13px] font-semibold uppercase tracking-[0.08em] text-[#754000]">
-          Business Improvement &amp; ISO 9001 Alignment
+          Business Systems Improvement · Our main service
         </p>
         <h1 class="!text-[#004C25] text-[2.4rem] sm:text-5xl font-extrabold leading-[1.1]">
           Run a business that works the same way every time.
         </h1>
         <p class="text-lg md:text-xl leading-relaxed text-[#3f5047] max-w-xl">
-          We find where work gets stuck, fix the process, write it down, and set up the systems that keep it running,
-          even when you're not there.
+          We find where work gets stuck, fix the process, write it down, and add automation and AI where it helps, so it
+          runs even when you're not there.
         </p>
+        <IsoBadge class="self-start" />
         <div class="flex flex-wrap items-center gap-3">
           <a href={BOOKING_URL} data-event="book_call_click" data-placement="bi_hero" class="btn-bright text-lg !px-6"
             >{CTA_V2.assessment}</a
           >
-          <a href="#method" class="pp-text-link font-bold inline-flex min-h-[44px] items-center">How we work →</a>
+          <a href="#paths" class="pp-text-link font-bold inline-flex min-h-[44px] items-center">How we work →</a>
         </div>
       </div>
       <!-- Coded "Example SOP" card (HTML/CSS, not a photo) -->
@@ -164,30 +152,13 @@ const h2 = '!text-[#004C25] font-heading text-3xl md:text-[2.25rem] font-extrabo
     </div>
   </section>
 
-  <!-- Method (#method) -->
-  <section id="method" class="scroll-mt-24 bg-white border-y border-[#E3E6DF]">
-    <div class={`${wrap} py-14 md:py-16`}>
-      <h2 class={h2}>Process first. Technology second.</h2>
-      <ol class="mt-7 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
-        {
-          METHOD.map((m, i) => (
-            <li class="flex flex-col gap-1.5 border-t-2 border-[#004C25] pt-3.5">
-              <span class="font-heading text-[13px] font-bold text-[#754000]">{String(i + 1).padStart(2, '0')}</span>
-              <span class="font-heading text-[17px] font-bold text-[#14231a]">{m}</span>
-            </li>
-          ))
-        }
-      </ol>
-    </div>
-  </section>
-
   <!-- Paths (#paths) + certification box -->
   <section id="paths" class="scroll-mt-24 bg-[#F7F7F3]">
     <div class={`${wrap} py-16 md:py-[72px] flex flex-col gap-7`}>
       <div>
         <h2 class={h2}>Four ways to work with us</h2>
         <p class="mt-2 text-lg text-[#4f5f55]">
-          Every engagement is scoped after a free assessment call and quoted in writing.
+          Every engagement is scoped after a free Business Check-up and quoted in writing.
         </p>
       </div>
       <ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
@@ -196,13 +167,6 @@ const h2 = '!text-[#004C25] font-heading text-3xl md:text-[2.25rem] font-extrabo
             <li class="rounded-[14px] border border-[#E3E6DF] bg-white p-6 flex flex-col gap-2.5">
               <h3 class="!text-[#004C25] font-heading text-xl font-bold">{p.t}</h3>
               <p class="text-[15px] leading-relaxed text-[#3f5047]">{p.d}</p>
-              {p.list.length > 0 && (
-                <ul class="list-disc pl-5 text-[14px] leading-[1.7] text-[#3f5047]">
-                  {p.list.map((it) => (
-                    <li>{it}</li>
-                  ))}
-                </ul>
-              )}
               <span class="mt-auto pt-2 text-[13px] text-[#4f5f55]">{p.f}</span>
             </li>
           ))
@@ -242,7 +206,9 @@ const h2 = '!text-[#004C25] font-heading text-3xl md:text-[2.25rem] font-extrabo
         class="rounded-[20px] bg-[#004C25] text-white px-6 py-10 md:px-10 md:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
       >
         <div class="flex flex-col gap-2.5 max-w-2xl">
-          <h2 class="!text-white font-heading text-3xl font-extrabold">Start with a free 30-minute assessment call.</h2>
+          <h2 class="!text-white font-heading text-3xl font-extrabold">
+            Start with a free 30-minute Business Check-up.
+          </h2>
           <p class="text-[16px] leading-relaxed text-[#d6eadc]">
             Tell us what keeps going wrong. We'll tell you honestly where to start, and whether we're the right fit.
           </p>

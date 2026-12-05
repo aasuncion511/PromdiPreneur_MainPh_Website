@@ -23,10 +23,10 @@ export const BRAND = {
 
 /**
  * Website v2 decision 3 (Allan, 2026-12-05): every "Book a free call" button reads this ONE value.
- * Today it goes to /contact. To switch to the PH booking calendar later, change only this line
- * (e.g. to '/go/dst_diagnostic_booking').
+ * v2.1: it goes to /diagnostic, the page with the live free GHL booking calendar (Allan confirmed 'calendar live'
+ * 2026-11-03). Change only this line to move every Book button.
  */
-export const BOOKING_URL = '/contact';
+export const BOOKING_URL = '/diagnostic';
 
 /**
  * Website v2 §5/§6: link the free 5-minute Business Check only once its results no longer name the old
@@ -36,14 +36,16 @@ export const BOOKING_URL = '/contact';
 export const BUSINESS_CHECK_LIVE = false;
 
 /** Website v2 CTA labels. */
+// Website v2.1 (Allan, 2026-12-05): ONE name for the free first step, everywhere.
+export const FREE_STEP = 'Free 30-min Business Check-up';
 export const CTA_V2 = {
   book: 'Book a Free Call',
-  bookLong: 'Book a free 30-min call',
+  bookLong: 'Book a free Business Check-up',
   bookShort: 'Book a call',
   messenger: 'Message us on Messenger',
   messengerShort: 'Message us',
-  assessment: 'Book a free assessment call',
-  growthCheck: 'Get a Free Growth Check',
+  assessment: 'Book a free Business Check-up',
+  growthCheck: 'Book a free Business Check-up',
 } as const;
 
 export const CTA = {
