@@ -9,7 +9,8 @@ export const BRAND = {
   fullName: 'PromdiPreneur Business & AI Solutions',
   // Website v2 tagline. "From diskarte to systems." stays as the store line.
   slogan: 'Smarter Systems. Better Business.',
-  role: 'Business Systems & Automation Implementer',
+  // Allan, 2026-12-06: the company name is the job description. Shown next to the logo.
+  role: 'Business & AI Solutions',
   tagline: 'FROM DISKARTE TO SYSTEMS.',
   principle: ['Business first', 'Systems second', 'Technology third'],
   serviceFamily: 'PromdiPreneur Systems',
@@ -65,7 +66,7 @@ export const EBOOK = {
   title: 'The Business Opening Checklist PH',
   subtitle: '109 Practical Checks to Help You Plan, Open & Run Your Business with Confidence',
   author: 'Allan Asuncion',
-  authorRole: 'Business Systems & Automation Implementer',
+  authorRole: 'Founder',
   route: '/resources/free-ebook',
   /** Owner-controlled stable URL (Astro public/). The file must exist before FEATURES.ebookLive can be true. */
   pdfPath: '/resources/promdipreneur-business-opening-checklist-ph.pdf',

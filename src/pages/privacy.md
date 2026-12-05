@@ -9,7 +9,7 @@ This notice explains, in plain English, what the PromdiPreneur website collects 
 
 ## Who we are
 
-PromdiPreneur is a business systems and automation practice based in Cagayan de Oro, Philippines.
+PromdiPreneur Business & AI Solutions is a business improvement, systems and AI automation practice based in Cagayan de Oro, Philippines.
 
 ## What we collect when you send a question
 

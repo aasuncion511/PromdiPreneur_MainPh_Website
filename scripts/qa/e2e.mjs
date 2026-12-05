@@ -165,9 +165,9 @@ const consent = (page, v) => page.evaluate((v) => localStorage.setItem('pp-analy
   // Brand + content rules on the rendered homepage
   const body = await page.locator('body').innerText();
   check(
-    'brand: role "Business Systems & Automation Implementer" shown, no retired terms',
-    (await page.content()).includes('Business Systems &amp; Automation Implementer') &&
-      !/\bBASA\b|Solutions Architect/i.test(body)
+    'brand: "Business & AI Solutions" shown next to the logo, no retired terms',
+    (await page.content()).includes('Business &amp; AI Solutions') &&
+      !/\bBASA\b|Solutions Architect|Automation Implementer/i.test(body)
   );
   check(
     'home (v2.1): flagship hero (H1 + ISO 9001-aligned badge), Book → /diagnostic, Messenger → m.me',

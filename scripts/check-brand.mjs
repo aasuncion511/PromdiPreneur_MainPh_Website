@@ -7,7 +7,13 @@ const root = new URL('..', import.meta.url).pathname;
 const RULES = [
   [
     'retired brand terms',
-    [/\bBASA\b/i, /Business Automation Solutions? Architect/i, /Business Automation Systems Architect/i],
+    [
+      /\bBASA\b/i,
+      /Business Automation Solutions? Architect/i,
+      /Business Automation Systems Architect/i,
+      /Automation Implementer/i,
+      /PromdiPreneur Digital Solutions/i,
+    ],
   ],
   ['prices outside the Pricing section', [/₱\s?\d/, /\bPHP\s?\d/]],
   [
