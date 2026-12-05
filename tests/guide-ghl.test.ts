@@ -108,6 +108,8 @@ test('ebook: honeypot discarded, rate limit after 5', async () => {
 
 test('ghl: config requires token + location; bad field map JSON is ignored', () => {
   assert.equal(ghlConfigFromEnv({}), null);
+  // Token only (as in Netlify Functions at runtime): the location id falls back to the code default.
+  assert.equal(ghlConfigFromEnv({ GHL_PRIVATE_TOKEN: 't' })?.locationId, 'akeolhL64roRrrtTqMje');
   const c = ghlConfigFromEnv({ GHL_PRIVATE_TOKEN: 't', GHL_LOCATION_ID: 'L', GHL_CUSTOM_FIELDS: '{bad' });
   assert.deepEqual(c, { token: 't', locationId: 'L', fieldMap: {} });
 });

@@ -7,8 +7,8 @@
 
 [build.environment]
   NODE_VERSION = "22"
-  # GHL sub-account (location) id — an identifier, not a secret. The GHL token stays a Netlify secret (UI only).
-  GHL_LOCATION_ID = "akeolhL64roRrrtTqMje"
+  # The GHL sub-account id lives in server/ghl.ts (DEFAULT_GHL_LOCATION_ID): build-time values here never reach
+  # Functions at runtime. The GHL token stays a Netlify secret (UI only).
 
 [build.processing.html]
   pretty_urls = false

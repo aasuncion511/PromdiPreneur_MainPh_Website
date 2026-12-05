@@ -47,7 +47,7 @@ Add each one. Tick **"Contains secret values"** where it says _secret_, if your 
 | `EXPORT_TOKEN`        | another random 32+ character string                         | _secret_. Unlocks your inquiry CSV download   |
 | `GHL_PRIVATE_TOKEN`   | the Private Integration token from GHL (ChatGPT handoff §5) | _secret_. Paste only here                     |
 
-Already handled in the code, so **don't add**: `GHL_LOCATION_ID` (set in `netlify.toml` as `akeolhL64roRrrtTqMje`) and `GHL_CUSTOM_FIELDS` (fields are found automatically).
+Already handled in the code, so **don't add**: `GHL_LOCATION_ID` (defaults to `akeolhL64roRrrtTqMje` in `server/ghl.ts`) and `GHL_CUSTOM_FIELDS` (fields are found automatically).
 
 Leave **`EBOOK_ACTIVE` unset** until you approve the ebook (`docs/EBOOK.md`).
 

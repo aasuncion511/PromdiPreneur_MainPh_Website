@@ -15,7 +15,7 @@ Why a server endpoint instead of an embedded GHL form: the website keeps its own
 
 ## Setup (Allan, in GHL sub-account `akeolhL64roRrrtTqMje`)
 
-The sub-account (location) ID is already in `netlify.toml`, so you don't need to enter it anywhere.
+The sub-account (location) ID is already in the code (`server/ghl.ts`), so you don't need to enter it anywhere.
 
 1. **Private Integration token:** Settings → Private Integrations → Create new integration.
    - Name: `promdipreneur.com website`.

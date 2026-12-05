@@ -4,7 +4,7 @@
  * GHL is the delivery system (a GHL workflow triggered by the tag sends the guide — the website never sends files).
  *
  * Env: GHL_PRIVATE_TOKEN (Private Integration token; scopes contacts.write + locations/customFields.readonly),
- * GHL_LOCATION_ID (sub-account id, set in netlify.toml), optional GHL_CUSTOM_FIELDS = JSON map of logical field ->
+ * GHL_LOCATION_ID (optional; defaults to DEFAULT_GHL_LOCATION_ID), optional GHL_CUSTOM_FIELDS = JSON map of logical field ->
  * GHL custom field id. When GHL_CUSTOM_FIELDS is not set, field ids are looked up ONCE by key from the sub-account
  * (custom field named "Business Type" has key contact.business_type, etc.). Fields that don't exist in GHL are
  * skipped — never guessed, never created. Existing workflows are not touched by this code.
@@ -22,9 +22,16 @@ export type GhlContact = {
 
 export type GhlConfig = { token: string; locationId: string; fieldMap: Record<string, string> };
 
+/**
+ * PromdiPreneur Business & AI Solutions sub-account (Allan, 2026-12-05). An identifier, not a secret. Kept in code
+ * because netlify.toml [build.environment] values exist only during the build, not inside Functions at runtime.
+ * A GHL_LOCATION_ID set in the Netlify UI still overrides it.
+ */
+export const DEFAULT_GHL_LOCATION_ID = 'akeolhL64roRrrtTqMje';
+
 export function ghlConfigFromEnv(env: Record<string, string | undefined>): GhlConfig | null {
   const token = env.GHL_PRIVATE_TOKEN || '';
-  const locationId = env.GHL_LOCATION_ID || '';
+  const locationId = env.GHL_LOCATION_ID || DEFAULT_GHL_LOCATION_ID;
   if (!token || !locationId) return null;
   let fieldMap: Record<string, string> = {};
   try {
