@@ -13,7 +13,7 @@ GHL stays the customer operating system (CRM, calendars, store, workflows). The 
 
 Why a server endpoint instead of an embedded GHL form: the website keeps its own fast, accessible, on-brand form with an honest success/failure contract. The GHL token stays on the server. Attribution is attached cleanly. If GHL is down, the inquiry is still stored and emailed. The GHL sync result is recorded per inquiry (`crmStatus`).
 
-## Setup (Allan, in GHL sub-account `9AKY7kTTUdEnC8FLOMwh`)
+## Setup (Allan, in GHL sub-account `akeolhL64roRrrtTqMje`)
 
 The sub-account (location) ID is already in `netlify.toml`, so you don't need to enter it anywhere.
 

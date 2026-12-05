@@ -4,7 +4,7 @@
 
 **Owner:** Allan Asuncion, PromdiPreneur (Business Systems & Automation Implementer)
 
-**GHL sub-account (location) ID:** `9AKY7kTTUdEnC8FLOMwh`
+**GHL sub-account (location) ID:** `akeolhL64roRrrtTqMje`
 
 This replaces the earlier ChatGPT handoff. ChatGPT ran out of tokens partway, so **some items may already exist. Audit first (§2), then build only what's missing.**
 
@@ -13,7 +13,7 @@ This replaces the earlier ChatGPT handoff. ChatGPT ran out of tokens partway, so
 ## 0. How to start (Allan reads this part)
 
 1. Install **Claude in Chrome** from the Chrome Web Store and sign in with your Claude account.
-2. In Chrome, log in to GHL and **switch into the PromdiPreneur sub-account** (location `9AKY7kTTUdEnC8FLOMwh`).
+2. In Chrome, log in to GHL and **switch into the PromdiPreneur sub-account** (location `akeolhL64roRrrtTqMje`).
 3. Open the Claude side panel in that tab. Attach this file, or paste it in, and say:
    **"Follow this handoff. Start with §2 Audit and show me the results before creating anything."**
 4. Stay at the screen. Claude asks before every save. Approve each one.
@@ -231,7 +231,7 @@ Optional, small: a workflow `Website Inquiry — Notify` (trigger: tag added `we
 Give Allan this, filled in, to paste into the Claude Code chat:
 
 ```
-GHL SETUP RESULT — sub-account 9AKY7kTTUdEnC8FLOMwh  (done by Claude in Chrome)
+GHL SETUP RESULT — sub-account akeolhL64roRrrtTqMje  (done by Claude in Chrome)
 [ ] Time zone = Asia/Manila
 [ ] Sending domain verified: ____________ (or "not yet — ebook only, not blocking")
 [ ] Custom fields OK. Keys that DIFFER from the table: ________ (or "none")

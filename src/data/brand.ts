@@ -207,16 +207,16 @@ export const DESTINATIONS: Record<DestinationId, Destination> = {
   },
   discoveryBooking: {
     goId: 'dst_diagnostic_booking', // same id as on the Discovery site
-    // The free 30-min Business Systems Diagnostic with Allan (weekdays 1:30–3:30 PM PH; Allan 2026-11-01: no payment).
-    // The existing GHL calendar "PromdiPreneur Business Systems Diagnostic", shared with the Discovery site
-    // (dst_diagnostic_booking there). Free, Mon–Fri 1:30–3:30 PM, Google Meet; Allan confirmed "calendar live" 2026-11-03.
-    url: 'https://api.leadconnectorhq.com/widget/bookings/promdipreneur-business-systems',
-    label: 'Book a free Business Systems Diagnostic',
+    // Allan, 2026-12-05: the site books into "Project Introduction Call | Allan Asuncion" (calendar ireOpOYGzupk7E9wo3zy)
+    // in sub-account akeolhL64roRrrtTqMje. Permanent link (survives slug changes). The old short-slug Diagnostic
+    // calendar lives in another account and is no longer used.
+    url: 'https://api.leadconnectorhq.com/widget/booking/ireOpOYGzupk7E9wo3zy',
+    label: 'Book a free Business Check-up',
     event: 'diagnostic_booking_click',
     kind: 'ghl-calendar',
     forwardUtm: true,
     status: 'verified',
-    verifiedAt: '2026-11-03',
+    verifiedAt: '2026-12-05',
   },
   discovery: {
     // Addendum 1 §2 (Allan, 2026-11-01): the free ~5-minute online Business Discovery lives on the Discovery site.

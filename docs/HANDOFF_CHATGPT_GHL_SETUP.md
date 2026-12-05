@@ -4,7 +4,7 @@
 
 **Owner:** Allan Asuncion, PromdiPreneur (Business Systems & Automation Implementer)
 
-**GHL sub-account (location) ID:** `9AKY7kTTUdEnC8FLOMwh`
+**GHL sub-account (location) ID:** `akeolhL64roRrrtTqMje`
 
 ## 0. Your role and the rules
 
@@ -174,7 +174,7 @@ The website already emails admin@ directly, so this is optional. Don't send an a
 ## 9. Report back to Claude Code (copy this checklist into the Claude Code chat)
 
 ```
-GHL SETUP RESULT — sub-account 9AKY7kTTUdEnC8FLOMwh
+GHL SETUP RESULT — sub-account akeolhL64roRrrtTqMje
 [ ] Business profile time zone = Asia/Manila
 [ ] Sending domain verified: ______________________ (agency.promdipreneur.com? Y/N)
 [ ] Custom fields created/reused. Keys that DIFFER from the table: __________ (or "none")

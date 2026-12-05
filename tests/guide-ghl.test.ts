@@ -153,7 +153,7 @@ test('ghl: custom field ids are looked up once by key (contact.<name>), unknown 
   const f = (async (url: string, init: RequestInit) => {
     if (url.includes('/customFields')) {
       lookups++;
-      assert.ok(url.includes('/locations/9AKY7kTTUdEnC8FLOMwh/'));
+      assert.ok(url.includes('/locations/akeolhL64roRrrtTqMje/'));
       return new Response(
         JSON.stringify({
           customFields: [
@@ -168,7 +168,7 @@ test('ghl: custom field ids are looked up once by key (contact.<name>), unknown 
     bodies.push(JSON.parse(String(init.body)));
     return new Response('{"contact":{"id":"C9"}}', { status: 200 });
   }) as unknown as typeof fetch;
-  const cfg = { token: 't', locationId: '9AKY7kTTUdEnC8FLOMwh', fieldMap: {} };
+  const cfg = { token: 't', locationId: 'akeolhL64roRrrtTqMje', fieldMap: {} };
   const c = {
     firstName: 'A',
     email: 'a@b.co',
