@@ -1,24 +1,26 @@
 ---
-import { CTA } from '~/data/brand';
-import { getPermalink } from '~/utils/permalinks';
+import { Icon } from 'astro-icon/components';
+import { BOOKING_URL, CTA_V2 } from '~/data/brand';
 import TrackedLink from './TrackedLink.astro';
+// Website v2: Messenger + Book a call (the Business Check is not linked until its results drop the old packages).
 const {
-  title = 'What’s causing missed leads or wasted admin time in your business?',
-  body = 'Take the free 5-minute Business Discovery. You’ll see your biggest leak and where to start.',
+  title = 'Tell us what’s slowing you down.',
+  body = 'One conversation is enough to see where to start. No jargon, no hard sell.',
   placement = 'final_cta',
 } = Astro.props;
 ---
 
-<section class="bg-gradient-to-r from-[#00330f] via-[#00441b] to-[#0a5c32] text-[#e1ece5] py-16 md:py-20 text-center">
+<section class="bg-[#004C25] text-[#d6eadc] py-16 md:py-20 text-center">
   <div class="max-w-3xl mx-auto px-4 sm:px-6">
-    <h2 class="!text-white text-3xl md:text-4xl font-extrabold">{title}</h2>
+    <h2 class="!text-white font-heading text-3xl md:text-4xl font-extrabold">{title}</h2>
     <p class="mt-4 text-lg">{body}</p>
-    <div class="mt-8 flex flex-col sm:flex-row gap-3 justify-center">
-      <TrackedLink dest="discovery" placement={placement} sameTab class="btn-light">{CTA.primary}</TrackedLink>
-      <a
-        href={getPermalink('/diagnostic')}
-        class="btn !text-white !border-white/40 hover:!bg-white/10"
-        data-placement={placement}>Talk to Allan: free Diagnostic</a
+    <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-3 justify-center">
+      <TrackedLink dest="messenger" placement={placement} class="btn-bright text-lg !px-6 gap-2.5">
+        <Icon name="tabler:brand-messenger" class="w-5 h-5" aria-hidden="true" />
+        {CTA_V2.messenger}
+      </TrackedLink>
+      <a href={BOOKING_URL} data-event="book_call_click" data-placement={placement} class="btn-ghost-dark text-lg !px-6"
+        >{CTA_V2.bookLong}</a
       >
     </div>
   </div>

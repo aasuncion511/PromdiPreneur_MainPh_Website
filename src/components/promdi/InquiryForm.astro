@@ -57,11 +57,22 @@ const preview = import.meta.env.PUBLIC_PREVIEW === '1';
       <p id="f-email-err" class="pp-err hidden text-sm text-[#a3261b] mt-1 font-medium"></p>
     </div>
   </div>
-  <div>
-    <label for="f-businessName" class="pp-label"
-      >Business name <span class="font-normal text-muted">(optional)</span></label
-    >
-    <input id="f-businessName" name="businessName" class="pp-field" autocomplete="organization" maxlength="120" />
+  <div class="grid sm:grid-cols-2 gap-5">
+    <div>
+      <label for="f-businessName" class="pp-label"
+        >Business name <span class="font-normal text-muted">(optional)</span></label
+      >
+      <input id="f-businessName" name="businessName" class="pp-field" autocomplete="organization" maxlength="120" />
+    </div>
+    <div>
+      <label for="f-helpWith" class="pp-label">What do you need help with?</label>
+      <select id="f-helpWith" name="helpWith" class="pp-field">
+        <option>Get more customers</option>
+        <option>Improve operations</option>
+        <option>ISO 9001</option>
+        <option selected>Not sure yet</option>
+      </select>
+    </div>
   </div>
   <div>
     <label for="f-message" class="pp-label">What’s slowing down your business? *</label>
@@ -70,7 +81,7 @@ const preview = import.meta.env.PUBLIC_PREVIEW === '1';
       name="message"
       rows="5"
       class="pp-field"
-      maxlength="3000"
+      maxlength="2950"
       required
       placeholder="e.g. We get inquiries on Messenger and Viber, and some never get a reply…"
       aria-describedby="f-message-err"></textarea>
@@ -240,6 +251,9 @@ const preview = import.meta.env.PUBLIC_PREVIEW === '1';
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({
             ...data,
+            // Website v2: the "help with" choice travels inside the message, so the existing server, email and
+            // GHL wiring stay unchanged.
+            message: `Help with: ${String(fd.get('helpWith') || 'Not sure yet')}\n\n${data.message}`,
             source: window.ppAttribution?.() ?? { landingPage: location.href },
             elapsedMs: Date.now() - renderedAt,
           }),

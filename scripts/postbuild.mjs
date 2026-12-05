@@ -77,7 +77,10 @@ if (goRedirects.length < 8) throw new Error(`postbuild: expected the /go/ destin
 writeFileSync(
   new URL('_redirects', dist),
   [
-    '/our-work  /work  301',
+    // Website v2 (Allan, 2026-12-05): Our Work lives at /our-work.
+    '/work  /our-work  301',
+    // Website v2: the All Services menu lives on Home.
+    '/services  /#services  301',
     // Website v2 decision 2 (Allan, 2026-12-05): SalesAssist and Growth Services are one page.
     '/growth-services  /salesassist#services  301',
     '/free-guide  /resources/free-ebook  301',

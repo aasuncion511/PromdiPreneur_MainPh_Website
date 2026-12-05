@@ -63,6 +63,8 @@ const { product: p, placement, detailed = false } = Astro.props;
       )
     }
     <div class="mt-auto pt-5 flex flex-col gap-2">
+      {/* Website v2: no prices on the main site; each product page shows the current price. */}
+      {p.cta && <p class="text-sm font-semibold text-[#004C25]">See price in store</p>}
       {
         p.cta ? (
           <TrackedLink dest={p.cta.destination} placement={placement} class="btn-primary w-full">
