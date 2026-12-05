@@ -75,5 +75,9 @@ export const SERVICE_MENU: ServicePillar[] = [
   },
 ];
 
-/** Anchor for a group on its pillar page, e.g. /salesassist#get-found. */
-export const groupHref = (pillar: ServicePillar, group: ServiceGroup) => `${pillar.href.split('#')[0]}#${group.id}`;
+/**
+ * Where a chip links to (Website v2 §5): customer chips jump to their group on /salesassist#services
+ * (e.g. /salesassist#get-found); operations chips go to /business-improvement#paths.
+ */
+export const groupHref = (pillar: ServicePillar, group: ServiceGroup) =>
+  pillar.id === 'customers' ? `${pillar.href.split('#')[0]}#${group.id}` : pillar.href;

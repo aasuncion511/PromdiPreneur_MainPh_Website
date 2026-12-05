@@ -1,0 +1,259 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { BOOKING_URL, CTA_V2 } from '~/data/brand';
+import { SERVICE_MENU } from '~/data/serviceMenu';
+
+// Website v2 §5 "Improve Operations" (Allan, 2026-12-05). ISO-HOLD: no auditor/specialist credentials, no
+// experience figures, no readiness-pathway or "auditor-led validation" section. The certification box is always on.
+// Hero uses the coded "Example SOP" card from the design (§2A), not a photo.
+const metadata = {
+  title: 'Business Improvement & ISO 9001 Alignment | PromdiPreneur',
+  ignoreTitleTemplate: true,
+  description:
+    'Run a business that works the same way every time. Process improvement, SOPs, roles and controls, systems and automation, and ISO 9001 readiness support for Philippine businesses.',
+};
+
+const SOP = [
+  { n: '1', t: 'Log inquiry in the CRM', who: 'Admin', key: false },
+  { n: '2', t: 'Confirm specs and quantity', who: 'Sales', key: false },
+  { n: '3', t: 'Prepare quote from price list', who: 'Sales', key: false },
+  { n: '4', t: 'Approve and send', who: 'Sales Lead', key: true },
+  { n: '5', t: 'Follow up in 2 days', who: 'Auto-reminder', key: false },
+];
+
+const PAINS = [
+  'Quotations take days',
+  'Nobody is sure who does what',
+  'Records scattered in chats and notebooks',
+  'The same mistakes keep happening',
+  'Branches do things differently',
+  'Everything waits for the owner',
+];
+
+const METHOD = ['Understand', 'Simplify', 'Standardize', 'Control', 'Automate', 'Measure'];
+
+// Path cards read their service lines from the shared list (src/data/serviceMenu.ts).
+const ops = SERVICE_MENU.find((m) => m.id === 'operations')!;
+const items = (...ids: string[]) => ops.groups.filter((g) => ids.includes(g.id)).flatMap((g) => g.items);
+const PATHS = [
+  {
+    t: 'Assess',
+    d: 'A diagnostic or full blueprint: where work gets stuck and what to fix first.',
+    list: items('assess'),
+    f: 'Diagnostic or blueprint · quoted in writing',
+  },
+  {
+    t: 'Transform',
+    d: 'SOPs, roles, controls, systems and automation for your priority processes.',
+    list: items('fix', 'systems'),
+    f: 'Scoped modules · quoted in writing',
+  },
+  {
+    t: 'ISO 9001 Readiness',
+    d: 'Align your processes and records with ISO 9001 and prepare for audit.',
+    list: items('quality').filter((i) => /ISO/.test(i)),
+    f: 'Readiness support, not certification · quoted in writing',
+  },
+  {
+    t: 'Managed Improvement',
+    d: 'Monthly support: review the numbers, fix what slips, keep improving.',
+    list: items('quality').filter((i) => !/ISO/.test(i)),
+    f: 'Monthly · quoted in writing',
+  },
+];
+
+const FAQS = [
+  {
+    q: 'Do you certify my business for ISO 9001?',
+    a: 'No. We help you align and prepare. Certification is done only by an independent certification body.',
+  },
+  {
+    q: 'Do I need ISO certification to work with you?',
+    a: 'No. Many clients just want clearer processes and fewer mistakes. ISO 9001 principles guide our work either way.',
+  },
+  {
+    q: 'How long does it take?',
+    a: 'It depends on your size and scope. You get a written roadmap and timeline after the assessment.',
+  },
+  {
+    q: 'Will you set up software too?',
+    a: 'Yes, where it helps: CRM, automation, AI tools and dashboards. Process comes first, then the system.',
+  },
+];
+
+const wrap = 'max-w-[1200px] mx-auto px-4 sm:px-6';
+const h2 = '!text-[#004C25] font-heading text-3xl md:text-[2.25rem] font-extrabold leading-tight';
+---
+
+<Layout metadata={metadata}>
+  <!-- Hero -->
+  <section class="bg-[#F7F7F3]">
+    <div class={`${wrap} pt-12 pb-12 md:pt-16 md:pb-16 grid lg:grid-cols-[1.05fr_.95fr] gap-10 lg:gap-12 items-center`}>
+      <div class="flex flex-col gap-5">
+        <p class="font-heading text-[13px] font-semibold uppercase tracking-[0.08em] text-[#754000]">
+          Business Improvement &amp; ISO 9001 Alignment
+        </p>
+        <h1 class="!text-[#004C25] text-[2.4rem] sm:text-5xl font-extrabold leading-[1.1]">
+          Run a business that works the same way every time.
+        </h1>
+        <p class="text-lg md:text-xl leading-relaxed text-[#3f5047] max-w-xl">
+          We find where work gets stuck, fix the process, write it down, and set up the systems that keep it running,
+          even when you're not there.
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href={BOOKING_URL} data-event="book_call_click" data-placement="bi_hero" class="btn-bright text-lg !px-6"
+            >{CTA_V2.assessment}</a
+          >
+          <a href="#method" class="pp-text-link font-bold inline-flex min-h-[44px] items-center">How we work →</a>
+        </div>
+      </div>
+      <!-- Coded "Example SOP" card (HTML/CSS, not a photo) -->
+      <div
+        role="img"
+        aria-label="Example SOP for a quotation process, with an owner, five steps and checks"
+        class="rounded-2xl border border-[#E3E6DF] bg-white p-6 flex flex-col gap-3.5 shadow-[0_10px_30px_rgba(0,40,20,0.08)]"
+      >
+        <div class="flex flex-wrap items-center justify-between gap-3" aria-hidden="true">
+          <span class="font-heading text-lg font-bold text-[#14231a]">SOP-04 · Quotation to Order</span>
+          <span class="rounded-full border border-[#E3E6DF] px-2.5 py-1 text-xs text-[#4f5f55]">Example</span>
+        </div>
+        <div class="flex flex-wrap gap-x-5 gap-y-1 text-[13px] text-[#4f5f55]" aria-hidden="true">
+          <span>Owner: Sales Lead</span><span>Rev. 2</span><span>Target: quote within 4 hours</span>
+        </div>
+        <ol class="flex flex-col gap-2 text-sm" aria-hidden="true">
+          {
+            SOP.map((s) => (
+              <li class="flex items-center gap-3 rounded-lg bg-[#F7F7F3] px-3 py-2.5">
+                <span
+                  class:list={[
+                    'grid place-items-center w-[22px] h-[22px] shrink-0 rounded-full text-xs font-bold text-white',
+                    s.key ? 'bg-[#754000]' : 'bg-[#004C25]',
+                  ]}
+                >
+                  {s.n}
+                </span>
+                <span class="flex-1 text-[#14231a]">{s.t}</span>
+                <span class="text-xs text-[#4f5f55]">{s.who}</span>
+              </li>
+            ))
+          }
+        </ol>
+        <div class="flex flex-wrap gap-2.5 text-[13px] font-semibold" aria-hidden="true">
+          <span class="rounded-md bg-[#e8f0ea] px-2.5 py-1.5 text-[#004C25]">Check: price approved before sending</span>
+          <span class="rounded-md bg-[#fbf1e6] px-2.5 py-1.5 text-[#754000]">Escalate: discount over 10%</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Sound familiar? -->
+  <section class="bg-[#F7F7F3]">
+    <div class={`${wrap} pb-16`}>
+      <h2 class="!text-[#14231a] font-heading text-2xl font-bold">Sound familiar?</h2>
+      <ul class="mt-5 flex flex-wrap gap-2.5">
+        {
+          PAINS.map((p) => (
+            <li class="rounded-full border border-[#E3E6DF] bg-white px-4 py-3 text-[15px] text-[#14231a]">{p}</li>
+          ))
+        }
+      </ul>
+      <p class="mt-5 max-w-2xl text-[16px] text-[#3f5047]">
+        More people or new software won't fix these on their own. A clearer process will, and then the right system to
+        run it.
+      </p>
+    </div>
+  </section>
+
+  <!-- Method (#method) -->
+  <section id="method" class="scroll-mt-24 bg-white border-y border-[#E3E6DF]">
+    <div class={`${wrap} py-14 md:py-16`}>
+      <h2 class={h2}>Process first. Technology second.</h2>
+      <ol class="mt-7 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        {
+          METHOD.map((m, i) => (
+            <li class="flex flex-col gap-1.5 border-t-2 border-[#004C25] pt-3.5">
+              <span class="font-heading text-[13px] font-bold text-[#754000]">{String(i + 1).padStart(2, '0')}</span>
+              <span class="font-heading text-[17px] font-bold text-[#14231a]">{m}</span>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <!-- Paths (#paths) + certification box -->
+  <section id="paths" class="scroll-mt-24 bg-[#F7F7F3]">
+    <div class={`${wrap} py-16 md:py-[72px] flex flex-col gap-7`}>
+      <div>
+        <h2 class={h2}>Four ways to work with us</h2>
+        <p class="mt-2 text-lg text-[#4f5f55]">
+          Every engagement is scoped after a free assessment call and quoted in writing.
+        </p>
+      </div>
+      <ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        {
+          PATHS.map((p) => (
+            <li class="rounded-[14px] border border-[#E3E6DF] bg-white p-6 flex flex-col gap-2.5">
+              <h3 class="!text-[#004C25] font-heading text-xl font-bold">{p.t}</h3>
+              <p class="text-[15px] leading-relaxed text-[#3f5047]">{p.d}</p>
+              {p.list.length > 0 && (
+                <ul class="list-disc pl-5 text-[14px] leading-[1.7] text-[#3f5047]">
+                  {p.list.map((it) => (
+                    <li>{it}</li>
+                  ))}
+                </ul>
+              )}
+              <span class="mt-auto pt-2 text-[13px] text-[#4f5f55]">{p.f}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <div class="rounded-xl border border-[#e8dccb] bg-[#fbf7f1] px-5 py-4 text-[15px] leading-relaxed text-[#14231a]">
+        <strong>About certification:</strong> PromdiPreneur provides business improvement, ISO 9001 alignment and readiness
+        support. We do not issue certification. Only an independent, accredited certification body can do that, under a separate
+        engagement.
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="bg-[#F7F7F3]">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 pb-16">
+      <h2 class={h2}>Questions</h2>
+      <div class="mt-6 flex flex-col gap-2.5">
+        {
+          FAQS.map((f) => (
+            <details class="rounded-[10px] border border-[#E3E6DF] bg-white px-5 py-1">
+              <summary class="cursor-pointer min-h-[48px] flex items-center font-heading font-semibold text-[16px] text-[#14231a]">
+                {f.q}
+              </summary>
+              <p class="pb-4 text-[15px] leading-relaxed text-[#3f5047]">{f.a}</p>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA band -->
+  <section id="book" class="bg-[#F7F7F3]">
+    <div class={`${wrap} pb-20`}>
+      <div
+        class="rounded-[20px] bg-[#004C25] text-white px-6 py-10 md:px-10 md:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+      >
+        <div class="flex flex-col gap-2.5 max-w-2xl">
+          <h2 class="!text-white font-heading text-3xl font-extrabold">Start with a free 30-minute assessment call.</h2>
+          <p class="text-[16px] leading-relaxed text-[#d6eadc]">
+            Tell us what keeps going wrong. We'll tell you honestly where to start, and whether we're the right fit.
+          </p>
+        </div>
+        <a
+          href={BOOKING_URL}
+          data-event="book_call_click"
+          data-placement="bi_final"
+          class="btn-bright text-lg !px-6 shrink-0">{CTA_V2.assessment}</a
+        >
+      </div>
+    </div>
+  </section>
+</Layout>
