@@ -3,6 +3,8 @@
  * Wording follows the live portfolio (portfolio.promdipreneur.com/projects). No invented results.
  * K-Egg added with client approval (Allan, 2026-12-01).
  */
+import type { DestinationId } from './brand';
+
 export type WorkTone = 'live' | 'progress' | 'partner';
 
 export interface WorkV2 {
@@ -12,7 +14,9 @@ export interface WorkV2 {
   tone: WorkTone;
   line: string;
   /** Photo key for the four proof images (see src/pages/our-work.astro). */
-  photo?: 'freshStart' | 'socri' | 'minbizcon' | 'payroll';
+  photo?: 'freshStart' | 'freshStartSite' | 'socri' | 'minbizcon' | 'payroll';
+  /** Optional live link shown under the line (goes through the /go layer). */
+  link?: { dest: DestinationId; text: string };
 }
 
 export const WORK_V2: WorkV2[] = [
@@ -23,6 +27,15 @@ export const WORK_V2: WorkV2[] = [
     tone: 'live',
     line: 'Inquiries, quotes, crews, service and follow-up.',
     photo: 'freshStart',
+  },
+  {
+    id: 'fresh-start-website',
+    title: 'Fresh Start Cleaning: Website & Quote Requests',
+    badge: 'Our own company · Live',
+    tone: 'live',
+    line: 'Services, real client reviews and a free-quote form that goes straight into the CRM.',
+    photo: 'freshStartSite',
+    link: { dest: 'freshStartSite', text: 'freshstartclean.shop' },
   },
   {
     id: 'socri-website',

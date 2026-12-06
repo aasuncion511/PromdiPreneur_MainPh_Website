@@ -104,7 +104,8 @@ export type DestinationId =
   | 'email'
   | 'discoveryBooking'
   | 'discovery'
-  | 'socri';
+  | 'socri'
+  | 'freshStartSite';
 
 export interface Destination {
   url: string | null;
@@ -245,6 +246,17 @@ export const DESTINATIONS: Record<DestinationId, Destination> = {
     forwardUtm: false,
     status: 'verified',
     verifiedAt: '2026-11-30',
+  },
+  freshStartSite: {
+    // Allan, 2026-12-06: our own cleaning company's live GHL website, linked from the Our Work card.
+    goId: 'dst_freshstart',
+    url: 'https://freshstartclean.shop/home',
+    label: 'Fresh Start Cleaning Services website',
+    event: 'outbound_freshstart_click',
+    kind: 'site',
+    forwardUtm: false,
+    status: 'verified',
+    verifiedAt: '2026-12-06',
   },
 };
 

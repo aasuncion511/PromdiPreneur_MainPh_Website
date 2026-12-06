@@ -4,6 +4,7 @@ import Layout from '~/layouts/PageLayout.astro';
 import CtaBand from '~/components/promdi/CtaBand.astro';
 import TrackedLink from '~/components/promdi/TrackedLink.astro';
 import steamClean from '~/assets/images/hub/fresh-start-steam-clean.webp';
+import freshStartSite from '~/assets/images/hub/freshstart-site-hero-1200.webp';
 import socriSite from '~/assets/images/hub/socri-site-hero-1200.webp';
 import minbizDesk from '~/assets/images/hub/minbizcon-desk-blurred-1100.webp';
 import payrollDash from '~/assets/images/hub/payroll-dashboard-demo.webp';
@@ -19,6 +20,7 @@ const metadata = {
 
 const PHOTOS = {
   freshStart: { src: steamClean, alt: 'Fresh Start technician steam-cleaning a sofa', tag: '' },
+  freshStartSite: { src: freshStartSite, alt: 'The live Fresh Start Cleaning Services website', tag: '' },
   socri: { src: socriSite, alt: 'The live Socri Private Resort website', tag: '' },
   minbizcon: {
     src: minbizDesk,
@@ -26,6 +28,12 @@ const PHOTOS = {
     tag: '',
   },
   payroll: { src: payrollDash, alt: 'PromdiPreneur Payroll dashboard in Google Sheets (demo data)', tag: 'Demo data' },
+} as const;
+
+// Live sites get a browser frame and link through the /go layer.
+const FRAMES = {
+  socri: { dest: 'socri', host: 'socriresort.com' },
+  freshStartSite: { dest: 'freshStartSite', host: 'freshstartclean.shop' },
 } as const;
 
 const toneClass: Record<WorkTone, string> = {
@@ -50,17 +58,18 @@ const toneClass: Record<WorkTone, string> = {
         {
           WORK_V2.map((w) => {
             const ph = w.photo ? PHOTOS[w.photo] : null;
+            const frame = w.photo && w.photo in FRAMES ? FRAMES[w.photo as keyof typeof FRAMES] : null;
             return (
               <li class="flex flex-col overflow-hidden rounded-[14px] border border-[#E3E6DF] bg-white">
-                {ph && w.photo === 'socri' && (
-                  <TrackedLink dest="socri" placement="our_work" class="block no-underline">
+                {ph && frame && (
+                  <TrackedLink dest={frame.dest} placement="our_work" class="block no-underline">
                     <div
                       class="border-b border-[#E3E6DF] bg-[#eef0ea] px-3 py-2 flex items-center gap-2"
                       aria-hidden="true"
                     >
                       <span class="w-2.5 h-2.5 rounded-full bg-[#c9d0c6]" />
                       <span class="w-2.5 h-2.5 rounded-full bg-[#c9d0c6]" />
-                      <span class="ml-1 rounded-md bg-white px-2.5 py-0.5 text-xs text-[#4f5f55]">socriresort.com</span>
+                      <span class="ml-1 rounded-md bg-white px-2.5 py-0.5 text-xs text-[#4f5f55]">{frame.host}</span>
                     </div>
                     <Image
                       src={ph.src}
@@ -72,7 +81,7 @@ const toneClass: Record<WorkTone, string> = {
                     />
                   </TrackedLink>
                 )}
-                {ph && w.photo !== 'socri' && (
+                {ph && !frame && (
                   <div class="relative">
                     <Image
                       src={ph.src}
@@ -97,6 +106,15 @@ const toneClass: Record<WorkTone, string> = {
                   </span>
                   <h2 class="!text-[#14231a] font-heading text-lg font-bold leading-snug">{w.title}</h2>
                   <p class="text-[15px] text-[#3f5047]">{w.line}</p>
+                  {w.link && (
+                    <TrackedLink
+                      dest={w.link.dest}
+                      placement="our_work"
+                      class="mt-auto pt-1 text-[15px] font-semibold text-[#004C25] underline underline-offset-2"
+                    >
+                      {w.link.text} →
+                    </TrackedLink>
+                  )}
                 </div>
               </li>
             );

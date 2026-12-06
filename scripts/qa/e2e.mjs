@@ -282,8 +282,8 @@ const consent = (page, v) => page.evaluate((v) => localStorage.setItem('pp-analy
   }
   await page.goto(BASE + '/our-work');
   check(
-    'our-work: 11 projects with status badges; portfolio button tracked via /go/',
-    (await page.locator('main ul > li h2').count()) === 11 &&
+    'our-work: 12 projects with status badges; portfolio button tracked via /go/',
+    (await page.locator('main ul > li h2').count()) === 12 &&
       (await page.locator('main a[data-dest=portfolio]').getAttribute('href')) === '/go/dst_portfolio'
   );
   // Website v2: Messenger clicks and Book-a-call clicks are separate events (navigation blocked so the log survives).
