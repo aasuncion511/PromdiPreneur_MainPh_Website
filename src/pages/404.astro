@@ -1,7 +1,6 @@
 ---
-import TrackedLink from '~/components/promdi/TrackedLink.astro';
 import Layout from '~/layouts/PageLayout.astro';
-import { CTA } from '~/data/brand';
+import { BOOKING_URL, CTA, CTA_V2 } from '~/data/brand';
 import { getPermalink } from '~/utils/permalinks';
 const metadata = { title: 'Page not found', robots: { index: false, follow: false } };
 ---
@@ -14,7 +13,7 @@ const metadata = { title: 'Page not found', robots: { index: false, follow: fals
     <div class="mt-8 flex flex-wrap gap-3 justify-center">
       <a href={getPermalink('/')} class="btn-primary">Homepage</a>
       <a href={getPermalink('/products')} class="btn">{CTA.store}</a>
-      <TrackedLink dest="discovery" placement="404" sameTab class="btn">{CTA.primary}</TrackedLink>
+      <a href={BOOKING_URL} data-event="book_call_click" data-placement="404" class="btn">{CTA_V2.bookLong}</a>
     </div>
   </section>
 </Layout>

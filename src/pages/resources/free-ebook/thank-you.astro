@@ -4,7 +4,7 @@ import Layout from '~/layouts/PageLayout.astro';
 import Section from '~/components/promdi/Section.astro';
 import EbookCover from '~/components/promdi/EbookCover.astro';
 import TrackedLink from '~/components/promdi/TrackedLink.astro';
-import { BRAND, CTA, EBOOK, FEATURES } from '~/data/brand';
+import { BOOKING_URL, BRAND, CTA_V2, EBOOK, FEATURES } from '~/data/brand';
 
 // v3 §8.5. Live copy only when the guide is live; the download link appears only after a confirmed submission
 // in this browser session (sessionStorage flag set by EbookForm on server success) and only if the file ships.
@@ -53,10 +53,10 @@ const metadata = { title: 'Your Free Guide', robots: { index: false, follow: fal
     <div class="mt-12 rounded-2xl bg-[#eef4ee] p-6">
       <h2 class="text-xl font-bold">Want a hand putting it into practice?</h2>
       <p class="mt-2 text-muted">
-        The free Business Discovery takes about 5 minutes online and shows where to start. No call needed.
+        Book a free 30-minute Business Check-up with Allan. We'll show you where to start. No obligation.
       </p>
-      <TrackedLink dest="discovery" placement="ebook_thank_you" sameTab class="btn mt-4 bg-white"
-        >{CTA.primary}</TrackedLink
+      <a href={BOOKING_URL} data-event="book_call_click" data-placement="ebook_thank_you" class="btn mt-4 bg-white"
+        >{CTA_V2.bookLong}</a
       >
     </div>
   </Section>
