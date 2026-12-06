@@ -3,13 +3,13 @@ title: 'Privacy Policy'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-_Last updated: 30 October 2026_
+_Last updated: 6 December 2026_
 
 This notice explains, in plain English, what the PromdiPreneur website collects and why. It was written with the Philippine Data Privacy Act of 2012 (RA 10173) in mind. For any privacy question or request, email **admin@promdipreneur.com**.
 
 ## Who we are
 
-PromdiPreneur Business & AI Solutions is a business improvement, systems and AI automation practice based in Cagayan de Oro, Philippines.
+This website is run by **Immaris Global Enterprises OPC**, doing business as **PromdiPreneur Business & AI Solutions**, a business improvement, systems and AI automation practice based in Cagayan de Oro, Philippines. Immaris Global Enterprises OPC is responsible for the personal information collected through this site. Contact: **admin@promdipreneur.com**.
 
 ## What we collect when you send a question
 

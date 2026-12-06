@@ -3,9 +3,9 @@ title: 'Terms of Use'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-_Last updated: 30 October 2026_
+_Last updated: 6 December 2026_
 
-These terms cover your use of the PromdiPreneur website (promdipreneur.com).
+These terms cover your use of the PromdiPreneur website (promdipreneur.com), run by **Immaris Global Enterprises OPC**, doing business as **PromdiPreneur Business & AI Solutions**, Cagayan de Oro, Philippines. Contact: **admin@promdipreneur.com**.
 
 ## Information on this site
 
