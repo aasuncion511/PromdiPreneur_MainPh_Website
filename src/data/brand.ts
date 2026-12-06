@@ -7,8 +7,10 @@ export const BRAND = {
   name: 'PromdiPreneur',
   // Website v2 (Allan, 2026-12-05): full company name for footers/About; legal names inside /privacy and /terms stay.
   fullName: 'PromdiPreneur Business & AI Solutions',
-  // Allan, 2026-12-06: the registered business. PromdiPreneur Business & AI Solutions is its trade name.
-  legalName: 'Immaris Global Enterprises OPC',
+  // Allan, 2026-12-06: the legal operator TODAY is AJDA Enterprises, Inc. From January 2027 (once registered) it
+  // becomes 'Immaris Global Enterprises OPC', doing business as PromdiPreneur Business & AI Solutions.
+  // JANUARY SWITCH: change legalName here AND the operator line in src/pages/privacy.md + src/pages/terms.md.
+  legalName: 'AJDA Enterprises, Inc.',
   // Website v2 tagline. "From diskarte to systems." stays as the store line.
   slogan: 'Smarter Systems. Better Business.',
   // Allan, 2026-12-06: the company name is the job description. Shown next to the logo.

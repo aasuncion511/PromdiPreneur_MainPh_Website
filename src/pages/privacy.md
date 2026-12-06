@@ -9,7 +9,7 @@ This notice explains, in plain English, what the PromdiPreneur website collects 
 
 ## Who we are
 
-This website is run by **Immaris Global Enterprises OPC**, doing business as **PromdiPreneur Business & AI Solutions**, a business improvement, systems and AI automation practice based in Cagayan de Oro, Philippines. Immaris Global Enterprises OPC is responsible for the personal information collected through this site. Contact: **admin@promdipreneur.com**.
+This website is run by **PromdiPreneur Business & AI Solutions**, a business improvement, systems and AI automation practice in Cagayan de Oro, Philippines. The business is operated by **AJDA Enterprises, Inc.** AJDA Enterprises, Inc. is responsible for the personal information collected through this site. Contact: **admin@promdipreneur.com**.
 
 ## What we collect when you send a question
 
