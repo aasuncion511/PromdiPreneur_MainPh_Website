@@ -1,5 +1,6 @@
 ---
 import { Image } from 'astro:assets';
+import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
 import CtaBand from '~/components/promdi/CtaBand.astro';
 import TrackedLink from '~/components/promdi/TrackedLink.astro';
@@ -55,6 +56,14 @@ const h2 = '!text-[#004C25] font-heading text-3xl md:text-[2.25rem] font-extrabo
         <figcaption class="mt-3 text-sm text-[#4f5f55]">
           <strong class="block font-heading text-base text-[#14231a]">Allan Asuncion</strong>
           Founder, {BRAND.fullName} · Certified NLP Practitioner
+          <span class="mt-3 flex flex-wrap gap-x-4 gap-y-1">
+            <TrackedLink dest="linkedin" placement="about_photo" class="pp-text-link font-bold inline-flex items-center"
+              ><Icon name="tabler:brand-linkedin" class="w-4 h-4 mr-1" />LinkedIn</TrackedLink
+            >
+            <TrackedLink dest="portfolio" placement="about_photo" class="pp-text-link font-bold"
+              >Portfolio →</TrackedLink
+            >
+          </span>
         </figcaption>
       </figure>
       <div class="flex flex-col gap-5 text-lg leading-relaxed text-[#14231a]">
@@ -130,12 +139,28 @@ const h2 = '!text-[#004C25] font-heading text-3xl md:text-[2.25rem] font-extrabo
 
   <section class="bg-[#F7F7F3]">
     <div class={`${wrap} py-14 md:py-16`}>
-      <p class="mt-6 text-[16px] text-[#3f5047]">
-        Project history and case studies:
-        <TrackedLink dest="portfolio" placement="about_page" class="pp-text-link font-bold"
-          >View the full portfolio →</TrackedLink
-        >
-      </p>
+      <div
+        class="rounded-[20px] border border-[#E3E6DF] bg-white p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6"
+      >
+        <div class="max-w-2xl">
+          <p class="font-heading text-[13px] font-semibold uppercase tracking-[0.08em] text-[#754000]">
+            Allan's portfolio
+          </p>
+          <h2 class="mt-1 !text-[#004C25] font-heading text-2xl md:text-3xl font-extrabold">See the work in detail</h2>
+          <p class="mt-2 text-[16px] text-[#3f5047]">
+            Case studies of the systems Allan has built, the tools he works in, and his career history. Written in
+            English for agencies and international clients.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <TrackedLink dest="portfolio" placement="about_page" class="btn btn-primary !px-6"
+            >View the portfolio →</TrackedLink
+          >
+          <TrackedLink dest="linkedin" placement="about_page" class="btn bg-white !px-6"
+            ><Icon name="tabler:brand-linkedin" class="w-5 h-5 mr-1.5" />LinkedIn</TrackedLink
+          >
+        </div>
+      </div>
     </div>
   </section>
   <CtaBand placement="about_final" />
