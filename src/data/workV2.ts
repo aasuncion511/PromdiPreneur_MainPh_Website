@@ -14,7 +14,7 @@ export interface WorkV2 {
   tone: WorkTone;
   line: string;
   /** Photo key for the four proof images (see src/pages/our-work.astro). */
-  photo?: 'freshStart' | 'freshStartSite' | 'socri' | 'minbizcon' | 'payroll';
+  photo?: 'freshStart' | 'freshStartSite' | 'socri' | 'kegg' | 'minbizcon' | 'payroll';
   /** Optional live link shown under the line (goes through the /go layer). */
   link?: { dest: DestinationId; text: string };
 }
@@ -66,6 +66,7 @@ export const WORK_V2: WorkV2[] = [
     badge: 'Client · Blueprint delivered',
     tone: 'live',
     line: 'Business blueprint for handling Facebook inquiries, steadier daily operations and future branches.',
+    photo: 'kegg',
   },
   {
     id: 'digital-store',
