@@ -36,7 +36,7 @@ export const SERVICE_MENU: ServicePillar[] = [
         title: 'Get more inquiries',
         items: [
           'SalesAssist Messenger replies',
-          'Landing page & inquiry form',
+          'Sales funnels & landing pages',
           'Local ads campaign launch',
           'Monthly social media content',
         ],
@@ -67,6 +67,7 @@ export const SERVICE_MENU: ServicePillar[] = [
         items: [
           'Business systems setup',
           'AI & workflow automation',
+          'GoHighLevel setup & snapshots',
           'Custom systems: booking, payments, job tracking',
         ],
       },
