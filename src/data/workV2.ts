@@ -14,7 +14,7 @@ export interface WorkV2 {
   tone: WorkTone;
   line: string;
   /** Photo key for the four proof images (see src/pages/our-work.astro). */
-  photo?: 'freshStart' | 'freshStartSite' | 'socri' | 'kegg' | 'minbizcon' | 'payroll';
+  photo?: 'freshStart' | 'freshStartSite' | 'socri' | 'kegg' | 'store' | 'kits' | 'minbizcon' | 'payroll';
   /** Optional live link shown under the line (goes through the /go layer). */
   link?: { dest: DestinationId; text: string };
 }
@@ -74,6 +74,7 @@ export const WORK_V2: WorkV2[] = [
     badge: 'Our own · Live',
     tone: 'live',
     line: 'One GHL store, two post-purchase journeys.',
+    photo: 'store',
   },
   {
     id: 'payroll',
@@ -89,6 +90,7 @@ export const WORK_V2: WorkV2[] = [
     badge: 'Our product · Live',
     tone: 'live',
     line: 'Operations know-how from a real cleaning company, sold through a funnel.',
+    photo: 'kits',
   },
   {
     id: 'meta-ads',
