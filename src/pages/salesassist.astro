@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
+import bakeryPhoto from '~/assets/images/ai/no-customer-forgotten.webp';
 import Layout from '~/layouts/PageLayout.astro';
 import TrackedLink from '~/components/promdi/TrackedLink.astro';
 import { BOOKING_URL, CTA_V2, FREE_STEP } from '~/data/brand';
@@ -196,21 +198,36 @@ const eyebrow = 'font-heading text-[13px] font-semibold uppercase tracking-[0.08
   <section id="check" class="bg-[#F7F7F3]">
     <div class={`${wrap} pb-16`}>
       <div
-        class="rounded-[20px] bg-[#004C25] text-white px-6 py-10 md:px-10 md:py-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6"
+        class="rounded-[20px] border border-[#004C25]/15 bg-[#EAF4ED] p-5 md:p-8 grid lg:grid-cols-[.9fr_1.1fr] gap-6 lg:gap-10 items-center"
       >
-        <div class="flex flex-col gap-2.5 max-w-2xl">
-          <h2 class="!text-white font-heading text-3xl font-extrabold">Not sure which plan fits?</h2>
-          <p class="text-[16px] leading-relaxed text-[#d6eadc]">
-            {FREE_STEP}: we look at how customers find and reach you, then recommend one first step.
+        <figure class="m-0">
+          <Image
+            src={bakeryPhoto}
+            alt="A bakery owner checks his phone while a customer collects her order"
+            widths={[480, 760]}
+            sizes="(min-width: 1024px) 460px, 100vw"
+            class="w-full aspect-[4/3] object-cover rounded-2xl"
+            loading="lazy"
+          />
+          <figcaption class="mt-2 text-[12px] text-[#4f5f55]">AI-generated image.</figcaption>
+        </figure>
+        <div class="flex flex-col gap-4">
+          <h2 class="!text-[#004C25] font-heading text-3xl font-extrabold">Not sure which plan fits?</h2>
+          <p class="text-[16px] leading-relaxed text-[#3f5047]">
+            {FREE_STEP}: we look at how customers find and reach you, then recommend one first step. No obligation, no
+            hard sell.
           </p>
-        </div>
-        <div class="flex flex-col sm:flex-row gap-3 shrink-0">
-          <a href={BOOKING_URL} data-event="book_call_click" data-placement="sa_check" class="btn-bright text-lg !px-6"
-            >{CTA_V2.bookLong}</a
-          >
-          <TrackedLink dest="messenger" placement="sa_check" class="btn-ghost-dark text-lg !px-6"
-            >{CTA_V2.messengerShort}</TrackedLink
-          >
+          <div class="flex flex-col sm:flex-row gap-3">
+            <a
+              href={BOOKING_URL}
+              data-event="book_call_click"
+              data-placement="sa_check"
+              class="btn-bright text-lg !px-6">{CTA_V2.bookLong}</a
+            >
+            <TrackedLink dest="messenger" placement="sa_check" class="btn bg-white text-lg !px-6"
+              >{CTA_V2.messengerShort}</TrackedLink
+            >
+          </div>
         </div>
       </div>
     </div>

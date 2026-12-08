@@ -10,16 +10,16 @@ const {
 } = Astro.props;
 ---
 
-<section class="bg-[#004C25] text-[#d6eadc] py-16 md:py-20 text-center">
+<section class="bg-[#EAF4ED] border-t border-[#004C25]/10 text-[#3f5047] py-16 md:py-20 text-center">
   <div class="max-w-3xl mx-auto px-4 sm:px-6">
-    <h2 class="!text-white font-heading text-3xl md:text-4xl font-extrabold">{title}</h2>
+    <h2 class="!text-[#004C25] font-heading text-3xl md:text-4xl font-extrabold">{title}</h2>
     <p class="mt-4 text-lg">{body}</p>
     <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-3 justify-center">
       <TrackedLink dest="messenger" placement={placement} class="btn-bright text-lg !px-6 gap-2.5">
         <Icon name="tabler:brand-messenger" class="w-5 h-5" aria-hidden="true" />
         {CTA_V2.messenger}
       </TrackedLink>
-      <a href={BOOKING_URL} data-event="book_call_click" data-placement={placement} class="btn-ghost-dark text-lg !px-6"
+      <a href={BOOKING_URL} data-event="book_call_click" data-placement={placement} class="btn bg-white text-lg !px-6"
         >{CTA_V2.bookLong}</a
       >
     </div>
