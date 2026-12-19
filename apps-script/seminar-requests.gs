@@ -93,14 +93,19 @@ function sheet_() {
 }
 
 function alert_(row, to) {
-  var subject =
-    'New Beyond ChatGPT request: ' + clip_(row.organization, 80) + ' (' + clip_(row.orgType, 30) + ')';
+  var subject = 'New Beyond ChatGPT request: ' + clip_(row.organization, 80) + ' (' + clip_(row.orgType, 30) + ')';
   var text =
     (row.note || '') +
     '\n\nReply within one business day to confirm fit, date and format.\n' +
     'Sheet: ' +
     SpreadsheetApp.getActiveSpreadsheet().getUrl();
-  MailApp.sendEmail({ to: to, subject: subject, body: text, replyTo: String(row.email || to), name: 'PromdiPreneur website' });
+  MailApp.sendEmail({
+    to: to,
+    subject: subject,
+    body: text,
+    replyTo: String(row.email || to),
+    name: 'PromdiPreneur website',
+  });
 }
 
 /** Stops spreadsheet formulas sneaking in through form answers (=, +, -, @ at the start of a cell). */
