@@ -1,9 +1,9 @@
 ---
+import PageHero from '~/components/m2a/PageHero.astro';
 import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
 import SeminarRequestForm from '~/components/m2a/SeminarRequestForm.astro';
 import RequestByEmail from '~/components/m2a/RequestByEmail.astro';
-import { Image } from 'astro:assets';
 import seminarPhoto from '~/assets/images/rebuild/seminar.jpg';
 
 import { SEMINAR_AGENDA, SEMINAR_SEES } from '~/data/offers';
@@ -35,50 +35,44 @@ const DETAILS = [
   'Free for qualified organizations',
 ];
 const total = SEMINAR_AGENDA.reduce((n, a) => n + a.min, 0);
-const wrap = 'max-w-7xl mx-auto px-4 sm:px-6';
-const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
+const wrap = 'max-w-[1120px] mx-auto px-5 sm:px-8';
+const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.02em] text-[#10241C]';
 ---
 
 <Layout metadata={metadata} services={services}>
-  <section class="bg-[#0B3D2E] text-[#BFD8CC] overflow-hidden" aria-labelledby="bc-title">
-    <div class={`${wrap} py-14 md:py-24 grid lg:grid-cols-[1.1fr_.9fr] gap-12 items-center`}>
-      <div>
-        <h1 id="bc-title" class="!text-white text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight">
-          Beyond ChatGPT
-        </h1>
-        <p class="mt-6 text-xl md:text-2xl leading-relaxed text-[#e4efe9] max-w-2xl">
-          What AI can really do for your organization, and how to get it right the first time.
-        </p>
-        <ul class="mt-7 flex flex-wrap gap-2 m-0 p-0 list-none">
-          {
-            DETAILS.map((d) => (
-              <li class="rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 font-heading text-sm font-semibold text-white">
-                {d}
-              </li>
-            ))
-          }
-        </ul>
-        <a
-          href="#request"
-          data-event="cta_beyond_chatgpt_click"
-          data-placement="seminar_hero"
-          class="btn-bright mt-9 text-lg !px-7">Request your free seminar</a
-        >
-      </div>
-      <!-- Illustrative photo of an executive seminar (Allan, 2026-12-19); not a past PromdiPreneur event. -->
-      <Image
-        src={seminarPhoto}
-        alt="Leaders at round tables watching a live AI demonstration on a projector screen"
-        widths={[640, 960, 1264]}
-        sizes="(min-width: 1024px) 520px, 100vw"
-        loading="eager"
-        fetchpriority="high"
-        class="w-full h-auto rounded-3xl shadow-2xl ring-1 ring-white/10 object-cover aspect-[3/2]"
-      />
-    </div>
-  </section>
+  <PageHero
+    id="bc-title"
+    photo={seminarPhoto}
+    alt="Leaders at round tables watching a live AI demonstration on a projector screen"
+    position="50% 50%"
+  >
+    <h1
+      id="bc-title"
+      class="!text-white text-[2.5rem] sm:text-5xl lg:text-[3.4rem] font-bold tracking-[-0.025em] leading-[1.06]"
+    >
+      Beyond ChatGPT
+    </h1>
+    <p class="mt-6 text-lg md:text-xl leading-relaxed text-[#D7E6DE] max-w-2xl">
+      What AI can really do for your organization, and how to get it right the first time.
+    </p>
+    <ul class="mt-7 flex flex-wrap gap-2 m-0 p-0 list-none">
+      {
+        DETAILS.map((d) => (
+          <li class="rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 font-heading text-sm font-semibold text-white">
+            {d}
+          </li>
+        ))
+      }
+    </ul>
+    <a
+      href="#request"
+      data-event="cta_beyond_chatgpt_click"
+      data-placement="seminar_hero"
+      class="btn-bright mt-9 text-lg !px-7">Request your free seminar</a
+    >
+  </PageHero>
 
-  <section class="py-16 md:py-24" aria-labelledby="see-title">
+  <section class="bg-[#F4F4F0] py-20 md:py-28" aria-labelledby="see-title">
     <div class={wrap}>
       <h2 id="see-title" class={h2}>A practical preview, in plain language</h2>
       <ul class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 m-0 p-0 list-none">
@@ -95,7 +89,7 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
     </div>
   </section>
 
-  <section class="bg-white py-16 md:py-24 border-y border-[#e7eae4]" aria-labelledby="agenda-title">
+  <section class="bg-white py-20 md:py-28" aria-labelledby="agenda-title">
     <div class={`${wrap} grid lg:grid-cols-[.8fr_1.2fr] gap-10 lg:gap-16`}>
       <div>
         <h2 id="agenda-title" class={h2}>{total} minutes, start to finish</h2>
@@ -127,7 +121,7 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
     </div>
   </section>
 
-  <section id="request" class="py-16 md:py-24" aria-labelledby="request-title">
+  <section id="request" class="bg-[#F4F4F0] py-20 md:py-28" aria-labelledby="request-title">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
       <h2 id="request-title" class={h2}>Request your free seminar</h2>
       <p class="mt-4 text-lg">
@@ -174,13 +168,13 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
       </p>
     </div>
   </section>
-  <section class="bg-white py-16 md:py-24 border-t border-[#e7eae4]" aria-labelledby="after-title">
+  <section class="bg-white py-20 md:py-28" aria-labelledby="after-title">
     <div class={wrap}>
       <h2 id="after-title" class={`${h2} max-w-3xl`}>Most organizations leave with a clear first step</h2>
       <p class="mt-4 text-lg max-w-3xl">If you want help, we’ll show you two ways forward. No obligation.</p>
       <ul class="mt-8 grid md:grid-cols-2 gap-4 m-0 p-0 list-none">
         <li class="rounded-2xl bg-[#0B3D2E] text-[#e4efe9] p-6">
-          <p class="font-heading text-sm font-bold uppercase tracking-[0.1em] text-[#E2C29B]">Full program</p>
+          <p class="font-heading text-sm font-bold text-[#E2C29B]">Full program</p>
           <a
             href="/manual-to-ai"
             data-event="program_click"
@@ -191,7 +185,7 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
           <p class="mt-2">Review → Fix → Plan → Automate</p>
         </li>
         <li class="rounded-2xl bg-white border border-[#dfe3dc] p-6">
-          <p class="font-heading text-sm font-bold uppercase tracking-[0.1em] text-[#8B5E34]">AI training only</p>
+          <p class="font-heading text-sm font-bold text-[#8B5E34]">AI training only</p>
           <a
             href="/ai-leap"
             data-event="leap_click"

@@ -1,4 +1,6 @@
 ---
+import PageHero from '~/components/m2a/PageHero.astro';
+import portrait from '~/assets/images/rebuild/allan-portrait-studio.jpg';
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
@@ -78,20 +80,25 @@ const GALLERY = [
     cls: 'col-span-2 aspect-[16/9]',
   },
 ];
-const wrap = 'max-w-7xl mx-auto px-4 sm:px-6';
-const h2 = 'text-3xl md:text-[2.4rem] leading-tight font-extrabold';
+const wrap = 'max-w-[1120px] mx-auto px-5 sm:px-8';
+const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.02em] text-[#10241C]';
 ---
 
 <Layout metadata={metadata}>
-  <section class="bg-[#0B3D2E] text-[#BFD8CC]" aria-labelledby="about-title">
-    <div class={`${wrap} py-14 md:py-20`}>
-      <h1 id="about-title" class="!text-white text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight max-w-4xl">
-        Built on 20+ years of operations, focused on AI that works
-      </h1>
-    </div>
-  </section>
+  <PageHero id="about-title" photo={portrait} alt="Allan Asuncion, founder of PromdiPreneur" position="50% 12%">
+    <h1
+      id="about-title"
+      class="!text-white text-[2.5rem] sm:text-5xl lg:text-[3.4rem] font-bold tracking-[-0.025em] leading-[1.06]"
+    >
+      Built on 20+ years of operations, focused on AI that works
+    </h1>
+    <p class="mt-6 text-lg md:text-xl leading-relaxed text-[#D7E6DE]">
+      PromdiPreneur is led by Allan Asuncion: operations manager, business owner and systems builder, now helping
+      cooperatives and corporations fix their processes and put AI to work.
+    </p>
+  </PageHero>
 
-  <section class="py-16 md:py-20" aria-labelledby="story-title">
+  <section class="bg-[#F4F4F0] py-20 md:py-28" aria-labelledby="story-title">
     <div class={`${wrap} grid md:grid-cols-[1fr_1.4fr] gap-10 md:gap-16 items-start`}>
       <div>
         <h2 id="story-title" class={h2}>From coaching practice to business and AI solutions</h2>
@@ -118,7 +125,7 @@ const h2 = 'text-3xl md:text-[2.4rem] leading-tight font-extrabold';
     </div>
   </section>
 
-  <section class="bg-white py-16 md:py-20 border-y border-[#e7eae4]" aria-labelledby="founder-title">
+  <section class="bg-white py-20 md:py-28" aria-labelledby="founder-title">
     <div class={`${wrap} grid md:grid-cols-[260px_1fr] gap-10 md:gap-14 items-start`}>
       <figure class="m-0 max-w-[260px]">
         <Image
@@ -136,7 +143,9 @@ const h2 = 'text-3xl md:text-[2.4rem] leading-tight font-extrabold';
             <TrackedLink dest="linkedin" placement="about_photo" class="pp-text-link"
               ><Icon name="tabler:brand-linkedin" class="w-4 h-4" />LinkedIn</TrackedLink
             >
-            <TrackedLink dest="portfolio" placement="about_photo" class="pp-text-link">Portfolio →</TrackedLink>
+            <TrackedLink dest="portfolio" placement="about_photo" class="pp-text-link"
+              >Portfolio <Icon name="tabler:arrow-right" class="w-4 h-4" aria-hidden="true" /></TrackedLink
+            >
           </span>
         </figcaption>
       </figure>
@@ -170,14 +179,14 @@ const h2 = 'text-3xl md:text-[2.4rem] leading-tight font-extrabold';
     </div>
   </section>
 
-  <section class="py-16 md:py-20" aria-labelledby="philosophy-title">
+  <section class="bg-[#F4F4F0] py-20 md:py-28" aria-labelledby="philosophy-title">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
       <h2 id="philosophy-title" class="text-4xl md:text-5xl font-extrabold">People first. Then systems. Then AI.</h2>
       <p class="mt-5 text-xl">“The owner and the people in the business are the soul of the company.”</p>
     </div>
   </section>
 
-  <section class="bg-white py-16 md:py-20 border-y border-[#e7eae4]" aria-labelledby="journey-title">
+  <section class="bg-white py-20 md:py-28" aria-labelledby="journey-title">
     <div class={`${wrap} grid lg:grid-cols-[1fr_.8fr] gap-10 items-start`}>
       <div class="lg:sticky lg:top-28">
         <h2 id="journey-title" class={h2}>Our journey</h2>

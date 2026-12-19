@@ -20,16 +20,14 @@ const { steps, variant = 'get' } = Astro.props;
         </p>
         <p class="mt-3 font-semibold text-[#0B3D2E]">{s.line}</p>
         <p class="mt-3 text-[15px] text-[#3E4A44]">
-          <span class="block font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-[#8B5E34]">
+          <span class="block font-heading text-[13px] font-semibold text-[#8B5E34]">
             {variant === 'leap' ? 'We deliver' : 'You get'}
           </span>
           {s.get}
         </p>
         {variant === 'leap' && s.result && (
           <p class="mt-auto pt-4 text-[15px] text-[#0B3D2E]">
-            <span class="block font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-[#8B5E34]">
-              Result
-            </span>
+            <span class="block font-heading text-[13px] font-semibold text-[#8B5E34]">Result</span>
             <strong>{s.result}</strong>
           </p>
         )}

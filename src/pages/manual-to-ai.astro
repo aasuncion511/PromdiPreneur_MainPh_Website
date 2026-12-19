@@ -1,4 +1,5 @@
 ---
+import PageHero from '~/components/m2a/PageHero.astro';
 import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
 import JourneyDiagram from '~/components/m2a/JourneyDiagram.astro';
@@ -8,7 +9,6 @@ import CtaBand from '~/components/m2a/CtaBand.astro';
 import ProofCard from '~/components/m2a/ProofCard.astro';
 import FounderBlock from '~/components/m2a/FounderBlock.astro';
 import minbizDesk from '~/assets/images/rebuild/minbizcon-registration.jpg';
-import { Image } from 'astro:assets';
 import coachingPhoto from '~/assets/images/rebuild/allan-coaching-team.jpg';
 import {
   AUDITOR_LINE,
@@ -59,50 +59,44 @@ const START = [
   { k: 'Then', title: 'Review', line: 'See how the business really runs, with your starting numbers.' },
   { k: 'You decide', title: 'Fix, Plan, Automate', line: 'You choose how far to go.' },
 ];
-const wrap = 'max-w-7xl mx-auto px-4 sm:px-6';
-const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
+const wrap = 'max-w-[1120px] mx-auto px-5 sm:px-8';
+const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.02em] text-[#10241C]';
 ---
 
 <Layout metadata={metadata} services={services}>
-  <section class="bg-[#0B3D2E] text-[#BFD8CC]" aria-labelledby="m2a-title">
-    <div class={`${wrap} py-14 md:py-24 grid lg:grid-cols-[1.1fr_.9fr] gap-12 items-center`}>
-      <div>
-        <h1 id="m2a-title" class="!text-white text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight">
-          Manual <span class="text-[#6CC24A]" aria-hidden="true">→</span><span class="sr-only">to</span> AI
-        </h1>
-        <p class="mt-6 text-xl md:text-2xl text-[#e4efe9]">
-          Our flagship program for cooperatives and corporations: fix how the work is done, then add AI that pays off.
-        </p>
-        <p class="mt-3 font-heading text-2xl font-extrabold text-[#6CC24A]">{CORE_LINE}</p>
-        <div class="mt-9 flex flex-col sm:flex-row sm:flex-wrap gap-3">
-          <a
-            href={SEMINAR_URL}
-            data-event="cta_beyond_chatgpt_click"
-            data-placement="m2a_hero"
-            class="btn-bright text-lg !px-7 sm:whitespace-nowrap">{CTA_M2A.long}</a
-          >
-          <a
-            href={CHECKUP_URL}
-            data-event="checkup_click"
-            data-placement="m2a_hero"
-            class="btn-ghost-dark text-lg !px-7 sm:whitespace-nowrap">{CTA_M2A.checkup}</a
-          >
-        </div>
-      </div>
-      <!-- Real photo from Allan's Drive (2026-12-19): Allan coaching a team during his earlier corporate work. -->
-      <Image
-        src={coachingPhoto}
-        alt="Allan Asuncion leading a working session with a team around a table"
-        widths={[640, 960, 1280, 1600]}
-        sizes="(min-width: 1024px) 520px, 100vw"
-        loading="eager"
-        fetchpriority="high"
-        class="w-full h-auto rounded-3xl shadow-2xl ring-1 ring-white/10 object-cover aspect-[3/2]"
-      />
+  <PageHero
+    id="m2a-title"
+    photo={coachingPhoto}
+    alt="Allan Asuncion leading a working session with a team around a table"
+    position="55% 40%"
+  >
+    <h1
+      id="m2a-title"
+      class="!text-white text-[2.5rem] sm:text-5xl lg:text-[3.4rem] font-bold tracking-[-0.025em] leading-[1.06]"
+    >
+      Manual <span class="text-[#6CC24A]" aria-hidden="true">→</span><span class="sr-only">to</span> AI
+    </h1>
+    <p class="mt-6 text-lg md:text-xl leading-relaxed text-[#D7E6DE]">
+      Our flagship program for cooperatives and corporations: fix how the work is done, then add AI that pays off.
+    </p>
+    <p class="mt-3 font-heading text-2xl font-extrabold text-[#6CC24A]">{CORE_LINE}</p>
+    <div id="hero-ctas" class="mt-9 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+      <a
+        href={SEMINAR_URL}
+        data-event="cta_beyond_chatgpt_click"
+        data-placement="m2a_hero"
+        class="btn-bright text-lg !px-7 sm:whitespace-nowrap">{CTA_M2A.long}</a
+      >
+      <a
+        href={CHECKUP_URL}
+        data-event="checkup_click"
+        data-placement="m2a_hero"
+        class="btn-ghost-dark text-lg !px-7 sm:whitespace-nowrap">{CTA_M2A.checkup}</a
+      >
     </div>
-  </section>
+  </PageHero>
 
-  <section class="py-16 md:py-24" aria-labelledby="problem-title">
+  <section class="bg-[#F4F4F0] py-20 md:py-28" aria-labelledby="problem-title">
     <div class={wrap}>
       <h2 id="problem-title" class={`${h2} max-w-3xl`}>Most processes aren’t ready for AI yet</h2>
       <div class="mt-10 grid md:grid-cols-2 gap-4">
@@ -118,7 +112,7 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
     </div>
   </section>
 
-  <section class="bg-white py-16 md:py-24 border-y border-[#e7eae4]" aria-labelledby="journey-title">
+  <section class="bg-white py-20 md:py-28" aria-labelledby="journey-title">
     <div class={wrap}>
       <h2 id="journey-title" class={h2}>Review → Fix → Plan → Automate</h2>
       <JourneyDiagram
@@ -137,14 +131,14 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
     </div>
   </section>
 
-  <section class="py-16 md:py-24" aria-labelledby="ba-title">
+  <section class="bg-[#F4F4F0] py-20 md:py-28" aria-labelledby="ba-title">
     <div class={wrap}>
       <h2 id="ba-title" class={`${h2} mb-10`}>From manual to AI-powered</h2>
       <BeforeAfterTable />
     </div>
   </section>
 
-  <section class="bg-white py-16 md:py-24 border-y border-[#e7eae4]" aria-labelledby="iso-title">
+  <section class="bg-white py-20 md:py-28" aria-labelledby="iso-title">
     <div class={wrap}>
       <h2 id="iso-title" class={h2}>Why ISO 9001</h2>
       <div class="mt-10 grid md:grid-cols-3 gap-4">
@@ -171,7 +165,7 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
     </div>
   </section>
 
-  <section class="py-16 md:py-24" aria-labelledby="stay-title">
+  <section class="bg-[#F4F4F0] py-20 md:py-28" aria-labelledby="stay-title">
     <div class={wrap}>
       <h2 id="stay-title" class={h2}>And we stay with you</h2>
       <div class="mt-10 grid md:grid-cols-3 md:divide-x divide-[#dfe3dc] border-y border-[#dfe3dc]">
@@ -188,13 +182,9 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
     </div>
   </section>
 
-  <section class="bg-white py-16 md:py-24 border-y border-[#e7eae4]" aria-labelledby="example-title">
+  <section class="bg-white py-20 md:py-28" aria-labelledby="example-title">
     <div class={wrap}>
-      <p
-        class="inline-flex rounded-full bg-[#EDE6D8] px-3 py-1 font-heading text-xs font-bold uppercase tracking-[0.12em] text-[#8B5E34]"
-      >
-        Illustrative example
-      </p>
+      <p class="block text-sm font-semibold text-[#8B5E34]">Illustrative example</p>
       <h2 id="example-title" class={`${h2} mt-4`}>A cooperative loan process</h2>
       <ol class="mt-10 grid md:grid-cols-4 gap-4 m-0 p-0 list-none">
         {
@@ -230,14 +220,14 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
     </div>
   </section>
 
-  <section class="pb-16 md:pb-24" aria-labelledby="start-title">
+  <section class="bg-[#F4F4F0] pb-20 md:pb-28" aria-labelledby="start-title">
     <div class={wrap}>
       <h2 id="start-title" class={h2}>How to start</h2>
       <ol class="mt-10 grid md:grid-cols-3 gap-4 m-0 p-0 list-none">
         {
           START.map((s) => (
             <li class="rounded-2xl bg-white border border-[#dfe3dc] p-6">
-              <p class="font-heading text-sm font-bold uppercase tracking-[0.12em] text-[#8B5E34]">{s.k}</p>
+              <p class="font-heading text-sm font-bold text-[#8B5E34]">{s.k}</p>
               <h3 class="mt-1 text-xl font-extrabold">{s.title}</h3>
               <p class="mt-2">{s.line}</p>
             </li>
@@ -247,7 +237,7 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
     </div>
   </section>
 
-  <section class="bg-white py-16 md:py-24 border-t border-[#e7eae4]" aria-labelledby="m2a-proof-title">
+  <section class="bg-white py-20 md:py-28" aria-labelledby="m2a-proof-title">
     <div class={wrap}>
       <h2 id="m2a-proof-title" class={h2}>Systems we’ve built and run</h2>
       <div class="mt-10">
@@ -260,7 +250,9 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
           placement="m2a_proof"
         />
       </div>
-      <a href="/our-work" class="pp-text-link mt-6">See all our work →</a>
+      <a href="/our-work" class="pp-text-link mt-6"
+        >See all our work <Icon name="tabler:arrow-right" class="w-4 h-4" aria-hidden="true" /></a
+      >
       <div class="mt-14 md:mt-20 pt-14 md:pt-20 border-t border-[#e7eae4]">
         <FounderBlock placement="m2a_proof" />
       </div>

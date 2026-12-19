@@ -1,4 +1,5 @@
 ---
+import PageHero from '~/components/m2a/PageHero.astro';
 import { Image } from 'astro:assets';
 import Layout from '~/layouts/PageLayout.astro';
 import CtaBand from '~/components/m2a/CtaBand.astro';
@@ -36,30 +37,28 @@ const TRACK = [
     text: 'B2B bills payment and travel platform, with API deals with Bayad Center, Globe and Via Philippines.',
   },
 ];
-const wrap = 'max-w-7xl mx-auto px-4 sm:px-6';
-const h2 = 'text-3xl md:text-[2.4rem] leading-tight font-extrabold';
+const wrap = 'max-w-[1120px] mx-auto px-5 sm:px-8';
+const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.02em] text-[#10241C]';
 const imgCls = 'w-full aspect-[16/10] object-cover object-top rounded-2xl';
+import { Icon } from 'astro-icon/components';
 ---
 
 <Layout metadata={metadata}>
-  <section class="bg-[#0B3D2E] text-[#BFD8CC]" aria-labelledby="work-title">
-    <div class={`${wrap} py-14 md:py-20`}>
-      <h1 id="work-title" class="!text-white text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight max-w-4xl">
-        We build and run real systems
-      </h1>
-      <p class="mt-5 text-xl text-[#e4efe9] max-w-2xl">In our own businesses and for clients.</p>
-    </div>
-  </section>
+  <PageHero id="work-title">
+    <h1
+      id="work-title"
+      class="!text-white text-[2.5rem] sm:text-5xl lg:text-[3.4rem] font-bold tracking-[-0.025em] leading-[1.06]"
+    >
+      We build and run real systems
+    </h1>
+    <p class="mt-5 text-lg md:text-xl text-[#D7E6DE] max-w-2xl">In our own businesses and for clients.</p>
+  </PageHero>
 
   <!-- MinBizCon: full write-up -->
-  <section class="py-16 md:py-20" aria-labelledby="mbc-title">
+  <section class="bg-[#F4F4F0] py-20 md:py-28" aria-labelledby="mbc-title">
     <div class={`${wrap} grid lg:grid-cols-2 gap-10 items-center`}>
       <div>
-        <p
-          class="inline-flex self-start rounded-full bg-[#eaf3e4] text-[#0B3D2E] px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-[0.08em]"
-        >
-          Official Digital Check-In Partner
-        </p>
+        <p class="block text-sm font-semibold text-[#8B5E34]">Official Digital Check-In Partner</p>
         <h2 id="mbc-title" class={h2}>35th Mindanao Business Conference</h2>
         <p class="mt-4 text-lg">
           We spotted the risk in a manual registration plan, then designed and ran QR registration, daily check-in
@@ -96,7 +95,7 @@ const imgCls = 'w-full aspect-[16/10] object-cover object-top rounded-2xl';
     </div>
   </section>
 
-  <section class="bg-white py-16 md:py-20 border-y border-[#e7eae4]" aria-label="Client and own-company systems">
+  <section class="bg-white py-20 md:py-28" aria-label="Client and own-company systems">
     <div class={`${wrap} grid md:grid-cols-2 gap-10`}>
       <article>
         <Image
@@ -107,14 +106,12 @@ const imgCls = 'w-full aspect-[16/10] object-cover object-top rounded-2xl';
           class={imgCls}
           loading="lazy"
         />
-        <p
-          class="inline-flex self-start rounded-full bg-[#eaf3e4] text-[#0B3D2E] px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-[0.08em] mt-6"
-        >
-          Client · Live
-        </p>
+        <p class="block text-sm font-semibold text-[#8B5E34] mt-6">Client · Live</p>
         <h2 class="text-2xl md:text-3xl font-extrabold">Socri Private Resort</h2>
         <p class="mt-3 text-lg">Website, availability calendar and booking requests.</p>
-        <TrackedLink dest="socri" placement="our_work" class="pp-text-link mt-2">socriresort.com →</TrackedLink>
+        <TrackedLink dest="socri" placement="our_work" class="pp-text-link mt-2"
+          >socriresort.com <Icon name="tabler:arrow-right" class="w-4 h-4" aria-hidden="true" /></TrackedLink
+        >
       </article>
       <article>
         <Image
@@ -125,18 +122,14 @@ const imgCls = 'w-full aspect-[16/10] object-cover object-top rounded-2xl';
           class={imgCls}
           loading="lazy"
         />
-        <p
-          class="inline-flex self-start rounded-full bg-[#eaf3e4] text-[#0B3D2E] px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-[0.08em] mt-6"
-        >
-          Our own company · Live
-        </p>
+        <p class="block text-sm font-semibold text-[#8B5E34] mt-6">Our own company · Live</p>
         <h2 class="text-2xl md:text-3xl font-extrabold">Fresh Start Cleaning Services</h2>
         <p class="mt-3 text-lg">
           The live test bed for our systems: inquiries, quotes, crews and follow-up on one system. Every workflow we
           recommend runs here first.
         </p>
         <TrackedLink dest="freshStartSite" placement="our_work" class="pp-text-link mt-2"
-          >freshstartclean.shop →</TrackedLink
+          >freshstartclean.shop <Icon name="tabler:arrow-right" class="w-4 h-4" aria-hidden="true" /></TrackedLink
         >
       </article>
       {
@@ -150,9 +143,7 @@ const imgCls = 'w-full aspect-[16/10] object-cover object-top rounded-2xl';
               class={imgCls}
               loading="lazy"
             />
-            <p class="inline-flex self-start rounded-full bg-[#eaf3e4] text-[#0B3D2E] px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-[0.08em] mt-6">
-              Built and running
-            </p>
+            <p class="block text-sm font-semibold text-[#8B5E34] mt-6">Built and running</p>
             <h2 class="text-2xl md:text-3xl font-extrabold">Payroll SME system</h2>
             <p class="mt-3 text-lg">Google Sheets and Apps Script payroll that runs every cutoff the same way.</p>
           </article>
@@ -161,7 +152,7 @@ const imgCls = 'w-full aspect-[16/10] object-cover object-top rounded-2xl';
     </div>
   </section>
 
-  <section class="py-16 md:py-20" aria-labelledby="track-title">
+  <section class="bg-[#F4F4F0] py-20 md:py-28" aria-labelledby="track-title">
     <div class={wrap}>
       <h2 id="track-title" class={h2}>Operations built from scratch</h2>
       <div class="mt-10 grid md:grid-cols-3 gap-4">
@@ -177,7 +168,7 @@ const imgCls = 'w-full aspect-[16/10] object-cover object-top rounded-2xl';
       </div>
       <div class="mt-10 flex flex-col sm:flex-row sm:items-center gap-4">
         <TrackedLink dest="portfolio" placement="our_work" class="btn bg-white !px-6"
-          >View the full portfolio →</TrackedLink
+          >View the full portfolio <Icon name="tabler:arrow-right" class="w-4 h-4" aria-hidden="true" /></TrackedLink
         >
         <p class="text-[15px]">Full case studies and Allan’s career history.</p>
       </div>
