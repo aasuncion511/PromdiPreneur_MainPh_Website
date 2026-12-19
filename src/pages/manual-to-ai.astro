@@ -5,6 +5,8 @@ import JourneyDiagram from '~/components/m2a/JourneyDiagram.astro';
 import StepCards from '~/components/m2a/StepCards.astro';
 import BeforeAfterTable from '~/components/m2a/BeforeAfterTable.astro';
 import CtaBand from '~/components/m2a/CtaBand.astro';
+import { Image } from 'astro:assets';
+import coachingPhoto from '~/assets/images/rebuild/allan-coaching-team.jpg';
 import {
   AUDITOR_LINE,
   CHECKUP_URL,
@@ -60,26 +62,41 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
 
 <Layout metadata={metadata} services={services}>
   <section class="bg-[#0B3D2E] text-[#BFD8CC]" aria-labelledby="m2a-title">
-    <div class={`${wrap} py-14 md:py-24`}>
-      <p class="pp-eyebrow-dark">Flagship program</p>
-      <h1 id="m2a-title" class="!text-white text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight">
-        Manual <span class="text-[#6CC24A]" aria-hidden="true">→</span><span class="sr-only">to</span> AI
-      </h1>
-      <p class="mt-6 text-xl md:text-2xl text-[#e4efe9]">
-        Business Transformation &amp; AI Solutions, built on ISO 9001.
-      </p>
-      <p class="mt-3 font-heading text-2xl font-extrabold text-[#6CC24A]">{CORE_LINE}</p>
-      <div class="mt-9 flex flex-col sm:flex-row gap-3">
-        <a
-          href={SEMINAR_URL}
-          data-event="cta_beyond_chatgpt_click"
-          data-placement="m2a_hero"
-          class="btn-bright text-lg !px-7">{CTA_M2A.long}</a
-        >
-        <a href={CHECKUP_URL} data-event="checkup_click" data-placement="m2a_hero" class="btn-ghost-dark text-lg !px-7"
-          >{CTA_M2A.checkup}</a
-        >
+    <div class={`${wrap} py-14 md:py-24 grid lg:grid-cols-[1.1fr_.9fr] gap-12 items-center`}>
+      <div>
+        <p class="pp-eyebrow-dark">Flagship program</p>
+        <h1 id="m2a-title" class="!text-white text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight">
+          Manual <span class="text-[#6CC24A]" aria-hidden="true">→</span><span class="sr-only">to</span> AI
+        </h1>
+        <p class="mt-6 text-xl md:text-2xl text-[#e4efe9]">
+          Business Transformation &amp; AI Solutions, built on ISO 9001.
+        </p>
+        <p class="mt-3 font-heading text-2xl font-extrabold text-[#6CC24A]">{CORE_LINE}</p>
+        <div class="mt-9 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+          <a
+            href={SEMINAR_URL}
+            data-event="cta_beyond_chatgpt_click"
+            data-placement="m2a_hero"
+            class="btn-bright text-lg !px-7 sm:whitespace-nowrap">{CTA_M2A.long}</a
+          >
+          <a
+            href={CHECKUP_URL}
+            data-event="checkup_click"
+            data-placement="m2a_hero"
+            class="btn-ghost-dark text-lg !px-7 sm:whitespace-nowrap">{CTA_M2A.checkup}</a
+          >
+        </div>
       </div>
+      <!-- Real photo from Allan's Drive (2026-12-19): Allan coaching a team during his earlier corporate work. -->
+      <Image
+        src={coachingPhoto}
+        alt="Allan Asuncion leading a working session with a team around a table"
+        widths={[640, 960, 1280, 1600]}
+        sizes="(min-width: 1024px) 520px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="w-full h-auto rounded-3xl shadow-2xl ring-1 ring-white/10 object-cover aspect-[3/2]"
+      />
     </div>
   </section>
 

@@ -7,8 +7,8 @@ import ProofCard from '~/components/m2a/ProofCard.astro';
 import FounderBlock from '~/components/m2a/FounderBlock.astro';
 import CtaBand from '~/components/m2a/CtaBand.astro';
 import { Image } from 'astro:assets';
-import boardroom from '~/assets/images/rebuild/boardroom.jpg';
-import minbizDesk from '~/assets/images/hub/minbizcon-desk-blurred-1100.webp';
+import heroPhoto from '~/assets/images/rebuild/allan-minbizcon-helpdesk.jpg';
+import minbizDesk from '~/assets/images/rebuild/minbizcon-registration.jpg';
 import socriSite from '~/assets/images/hub/socri-site-hero-1200.webp';
 import freshCrew from '~/assets/images/hub/fresh-start-steam-clean.webp';
 import {
@@ -80,12 +80,12 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
           >
         </div>
       </div>
-      <!-- Hero visual (Allan, 2026-12-19: more imagery). Illustrative photo of a leadership session; not a client. -->
+      <!-- Hero visual: real photo of Allan at the 35th MinBizCon help desk (Allan's Drive, 2026-12-19). -->
       <figure class="relative m-0">
         <Image
-          src={boardroom}
-          alt="Leaders of an organization reviewing a process flow together in a boardroom"
-          widths={[640, 960, 1264]}
+          src={heroPhoto}
+          alt="Allan Asuncion helping guests at the 35th Mindanao Business Conference"
+          widths={[640, 960, 1280, 1600]}
           sizes="(min-width: 1024px) 560px, 100vw"
           loading="eager"
           fetchpriority="high"
@@ -217,7 +217,7 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
           title="35th Mindanao Business Conference"
           badge="Official Digital Check-In Partner"
           body="Spotted the risk in a manual registration plan, then designed and ran QR registration, daily check-in scans, and attendance and payment reconciliation for 800–900 expected participants."
-          img={{ src: minbizDesk, alt: 'Registration desk at the 35th Mindanao Business Conference; faces blurred' }}
+          img={{ src: minbizDesk, alt: 'QR registration desk at the 35th Mindanao Business Conference' }}
           placement="home_proof"
         />
         <ProofCard

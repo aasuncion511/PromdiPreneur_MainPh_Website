@@ -2,18 +2,18 @@
 import { Image } from 'astro:assets';
 import TrackedLink from '~/components/promdi/TrackedLink.astro';
 import { Icon } from 'astro-icon/components';
-import headshot from '~/assets/images/profile/allan-minbizcon-800.webp';
+import headshot from '~/assets/images/rebuild/allan-headshot.jpg';
 import { FOUNDER } from '~/data/offers';
 const { placement = 'founder' } = Astro.props as { placement?: string };
 ---
 
-<div class="grid md:grid-cols-[220px_1fr] gap-8 md:gap-12 items-center">
+<div class="grid md:grid-cols-[320px_1fr] gap-8 md:gap-12 items-center">
   <Image
     src={headshot}
     alt="Allan Asuncion, founder of PromdiPreneur"
-    widths={[220, 440]}
-    sizes="220px"
-    class="w-[180px] md:w-full aspect-square object-cover rounded-2xl"
+    widths={[260, 320, 640]}
+    sizes="(min-width: 768px) 320px, 260px"
+    class="w-[260px] md:w-full shadow-lg aspect-square object-cover rounded-2xl"
     loading="lazy"
   />
   <div>

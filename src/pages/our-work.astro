@@ -3,8 +3,8 @@ import { Image } from 'astro:assets';
 import Layout from '~/layouts/PageLayout.astro';
 import CtaBand from '~/components/m2a/CtaBand.astro';
 import TrackedLink from '~/components/promdi/TrackedLink.astro';
-import minbizDesk from '~/assets/images/hub/minbizcon-desk-blurred-1100.webp';
-import minbizTeam from '~/assets/images/hub/minbizcon-team-blurred.webp';
+import minbizDesk from '~/assets/images/rebuild/minbizcon-registration.jpg';
+import minbizTeam from '~/assets/images/rebuild/allan-minbizcon-helpdesk.jpg';
 import socriSite from '~/assets/images/hub/socri-site-hero-1200.webp';
 import freshSite from '~/assets/images/hub/freshstart-site-hero-1200.webp';
 import payrollDash from '~/assets/images/hub/payroll-dashboard-demo.webp';
@@ -75,7 +75,7 @@ const imgCls = 'w-full aspect-[16/10] object-cover object-top rounded-2xl';
       <div class="grid grid-cols-2 gap-3">
         <Image
           src={minbizDesk}
-          alt="Registration desk at the 35th Mindanao Business Conference; faces blurred"
+          alt="QR registration desk at the 35th Mindanao Business Conference"
           widths={[400, 700]}
           sizes="(min-width: 1024px) 300px, 50vw"
           class={imgCls}
@@ -83,7 +83,7 @@ const imgCls = 'w-full aspect-[16/10] object-cover object-top rounded-2xl';
         />
         <Image
           src={minbizTeam}
-          alt="The check-in team at the conference; faces blurred"
+          alt="Allan Asuncion assisting guests at the conference help desk"
           widths={[400, 700]}
           sizes="(min-width: 1024px) 300px, 50vw"
           class={imgCls}

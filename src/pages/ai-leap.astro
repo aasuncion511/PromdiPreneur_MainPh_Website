@@ -6,6 +6,8 @@ import StepCards from '~/components/m2a/StepCards.astro';
 import StageSelfCheck from '~/components/m2a/StageSelfCheck.astro';
 import TwoWaysCompare from '~/components/m2a/TwoWaysCompare.astro';
 import CtaBand from '~/components/m2a/CtaBand.astro';
+import { Image } from 'astro:assets';
+import leapPhoto from '~/assets/images/rebuild/boardroom.jpg';
 import {
   CHECKUP_URL,
   CTA_M2A,
@@ -45,28 +47,43 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
 
 <Layout metadata={metadata} services={services}>
   <section class="bg-[#0B3D2E] text-[#BFD8CC]" aria-labelledby="leap-title">
-    <div class={`${wrap} py-14 md:py-24`}>
-      <p class="pp-eyebrow-dark">AI-only program</p>
-      <h1 id="leap-title" class="!text-white text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight">
-        AI LEAP
-      </h1>
-      <p class="mt-6 text-xl md:text-2xl text-[#e4efe9] max-w-2xl">
-        Four stages to put AI to work across your organization, safely and step by step.
-      </p>
-      <p class="mt-5 font-heading text-2xl md:text-3xl font-extrabold text-[#6CC24A]">
-        Learn → Equip → Automate → Partner
-      </p>
-      <div class="mt-9 flex flex-col sm:flex-row gap-3">
-        <a
-          href={SEMINAR_URL}
-          data-event="cta_beyond_chatgpt_click"
-          data-placement="leap_hero"
-          class="btn-bright text-lg !px-7">{CTA_M2A.long}</a
-        >
-        <a href={CHECKUP_URL} data-event="checkup_click" data-placement="leap_hero" class="btn-ghost-dark text-lg !px-7"
-          >{CTA_M2A.checkup}</a
-        >
+    <div class={`${wrap} py-14 md:py-24 grid lg:grid-cols-[1.1fr_.9fr] gap-12 items-center`}>
+      <div>
+        <p class="pp-eyebrow-dark">AI-only program</p>
+        <h1 id="leap-title" class="!text-white text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight">
+          AI LEAP
+        </h1>
+        <p class="mt-6 text-xl md:text-2xl text-[#e4efe9] max-w-2xl">
+          Four stages to put AI to work across your organization, safely and step by step.
+        </p>
+        <p class="mt-5 font-heading text-2xl md:text-3xl font-extrabold text-[#6CC24A]">
+          Learn → Equip → Automate → Partner
+        </p>
+        <div class="mt-9 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+          <a
+            href={SEMINAR_URL}
+            data-event="cta_beyond_chatgpt_click"
+            data-placement="leap_hero"
+            class="btn-bright text-lg !px-7 sm:whitespace-nowrap">{CTA_M2A.long}</a
+          >
+          <a
+            href={CHECKUP_URL}
+            data-event="checkup_click"
+            data-placement="leap_hero"
+            class="btn-ghost-dark text-lg !px-7 sm:whitespace-nowrap">{CTA_M2A.checkup}</a
+          >
+        </div>
       </div>
+      <!-- Illustrative photo of a leadership session; not a client or past event. -->
+      <Image
+        src={leapPhoto}
+        alt="Leaders of an organization reviewing a process flow together in a boardroom"
+        widths={[640, 960, 1280, 1600]}
+        sizes="(min-width: 1024px) 520px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="w-full h-auto rounded-3xl shadow-2xl ring-1 ring-white/10 object-cover aspect-[3/2]"
+      />
     </div>
   </section>
 
