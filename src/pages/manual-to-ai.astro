@@ -2,7 +2,6 @@
 import PageHero from '~/components/m2a/PageHero.astro';
 import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
-import JourneyDiagram from '~/components/m2a/JourneyDiagram.astro';
 import StepCards from '~/components/m2a/StepCards.astro';
 import BeforeAfterTable from '~/components/m2a/BeforeAfterTable.astro';
 import CtaBand from '~/components/m2a/CtaBand.astro';
@@ -15,9 +14,6 @@ import {
   CHECKUP_URL,
   CORE_LINE,
   CTA_M2A,
-  ISO_FOUNDATION,
-  M2A_RESULT,
-  M2A_START,
   M2A_STEPS,
   NO_PRICE,
   PROBLEM_CARDS,
@@ -115,16 +111,7 @@ const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.0
   <section class="bg-white py-20 md:py-28" aria-labelledby="journey-title">
     <div class={wrap}>
       <h2 id="journey-title" class={h2}>Review → Fix → Plan → Automate</h2>
-      <JourneyDiagram
-        class="mt-10"
-        title="Manual → AI journey"
-        start={M2A_START}
-        steps={M2A_STEPS}
-        result={M2A_RESULT}
-        bar={ISO_FOUNDATION}
-      />
-      <h3 class="mt-16 text-2xl md:text-3xl font-extrabold">What each step means</h3>
-      <div class="mt-6">
+      <div class="mt-10">
         <StepCards steps={M2A_STEPS} />
       </div>
       <p class="mt-6 text-[15px] text-muted">Price: {NO_PRICE}, after the Review step.</p>
@@ -141,19 +128,17 @@ const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.0
   <section class="bg-white py-20 md:py-28" aria-labelledby="iso-title">
     <div class={wrap}>
       <h2 id="iso-title" class={h2}>Why ISO 9001</h2>
-      <div class="mt-10 grid md:grid-cols-3 gap-4">
+      <div class="mt-10 grid md:grid-cols-3 gap-8">
         {
           WHY_ISO.map((w) => (
-            <div class="rounded-2xl bg-[#F7F6F0] p-6">
-              <Icon name={w.icon} class="w-8 h-8 text-[#0B3D2E]" aria-hidden="true" />
-              <h3 class="mt-3 text-xl font-extrabold">{w.title}</h3>
+            <div class="border-t-2 border-[#6CC24A] pt-4">
+              <h3 class="text-xl font-extrabold">{w.title}</h3>
               <p class="mt-2">{w.line}</p>
             </div>
           ))
         }
       </div>
-      <div class="mt-6 rounded-2xl bg-[#0B3D2E] text-[#BFD8CC] p-6 md:p-7 flex gap-4 items-start">
-        <Icon name="tabler:certificate" class="w-8 h-8 shrink-0 text-[#6CC24A]" aria-hidden="true" />
+      <div class="mt-10 rounded-2xl bg-[#0B3D2E] text-[#BFD8CC] p-6 md:p-8">
         <p class="text-lg">
           <strong class="text-white">{AUDITOR_LINE}</strong>
           <span class="block mt-1">
@@ -168,12 +153,11 @@ const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.0
   <section class="bg-[#F4F4F0] py-20 md:py-28" aria-labelledby="stay-title">
     <div class={wrap}>
       <h2 id="stay-title" class={h2}>And we stay with you</h2>
-      <div class="mt-10 grid md:grid-cols-3 md:divide-x divide-[#dfe3dc] border-y border-[#dfe3dc]">
+      <div class="mt-10 grid md:grid-cols-3 md:divide-x divide-[#E6E6E1] border-y border-[#E6E6E1]">
         {
           STAY_WITH_YOU.map((s) => (
-            <div class="py-7 md:px-8 md:first:pl-0 border-b md:border-b-0 border-[#dfe3dc] last:border-b-0">
-              <Icon name={s.icon} class="w-8 h-8 text-[#0B3D2E]" aria-hidden="true" />
-              <h3 class="mt-3 text-xl font-extrabold">{s.title}</h3>
+            <div class="py-7 md:px-8 md:first:pl-0 border-b md:border-b-0 border-[#E6E6E1] last:border-b-0">
+              <h3 class="text-xl font-extrabold">{s.title}</h3>
               <p class="mt-2">{s.line}</p>
             </div>
           ))
@@ -185,11 +169,11 @@ const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.0
   <section class="bg-white py-20 md:py-28" aria-labelledby="example-title">
     <div class={wrap}>
       <p class="block text-sm font-semibold text-[#8B5E34]">Illustrative example</p>
-      <h2 id="example-title" class={`${h2} mt-4`}>A cooperative loan process</h2>
+      <h2 id="example-title" class={`${h2} mt-2`}>A cooperative loan process</h2>
       <ol class="mt-10 grid md:grid-cols-4 gap-4 m-0 p-0 list-none">
         {
           EXAMPLE.map((e, i) => (
-            <li class="rounded-2xl bg-[#F7F6F0] border border-[#dfe3dc] p-5">
+            <li class="rounded-2xl bg-[#F4F4F0] border border-[#E6E6E1] p-5">
               <p class="font-heading text-lg font-extrabold text-[#0B3D2E]">
                 {i + 1}. {e.step}
               </p>
@@ -226,7 +210,7 @@ const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.0
       <ol class="mt-10 grid md:grid-cols-3 gap-4 m-0 p-0 list-none">
         {
           START.map((s) => (
-            <li class="rounded-2xl bg-white border border-[#dfe3dc] p-6">
+            <li class="rounded-2xl bg-white border border-[#E6E6E1] p-6">
               <p class="font-heading text-sm font-bold text-[#8B5E34]">{s.k}</p>
               <h3 class="mt-1 text-xl font-extrabold">{s.title}</h3>
               <p class="mt-2">{s.line}</p>
