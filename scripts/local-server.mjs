@@ -113,7 +113,10 @@ createServer(async (req, res) => {
         .map((l) => l.trim().split(/\s+/))
         .filter((r) => r.length >= 2)
     : [];
-  const rule = rules.find(([from]) => from === url.pathname);
+  // Exact match first, then Netlify-style splat ("/path/*" also matches deeper paths).
+  const rule =
+    rules.find(([from]) => from === url.pathname) ||
+    rules.find(([from]) => from.endsWith('/*') && url.pathname.startsWith(from.slice(0, -1)));
   if (rule) {
     res.writeHead(Number(rule[2] || 301), { Location: rule[1] + url.search });
     return res.end();

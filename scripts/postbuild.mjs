@@ -20,9 +20,9 @@ if (!ebookLive && pdfPath && existsSync(new URL(`../dist${pdfPath}`, import.meta
 }
 
 const site = 'https://promdipreneur.com';
-// Rebuild v1 §4: legacy pages stay live at their URLs (unlinked, noindex, out of sitemap.xml). Keep in sync with
-// astro.config.ts (sitemap filter) and scripts/check-brand.mjs.
-const LEGACY = ['/salesassist', '/products', '/resources', '/resources/free-ebook', '/contact', '/diagnostic'];
+// Allan, 2026-12-19: the main site shows only the hero offer. SalesAssist, the Digital Store, resources and the old
+// contact page were removed and redirect below. /diagnostic stays live but noindex (Rebuild v1 §7).
+const LEGACY = ['/diagnostic'];
 const preview = process.env.PUBLIC_PREVIEW === '1';
 const dist = new URL('../dist/', import.meta.url);
 
@@ -30,7 +30,7 @@ writeFileSync(
   new URL('robots.txt', dist),
   preview
     ? 'User-agent: *\nDisallow: /\n'
-    : `User-agent: *\nAllow: /\nDisallow: /thank-you\nDisallow: /resources/free-ebook/thank-you\n\nSitemap: ${site}/sitemap-index.xml\n`
+    : `User-agent: *\nAllow: /\nDisallow: /thank-you\n\nSitemap: ${site}/sitemap-index.xml\n`
 );
 
 // AstroWind ships small inline scripts (scroll/menus), so script-src keeps 'unsafe-inline'; everything else is locked down.
@@ -63,9 +63,6 @@ ${preview ? '  X-Robots-Tag: noindex, nofollow\n' : ''}
 /thank-you
   X-Robots-Tag: noindex
 ${LEGACY.map((p) => `${p}\n  X-Robots-Tag: noindex`).join('\n')}
-/resources/free-ebook/thank-you
-  X-Robots-Tag: noindex
-${LEGACY.map((p) => `${p}\n  X-Robots-Tag: noindex`).join('\n')}
 
 /resources/*.pdf
   X-Robots-Tag: noindex
@@ -86,10 +83,18 @@ writeFileSync(
     '/work  /our-work  301',
     // Website v2: the All Services menu lives on Home.
     '/services  /#services  301',
-    // Website v2 decision 2 (Allan, 2026-12-05): SalesAssist and Growth Services are one page.
-    '/growth-services  /salesassist#services  301',
-    '/free-guide  /resources/free-ebook  301',
-    '/free-guide/thank-you  /resources/free-ebook/thank-you  301',
+    // Allan, 2026-12-19: old SME pages leave the main site. The Digital Store lives on its own site already.
+    // SalesAssist goes to Home for now (302: it moves to its own subdomain later, then only this line changes).
+    '/products  https://shop.promdipreneur.com/products-list  302',
+    '/products/*  https://shop.promdipreneur.com/products-list  302',
+    '/salesassist  /  302',
+    '/salesassist/*  /  302',
+    '/growth-services  /  302',
+    '/resources  /  301',
+    '/resources/*  /  301',
+    '/free-guide  /  301',
+    '/free-guide/*  /  301',
+    '/contact  /diagnostic  301',
     // Addendum 1: "Discovery" is now the online questionnaire; the 30-min session with Allan is the Diagnostic.
     '/discovery  /diagnostic  301',
     // Rebuild v1 §4 (Allan, 2026-12-19): the flagship page moved; a short link for the seminar in emails and posts.

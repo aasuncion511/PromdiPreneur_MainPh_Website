@@ -53,3 +53,10 @@ email/Messenger card (`src/components/m2a/RequestByEmail.astro`): it opens the v
 template to admin@. To switch on the online form: finish `docs/GOOGLE_SETUP.md` Part B and also set
 `PUBLIC_SEMINAR_FORM_LIVE=1` in Netlify (Builds scope), then redeploy. To switch on booking: send Claude the Google
 booking link (Part A). QA: default build 87/87, form-on build 90/90.
+
+## Old pages removed (Allan, 2026-12-19: "main website will only show our hero product")
+
+`/salesassist`, `/products`, `/resources` (+ free ebook pages) and `/contact` were deleted from the main site and
+redirect: `/products` → shop.promdipreneur.com/products-list (302), `/salesassist` and `/growth-services` → Home (302,
+temporary until SalesAssist gets its own subdomain), `/resources/*` and `/free-guide/*` → Home (301), `/contact` →
+`/diagnostic` (301). The inquiry and guide API functions stay deployed but nothing links to them.

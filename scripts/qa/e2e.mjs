@@ -30,25 +30,13 @@ const PAGES = [
   '/beyond-chatgpt',
   '/manual-to-ai',
   '/ai-leap',
-  '/salesassist',
   '/our-work',
-  '/products',
   '/about',
-  '/resources',
-  '/resources/free-ebook',
   '/diagnostic',
-  '/contact',
   '/privacy',
   '/terms',
   '/thank-you',
-  '/resources/free-ebook/thank-you',
 ];
-const PII = {
-  name: 'Maria QA Santos',
-  email: 'maria.qa@example.com',
-  business: 'QA Bakeshop CDO',
-  message: 'Our orders come from Messenger and Viber and we lose track of follow-ups every week.',
-};
 
 const browser = await chromium.launch();
 async function open(viewport = { width: 1280, height: 860 }, extra = {}) {
@@ -131,6 +119,9 @@ const consent = (page, v) => page.evaluate((v) => localStorage.setItem('pp-analy
       dst_portfolio: 'https://portfolio.promdipreneur.com/',
       dst_linkedin_allan: 'https://www.linkedin.com/in/allan-asuncion-39878434/',
       dst_facebook_page: 'https://www.facebook.com/Promdipreneur',
+      dst_shop: 'https://shop.promdipreneur.com/products-list',
+      dst_cleaning_kits: 'https://kits.promdipreneur.com/',
+      dst_payroll: 'https://payroll.promdipreneur.com/',
     };
     const bad = [];
     for (const [id, url] of Object.entries(want)) {
@@ -232,21 +223,32 @@ const consent = (page, v) => page.evaluate((v) => localStorage.setItem('pp-analy
       );
     })
   );
-  // Legacy pages: live, noindex, out of the sitemap
+  // Allan, 2026-12-19: old SME pages left the main site and redirect; sitemap holds only the new pages.
   {
+    const want = [
+      ['/salesassist', 302, '/'],
+      ['/products', 302, 'https://shop.promdipreneur.com/products-list'],
+      ['/resources/free-ebook', 301, '/'],
+      ['/contact', 301, '/diagnostic'],
+      ['/free-guide', 301, '/'],
+    ];
     const bad = [];
-    for (const p of ['/salesassist', '/products', '/resources/free-ebook', '/diagnostic']) {
-      await page.goto(BASE + p);
-      const robots = (await page.locator('meta[name=robots]').getAttribute('content')) || '';
-      if (!robots.includes('noindex')) bad.push(p);
+    for (const [from, status, to] of want) {
+      const r = await fetch(BASE + from, { redirect: 'manual' });
+      if (r.status !== status || r.headers.get('location') !== to)
+        bad.push(`${from}=${r.status} ${r.headers.get('location')}`);
     }
+    await page.goto(BASE + '/diagnostic');
+    const robots = (await page.locator('meta[name=robots]').getAttribute('content')) || '';
     const sm = await (await fetch(BASE + '/sitemap-0.xml')).text();
     const inMap = ['salesassist', 'products', 'resources', 'diagnostic', 'contact'].filter((x) => sm.includes(`/${x}`));
-    const want = ['/beyond-chatgpt', '/manual-to-ai', '/ai-leap', '/our-work', '/about'].filter((x) => !sm.includes(x));
+    const missing = ['/beyond-chatgpt', '/manual-to-ai', '/ai-leap', '/our-work', '/about'].filter(
+      (x) => !sm.includes(x)
+    );
     check(
-      'legacy pages live + noindex; sitemap has the new pages and none of the legacy ones',
-      bad.length === 0 && inMap.length === 0 && want.length === 0,
-      `noindex missing: ${bad} | in sitemap: ${inMap} | missing: ${want}`
+      'old pages redirect (SalesAssist → Home, Digital Store → shop site, resources/contact moved); /diagnostic noindex; sitemap = new pages only',
+      bad.length === 0 && robots.includes('noindex') && inMap.length === 0 && missing.length === 0,
+      `redirects: ${bad} | in sitemap: ${inMap} | missing: ${missing}`
     );
   }
   await page.goto(BASE + '/');
@@ -267,32 +269,11 @@ const consent = (page, v) => page.evaluate((v) => localStorage.setItem('pp-analy
 // ---------------------------------------------------------------- outbound destinations + UTM + analytics consent
 {
   const { ctx, page, ga } = await open();
-  await page.goto(`${BASE}/products?utm_source=facebook&utm_medium=paid_social&utm_campaign=qa-oct&fbclid=NOPE`);
+  await page.goto(`${BASE}/our-work?utm_source=facebook&utm_medium=paid_social&utm_campaign=qa-oct&fbclid=NOPE`);
   check(
     'analytics: consent banner appears (ID configured); nothing loaded before a choice',
     (await page.locator('#pp-consent').isVisible()) && ga.length === 0
   );
-  const want = {
-    shop: 'https://shop.promdipreneur.com/products-list',
-    kits: 'https://kits.promdipreneur.com/',
-    payroll: 'https://payroll.promdipreneur.com/',
-    payrollDemo: 'https://payroll.promdipreneur.com/payroll-demo',
-  };
-  for (const [dest, url] of Object.entries(want)) {
-    const href = await page.locator(`a[data-dest=${dest}]`).first().getAttribute('href');
-    const u = new URL(href, BASE);
-    const hop = await fetch(u, { redirect: 'manual' });
-    const loc = new URL(hop.headers.get('location') || 'about:blank');
-    check(
-      `link: ${dest} → /go/ → ${url} + forwarded UTMs, no fbclid`,
-      u.pathname.startsWith('/go/dst_') &&
-        hop.status === 302 &&
-        `${loc.origin}${loc.pathname}` === url &&
-        loc.searchParams.get('utm_campaign') === 'qa-oct' &&
-        !loc.searchParams.has('fbclid'),
-      `${href} -> ${hop.status} ${loc}`
-    );
-  }
   const ext = await page.$$eval(
     'a[target=_blank]',
     (as) => as.filter((a) => !(a.rel || '').includes('noopener')).length
@@ -303,20 +284,16 @@ const consent = (page, v) => page.evaluate((v) => localStorage.setItem('pp-analy
     'analytics: gtag.js requested only after Allow',
     ga.some((u) => u.includes('id=G-TEST123456'))
   );
-  for (const [dest, ev] of [
-    ['shop', 'outbound_shop_click'],
-    ['kits', 'outbound_cleaning_kits_click'],
-    ['payroll', 'outbound_payroll_click'],
-  ]) {
+  {
     const [pop] = await Promise.all([
       ctx.waitForEvent('page'),
-      page.locator(`.pp-card a[data-dest=${dest}]`).first().click(),
+      page.locator('main a[data-dest=socri]').first().click(),
     ]);
     await pop.close();
-    const e = (await events(page)).filter((x) => x[0] === ev);
+    const e = (await events(page)).filter((x) => x[0] === 'outbound_socri_click');
     check(
-      `analytics: ${ev} with placement=products`,
-      e.length === 1 && e[0][1].placement === 'products',
+      'analytics: outbound_socri_click with placement=our_work',
+      e.length === 1 && e[0][1].placement === 'our_work',
       JSON.stringify(e)
     );
   }
@@ -352,90 +329,7 @@ const consent = (page, v) => page.evaluate((v) => localStorage.setItem('pp-analy
   await ctx.close();
 }
 
-// ---------------------------------------------------------------- contact form: real pipeline
-async function submitInquiry(page) {
-  await page.fill('#f-name', PII.name);
-  await page.fill('#f-email', PII.email);
-  await page.fill('#f-businessName', PII.business);
-  await page.fill('#f-message', PII.message);
-  await page.check('#f-consent');
-  await page.waitForTimeout(2600);
-  await page.getByRole('button', { name: 'Send My Question' }).click();
-}
-{
-  clear();
-  await mode('mail=capture&guide=inactive&reset=1');
-  const { ctx, page } = await open({ width: 390, height: 844 }, { isMobile: true, hasTouch: true });
-  await page.goto(`${BASE}/contact?utm_source=facebook&utm_campaign=qa-form`);
-  await consent(page, 'granted');
-  await page.reload();
-  await page.getByRole('button', { name: 'Send My Question' }).click();
-  check(
-    'contact: empty submit → focused error summary, nothing sent',
-    (await page.locator('#pp-inquiry-summary').isVisible()) &&
-      (await page.evaluate(() => document.activeElement?.id)) === 'pp-inquiry-summary' &&
-      read('inquiries').length === 0
-  );
-  check(
-    'contact: Diagnostic block links to /diagnostic (no invented calendar URL)',
-    (await page.locator('#diagnostic a').getAttribute('href')) === '/diagnostic'
-  );
-  await page.check('input[value=messenger]');
-  check(
-    'contact: Messenger choice explains the visitor starts the chat',
-    await page.locator('#f-messenger-note').isVisible()
-  );
-  await page.check('input[value=email]');
-  await Promise.all([page.waitForURL('**/thank-you'), submitInquiry(page)]);
-  const recs = read('inquiries');
-  const mails = read('outbox');
-  check(
-    'contact success: /thank-you only after record stored + email accepted',
-    page.url().endsWith('/thank-you') && recs[0]?.status === 'notified' && mails.length === 1,
-    recs[0]?.status
-  );
-  check(
-    'contact success: email to admin@, reply-to visitor, subject format',
-    mails[0]?.to === 'admin@promdipreneur.com' &&
-      mails[0]?.replyTo === PII.email &&
-      mails[0]?.subject === `[PromdiPreneur] New Business Question — ${PII.business}`
-  );
-  check(
-    'contact success: UTM + landing page stored; no CRM step (GoHighLevel removed)',
-    recs[0]?.source.utm_campaign === 'qa-form' && !('crmStatus' in recs[0])
-  );
-  const ev = await events(page);
-  await page.goto(BASE + '/contact');
-  check(
-    'analytics: no PII in any event payload',
-    ![PII.name, PII.email, PII.business, PII.message.slice(0, 25)].some((s) => JSON.stringify(ev).includes(s))
-  );
-  await ctx.close();
-}
-for (const [label, q, txt] of [
-  ['mail outage', 'mail=fail', 'didn’t go through'],
-  ['form not configured', 'mail=unconfigured', 'isn’t accepting messages'],
-]) {
-  clear();
-  await mode(`${q}&reset=1`);
-  const { ctx, page } = await open();
-  await page.goto(BASE + '/contact');
-  await submitInquiry(page);
-  await page.locator('#pp-inquiry-error').waitFor({ state: 'visible' });
-  const t = await page.locator('#pp-inquiry-error').innerText();
-  check(
-    `${label}: stays on page, says NOT sent, offers retry + Messenger + email`,
-    page.url().endsWith('/contact') &&
-      t.includes('was not sent') &&
-      t.includes(txt) &&
-      (await page.locator('#pp-inquiry-error a').count()) === 2
-  );
-  if (label === 'mail outage') {
-    check('mail outage: record kept as notify_failed (nothing lost)', read('inquiries')[0]?.status === 'notify_failed');
-    await page.locator('#pp-inquiry').screenshot({ path: join(out, 'contact-failure-state.png') });
-  }
-  await ctx.close();
-}
+// ---------------------------------------------------------------- contact API (no page links to it since 2026-12-19; pipeline kept)
 {
   clear();
   await mode('mail=capture&reset=1');
@@ -571,123 +465,16 @@ for (const [label, q, txt] of [
   await m.ctx.close();
 }
 
-// ---------------------------------------------------------------- free ebook: real asset, inactive, honest
+// ---------------------------------------------------------------- free guide API: parked (no delivery system)
 {
-  clear();
-  await mode('guide=inactive&reset=1');
-  const { ctx, page } = await open({ width: 390, height: 844 }, { isMobile: true, hasTouch: true });
-  await page.goto(BASE + '/resources/free-ebook');
-  check(
-    'ebook page: addendum H1 + exact title + real cover image loads',
-    (await page.locator('h1').innerText()) === 'Opening a Business? Start with These 109 Practical Checks.' &&
-      (await page.locator('main').innerText()).includes('The Business Opening Checklist PH') &&
-      (await page
-        .locator('img[alt*="Cover of the free ebook"]')
-        .first()
-        .evaluate((i) => i.complete && i.naturalWidth > 0))
-  );
-  const inside = await page.locator('#inside').innerText();
-  check(
-    'ebook page: all 7 stages listed by name',
-    (await page.locator('#inside ol li').count()) === 7 &&
-      [
-        'Before You Register',
-        'Navigate Business Registration',
-        'Before You Rent',
-        'Capital & Logistics',
-        'Before You Hire',
-        'Before You Sell',
-        'Before You Spend Your First Peso',
-      ].every((t) => inside.includes(t))
-  );
-  check(
-    'ebook page: legal/compliance trust note present',
-    (await page.locator('main').innerText()).includes('not legal, accounting or compliance advice')
-  );
-  check(
-    'ebook form: First name, Email, Business type; marketing checkbox optional and NOT pre-checked',
-    (await page.locator('#e-firstName, #e-email, #e-businessType').count()) === 3 &&
-      !(await page.locator('input[name=marketingConsent]').isChecked()) &&
-      !(await page.locator('input[name=marketingConsent]').getAttribute('required'))
-  );
-  check(
-    'ebook form INACTIVE: says nothing is collected; every control disabled',
-    (await page.locator('#pp-ebook').innerText()).includes('Nothing is collected or sent from this form yet') &&
-      (await page.locator('#pp-ebook input:enabled, #pp-ebook select:enabled, #pp-ebook button:enabled').count()) === 0
-  );
-  check(
-    'ebook: no PDF/download link anywhere while inactive (no fake download)',
-    (await page.locator('a[href$=".pdf"], a[download]').count()) === 0
-  );
-  check(
-    'ebook: secondary CTA → All Services menu on Home',
-    (await page
-      .locator('a', { hasText: 'Explore What PromdiPreneur Can Build for My Business' })
-      .getAttribute('href')) === '/#services'
-  );
-  await page.screenshot({ path: join(out, 'ebook-mobile.png'), fullPage: false });
   const api = await fetch(`${BASE}/api/guide-request`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ firstName: 'A', email: 'a@b.co', businessType: 'Other' }),
   });
-  check(
-    'ebook API: inactive → 503, nothing saved',
-    api.status === 503 && (await api.json()).error === 'inactive' && read('leads').length === 0
-  );
+  check('guide API: parked → 503 inactive, nothing saved', api.status === 503 && read('leads').length === 0);
   const pdf = await fetch(BASE + '/resources/promdipreneur-business-opening-checklist-ph.pdf', { redirect: 'manual' });
-  check('ebook PDF: in the repo but NOT published while the ebook is inactive (no early download)', pdf.status === 404);
-  await page.goto(BASE + '/resources/free-ebook/thank-you');
-  const ty = await page.locator('main').innerText();
-  check(
-    'ebook thank-you while inactive: says nothing was sent; no "check your email", no download',
-    ty.includes('Nothing has been sent') &&
-      !/check your email/i.test(ty) &&
-      (await page.locator('a[href$=".pdf"]').count()) === 0
-  );
-  await page.goto(BASE + '/resources');
-  check(
-    'resources: features the ebook with its real title → ebook page',
-    (await page.locator('main h2').first().innerText()) === 'The Business Opening Checklist PH' &&
-      (await page.locator('main a', { hasText: 'Get Free Guide' }).getAttribute('href')) === '/resources/free-ebook'
-  );
-  for (const [from, to] of [
-    ['/free-guide', '/resources/free-ebook'],
-    ['/work', '/our-work'],
-    ['/services', '/#services'],
-    ['/growth-services', '/salesassist#services'],
-  ]) {
-    const r = await fetch(BASE + from, { redirect: 'manual' });
-    check(
-      `redirect: ${from} → ${to} (relative 301, never to the live domain)`,
-      r.status === 301 && r.headers.get('location') === to
-    );
-  }
-  await mode('guide=active&reset=1');
-  const post = (b) =>
-    fetch(`${BASE}/api/guide-request`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(b),
-    });
-  const ok = await post({
-    firstName: 'Ana',
-    email: 'ana@example.com',
-    businessType: 'Water refilling station',
-    source: { utm_source: 'facebook' },
-  });
-  const g = read('leads')[0];
-  check(
-    'ebook API (when activated in QA): one lead, tag "LM | Ebook", business type, marketing_consent=no by default',
-    ok.status === 200 &&
-      read('leads').length === 1 &&
-      g?.tags?.length === 1 &&
-      g.tags[0] === 'LM | Ebook' &&
-      g.fields?.business_type === 'Water refilling station' &&
-      g.fields?.marketing_consent === 'no'
-  );
-  await mode('guide=inactive&reset=1');
-  await ctx.close();
+  check('ebook PDF: not published', pdf.status !== 200);
 }
 
 // ---------------------------------------------------------------- mobile, keyboard, responsive, accessibility
@@ -781,17 +568,7 @@ for (const [label, q, txt] of [
   const p = await c.newPage();
   await p.goto(BASE + '/');
   await consent(p, 'denied');
-  for (const path of [
-    '/',
-    '/salesassist',
-    '/business-improvement',
-    '/our-work',
-    '/products',
-    '/about',
-    '/resources/free-ebook',
-    '/diagnostic',
-    '/contact',
-  ]) {
+  for (const path of ['/', '/beyond-chatgpt', '/manual-to-ai', '/ai-leap', '/our-work', '/about', '/diagnostic']) {
     await p.goto(BASE + path, { waitUntil: 'networkidle' });
     await p.evaluate(() => document.querySelectorAll('img[loading=lazy]').forEach((i) => (i.loading = 'eager')));
     await p.waitForTimeout(500);
