@@ -30,3 +30,4 @@ scripts/out
 .claude/settings.local.json
 .impeccable/config.local.json
 .impeccable/questions/
+.impeccable/review/

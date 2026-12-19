@@ -7,38 +7,41 @@ import { FOUNDER } from '~/data/offers';
 const { placement = 'founder' } = Astro.props as { placement?: string };
 ---
 
-<div class="grid md:grid-cols-[320px_1fr] gap-8 md:gap-12 items-center">
+<div class="grid md:grid-cols-[300px_1fr] gap-10 md:gap-14 items-start">
   <Image
     src={headshot}
     alt="Allan Asuncion, founder of PromdiPreneur"
-    widths={[260, 320, 640]}
-    sizes="(min-width: 768px) 320px, 260px"
-    class="w-[260px] md:w-full shadow-lg aspect-square object-cover rounded-2xl"
+    widths={[300, 600]}
+    sizes="(min-width: 768px) 300px, 240px"
+    class="w-[240px] md:w-full aspect-square object-cover rounded-2xl"
     loading="lazy"
   />
   <div>
-    <blockquote class="m-0">
-      <p class="font-heading text-2xl md:text-[1.9rem] leading-snug font-bold text-[#0B3D2E]">“{FOUNDER.quote}”</p>
+    <h2
+      id="founder-title"
+      class="text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.02em] text-[#10241C]"
+    >
+      Led by <span class="text-[#3d8a2a]">{FOUNDER.name}</span>
+    </h2>
+    <p class="mt-2 text-[15.5px] text-[#4A564F]">{FOUNDER.role} · {FOUNDER.years}</p>
+    <blockquote class="m-0 mt-6">
+      <p class="text-lg md:text-[1.2rem] leading-relaxed text-[#26352E]">“{FOUNDER.quote}”</p>
     </blockquote>
-    <p class="mt-5 text-[#3E4A44]">
-      <strong class="block font-heading text-lg text-[#0B3D2E]">{FOUNDER.name}</strong>
-      {FOUNDER.role} · {FOUNDER.years}
-    </p>
-    <ul class="mt-5 m-0 p-0 list-none space-y-2">
+    <ul class="mt-6 m-0 p-0 list-none space-y-2.5">
       {
         FOUNDER.proof.map((line) => (
-          <li class="flex items-start gap-2.5 text-[#3E4A44]">
-            <Icon name="tabler:circle-check" class="w-5 h-5 mt-0.5 shrink-0 text-[#4E9B32]" aria-hidden="true" />
+          <li class="flex items-start gap-3 text-[16.5px] text-[#26352E]">
+            <span class="mt-[9px] w-2 h-2 shrink-0 rounded-full bg-[#6CC24A]" aria-hidden="true" />
             <span>{line}</span>
           </li>
         ))
       }
     </ul>
-    <p class="mt-4 flex flex-wrap gap-x-5">
+    <p class="mt-7 flex flex-wrap gap-x-6 gap-y-2">
       <TrackedLink dest="linkedin" placement={placement} class="pp-text-link"
         ><Icon name="tabler:brand-linkedin" class="w-5 h-5" />LinkedIn</TrackedLink
       >
-      <TrackedLink dest="portfolio" placement={placement} class="pp-text-link">Portfolio →</TrackedLink>
+      <a href="/about" class="pp-text-link">More about Allan →</a>
     </p>
   </div>
 </div>

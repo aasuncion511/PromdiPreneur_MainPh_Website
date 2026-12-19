@@ -5,7 +5,8 @@ import ProofCard from '~/components/m2a/ProofCard.astro';
 import FounderBlock from '~/components/m2a/FounderBlock.astro';
 import CtaBand from '~/components/m2a/CtaBand.astro';
 import { Image } from 'astro:assets';
-import heroPhoto from '~/assets/images/rebuild/allan-minbizcon-helpdesk.jpg';
+import heroPhoto from '~/assets/images/rebuild/allan-facilitating-session.jpg';
+import teamPhoto from '~/assets/images/rebuild/allan-coaching-team.jpg';
 import minbizDesk from '~/assets/images/rebuild/minbizcon-registration.jpg';
 import socriSite from '~/assets/images/hub/socri-site-hero-1200.webp';
 import freshCrew from '~/assets/images/hub/fresh-start-steam-clean.webp';
@@ -41,200 +42,224 @@ const services = [
     url: '/ai-leap',
   },
 ];
-const wrap = 'max-w-7xl mx-auto px-4 sm:px-6';
-const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
+// Redesign v2 (Allan, 2026-12-19, tellix.ai as the bar): one 1120px column, white and light-grey bands,
+// photographs and hard facts in place of icon cards.
+const wrap = 'max-w-[1120px] mx-auto px-5 sm:px-8';
+const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.02em] text-[#10241C]';
+const lead = 'text-lg md:text-[1.2rem] leading-relaxed text-[#3E4A44]';
+const PROOF_FACTS = [
+  { figure: '898', label: 'participants checked in digitally at the 35th Mindanao Business Conference' },
+  { figure: '20+', label: 'years running operations, distribution and service businesses' },
+  { figure: 'ISO 9001', label: 'foundation, with readiness reviewed by a licensed Lead Auditor' },
+];
 ---
 
 <Layout metadata={metadata} services={services}>
-  <!-- 1. Hero -->
-  <section class="bg-[#0B3D2E] text-[#BFD8CC] overflow-hidden" aria-labelledby="hero-title">
-    <div class={`${wrap} py-14 md:py-24 grid lg:grid-cols-[1.05fr_.95fr] gap-12 items-center`}>
-      <div>
+  <!-- 1. Hero: Allan leading a room (historical photo; no client named). -->
+  <section class="relative bg-[#0B3D2E] overflow-hidden" aria-labelledby="hero-title">
+    <div class="lg:absolute lg:inset-y-0 lg:right-0 lg:w-[58%]">
+      <Image
+        src={heroPhoto}
+        alt="Allan Asuncion presenting to a room of corporate participants"
+        widths={[640, 960, 1280, 1600]}
+        sizes="(min-width: 1024px) 58vw, 100vw"
+        class="w-full h-[260px] sm:h-[360px] lg:h-full object-cover object-[22%_30%] lg:object-[0%_30%]"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div
+        class="hidden lg:block absolute inset-y-0 left-0 w-[22%] bg-gradient-to-r from-[#0B3D2E] to-transparent"
+        aria-hidden="true"
+      >
+      </div>
+      <div
+        class="lg:hidden absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0B3D2E] to-transparent"
+        aria-hidden="true"
+      >
+      </div>
+    </div>
+    <div class={`${wrap} relative py-12 md:py-16 lg:py-28`}>
+      <div class="lg:max-w-[600px]">
         <h1
           id="hero-title"
-          class="!text-white text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.08]"
+          class="lg:max-w-[520px] !text-white text-[2.5rem] sm:text-5xl lg:text-[3.6rem] font-bold tracking-[-0.025em] leading-[1.06]"
         >
           Every branch runs the same way. <span class="text-[#6CC24A]">Then AI makes it faster.</span>
         </h1>
-        <p class="mt-6 text-xl md:text-[1.4rem] leading-relaxed text-[#e4efe9] max-w-xl">
+        <p class="mt-6 lg:max-w-[500px] text-lg md:text-xl leading-relaxed text-[#D7E6DE]">
           We fix how your organization works first, then add AI that pays off. Built on ISO 9001.
         </p>
-        <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+        <div class="mt-8 flex flex-col sm:flex-row gap-3">
           <a
             href={SEMINAR_URL}
             data-event="cta_beyond_chatgpt_click"
             data-placement="home_hero"
-            class="btn-bright text-lg !px-7 whitespace-nowrap"
+            class="btn-bright text-base md:text-lg !px-7 whitespace-nowrap"
             ><span class="sm:hidden">{CTA_M2A.short}</span><span class="hidden sm:inline">{CTA_M2A.long}</span></a
           >
           <a
             href={CHECKUP_URL}
             data-event="checkup_click"
             data-placement="home_hero"
-            class="inline-flex items-center min-h-[48px] font-heading font-semibold text-white underline underline-offset-4 decoration-[#6CC24A]"
-            >Or talk to us first: free 30-minute check-up</a
+            class="btn-ghost-dark !bg-[#0B3D2E] hover:!bg-[#14513D] text-base md:text-lg !px-6 whitespace-nowrap"
+            >{CTA_M2A.checkup}</a
           >
         </div>
-        <p class="mt-4 text-[15px] text-[#BFD8CC]">
+        <p class="mt-6 lg:max-w-[500px] text-[15px] text-[#A9C7B8]">
           For boards and leadership teams of cooperatives and corporations. 60–90 minutes, on-site or online.
         </p>
       </div>
-      <!-- Hero visual: real photo of Allan at the 35th MinBizCon help desk (Allan's Drive, 2026-12-19). -->
-      <figure class="relative m-0">
-        <Image
-          src={heroPhoto}
-          alt="Allan Asuncion helping guests at the 35th Mindanao Business Conference"
-          widths={[640, 960, 1280, 1600]}
-          sizes="(min-width: 1024px) 560px, 100vw"
-          loading="eager"
-          fetchpriority="high"
-          class="w-full h-auto rounded-3xl shadow-2xl ring-1 ring-white/10 object-cover aspect-[3/2]"
-        />
-      </figure>
     </div>
   </section>
 
-  <!-- 2. The problem -->
-  <section class="py-16 md:py-24" aria-labelledby="problem-title">
-    <div class={wrap}>
-      <h2 id="problem-title" class={`${h2} max-w-3xl`}>Most processes aren’t ready for AI yet</h2>
-      <div class="mt-10 grid md:grid-cols-2 gap-4">
-        <div class="rounded-2xl bg-[#eef6e8] border-2 border-[#6CC24A] p-6 md:p-8">
-          <Icon name="tabler:circle-check" class="w-9 h-9 text-[#3d8a2a]" aria-hidden="true" />
-          <h3 class="mt-3 text-2xl font-extrabold">{PROBLEM_CARDS.good.title}</h3>
-          <p class="mt-2 text-lg">{PROBLEM_CARDS.good.line}</p>
-        </div>
-        <div class="rounded-2xl bg-[#EDE6D8] border-2 border-[#c9b48f] p-6 md:p-8">
-          <Icon name="tabler:alert-triangle" class="w-9 h-9 text-[#8B5E34]" aria-hidden="true" />
-          <h3 class="mt-3 text-2xl font-extrabold">{PROBLEM_CARDS.bad.title}</h3>
-          <p class="mt-2 text-lg">{PROBLEM_CARDS.bad.line}</p>
-        </div>
+  <!-- 2. Proof strip: hard facts directly under the hero. -->
+  <section class="bg-white border-b border-[#E6E6E1]" aria-label="Track record">
+    <ul class={`${wrap} grid sm:grid-cols-3 m-0 list-none divide-y sm:divide-y-0 sm:divide-x divide-[#E6E6E1]`}>
+      {
+        PROOF_FACTS.map((f) => (
+          <li class="py-6 sm:py-8 sm:px-8 first:sm:pl-0 last:sm:pr-0">
+            <p class="font-heading text-3xl md:text-[2.2rem] font-bold tracking-[-0.02em] text-[#0B3D2E] tabular-nums">
+              {f.figure}
+            </p>
+            <p class="mt-1.5 text-[15px] leading-snug text-[#4A564F]">{f.label}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <!-- 3. The problem, and the signs. -->
+  <section class="bg-white py-20 md:py-28" aria-labelledby="problem-title">
+    <div class={`${wrap} grid lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-16 items-start`}>
+      <div>
+        <h2 id="problem-title" class={h2}>Most processes aren’t ready for AI yet</h2>
+        <p class={`mt-5 ${lead}`}>
+          <strong class="text-[#10241C]">{PROBLEM_CARDS.good.title}:</strong>
+          {PROBLEM_CARDS.good.line.charAt(0).toLowerCase() + PROBLEM_CARDS.good.line.slice(1)}
+        </p>
+        <p class={`mt-3 ${lead}`}>
+          <strong class="text-[#10241C]">{PROBLEM_CARDS.bad.title}:</strong>
+          {PROBLEM_CARDS.bad.line.charAt(0).toLowerCase() + PROBLEM_CARDS.bad.line.slice(1)}
+        </p>
+        <p class="mt-6 font-heading text-xl md:text-2xl font-bold tracking-[-0.01em] text-[#0B3D2E]">
+          So we fix the process first. Then we add the AI.
+        </p>
       </div>
-      <p class="mt-8 font-heading text-2xl md:text-3xl font-extrabold text-[#0B3D2E]">
-        So we fix the process first. Then we add the AI.
-      </p>
-    </div>
-  </section>
-
-  <!-- 3. Sound familiar? -->
-  <section class="bg-white py-16 md:py-24 border-y border-[#e7eae4]" aria-labelledby="pains-title">
-    <div class={wrap}>
-      <h2 id="pains-title" class={h2}>Signs your processes need fixing first</h2>
-      <ul class="mt-10 grid md:grid-cols-2 gap-x-12 m-0 p-0 list-none border-t border-[#e7eae4]">
-        {
-          PAIN_SIGNS.map((p) => (
-            <li class="flex items-start gap-4 py-5 border-b border-[#e7eae4]">
-              <Icon name={p.icon} class="w-7 h-7 shrink-0 text-[#8B5E34]" aria-hidden="true" />
-              <span class="text-lg font-semibold text-[#0B3D2E]">{p.text}</span>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="mt-8 text-lg">
-        <strong class="text-[#0B3D2E]">Two or more sound familiar?</strong> It can be fixed, step by step.
-      </p>
-    </div>
-  </section>
-
-  <!-- 4. How we work: one program, four steps (copy rewrite, Allan 2026-12-19). AI LEAP is the training track inside it. -->
-  <section class="py-16 md:py-24" aria-labelledby="journey-title">
-    <div class={wrap}>
-      <h2 id="journey-title" class={`${h2} max-w-3xl`}>Manual → AI, in four steps</h2>
-      <p class="mt-4 text-lg max-w-3xl">
-        Manual <span aria-hidden="true">→</span><span class="sr-only">to</span> AI takes your organization from manual work
-        to AI-powered operations, one step at a time. You choose how far to go.
-      </p>
-      <ol class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-x-5 sm:gap-x-8 gap-y-8 m-0 p-0 list-none">
-        {
-          M2A_STEPS.map((s, i) => (
-            <li class="relative">
-              <div class="flex items-center gap-3" aria-hidden="true">
-                <span class="font-heading text-4xl md:text-5xl font-extrabold leading-none text-[#3d8a2a]">
-                  {s.key}
-                </span>
-                {i < M2A_STEPS.length - 1 && <span class="hidden lg:block h-0.5 flex-1 bg-[#dfe3dc]" />}
-              </div>
-              <h3 class="mt-3 text-xl md:text-2xl font-extrabold">{s.title}</h3>
-              <p class="mt-1 text-base md:text-lg">{s.line}</p>
-              <p class="mt-2 text-[15px] text-[#3E4A44]">
-                <span class="font-semibold text-[#0B3D2E]">You get:</span> {s.get}
-              </p>
-            </li>
-          ))
-        }
-      </ol>
-      <p class="mt-10 text-lg font-semibold text-[#0B3D2E] max-w-3xl">
-        AI LEAP training runs inside Plan and Automate, so your people can use what we build. Built on ISO 9001, so the
-        fixes stay fixed.
-      </p>
-      <a href="/manual-to-ai" data-event="program_click" data-placement="home_journey" class="btn-primary mt-6 !px-7"
-        >See the full program →</a
-      >
-      <p class="mt-8 rounded-2xl border border-dashed border-[#c9b48f] bg-[#f7f2ea] p-4 md:p-5 text-[15.5px] max-w-3xl">
-        <strong class="text-[#0B3D2E]">Processes already in good shape?</strong> Start with
-        <a
-          href="/ai-leap"
-          data-event="leap_click"
-          data-placement="home_journey"
-          class="underline font-semibold text-[#0B3D2E]">AI LEAP</a
-        >. Same rule applies: {FIX_FIRST_RULE.charAt(0).toLowerCase() + FIX_FIRST_RULE.slice(1)}
-      </p>
-    </div>
-  </section>
-
-  <!-- 6. Beyond ChatGPT band -->
-  <section class="pb-16 md:pb-24" aria-labelledby="seminar-title">
-    <div class={wrap}>
-      <div class="rounded-3xl bg-[#eaf3e4] border border-[#6CC24A]/40 p-6 md:p-12 grid lg:grid-cols-2 gap-10">
-        <div>
-          <h2 id="seminar-title" class={h2}>Start with Beyond ChatGPT</h2>
-          <p class="mt-4 text-lg">
-            A free 60–90 minute seminar for your board and leadership team. See what AI can really do for your
-            organization, live, and where your processes stand today.
-          </p>
-          <p class="mt-3 text-[15px] text-[#3E4A44]">
-            For cooperatives, manufacturers, distributors and multi-site service companies. Free for qualified
-            organizations.
-          </p>
-          <h3 class="mt-6 font-heading text-base font-extrabold text-[#0B3D2E]">What happens next</h3>
-          <ol class="mt-2 m-0 pl-5 list-decimal space-y-1 text-[15.5px]">
-            <li>Request a date. It takes 2 minutes.</li>
-            <li>We confirm the date and format within one business day.</li>
-            <li>We run the seminar on-site or online for your board.</li>
-          </ol>
-          <a
-            href={SEMINAR_URL}
-            data-event="cta_beyond_chatgpt_click"
-            data-placement="home_seminar"
-            class="btn-primary mt-7 text-lg !px-7">Book your free seminar</a
-          >
-        </div>
-        <ul
-          class="self-center rounded-2xl bg-white shadow-[0_8px_24px_-12px_rgba(11,61,46,0.18)] divide-y divide-[#e7eae4] m-0 p-0 list-none"
-        >
+      <div class="rounded-2xl border border-[#E6E6E1] bg-[#FAFAF7]">
+        <h3 id="pains-title" class="px-6 md:px-8 pt-6 md:pt-7 font-heading text-lg font-bold text-[#10241C]">
+          Signs your processes need fixing first
+        </h3>
+        <ul class="mt-3 m-0 p-0 list-none">
           {
-            SEMINAR_SEES.map((s) => (
-              <li class="flex items-start gap-4 px-5 py-5 md:px-7 md:py-6">
-                <span class="grid place-items-center shrink-0 w-11 h-11 rounded-xl bg-[#eaf3e4]">
-                  <Icon name={s.icon} class="w-6 h-6 text-[#0B3D2E]" aria-hidden="true" />
-                </span>
-                <span>
-                  <span class="block font-heading font-extrabold text-[#0B3D2E]">{s.title}</span>
-                  <span class="block mt-0.5 text-[15px] text-[#3E4A44]">{s.line}</span>
-                </span>
+            PAIN_SIGNS.map((p) => (
+              <li class="flex items-start gap-3.5 px-6 md:px-8 py-3.5 border-t border-[#E6E6E1] first:border-t-0">
+                <Icon name="tabler:circle-check" class="w-5 h-5 mt-0.5 shrink-0 text-[#4E9B32]" aria-hidden="true" />
+                <span class="text-[16.5px] text-[#26352E]">{p.text}</span>
               </li>
             ))
           }
         </ul>
+        <p class="px-6 md:px-8 py-5 border-t border-[#E6E6E1] text-[15.5px] text-[#4A564F]">
+          <strong class="text-[#10241C]">Two or more sound familiar?</strong> It can be fixed, step by step.
+        </p>
       </div>
     </div>
   </section>
 
-  <!-- 7. Proof -->
-  <section class="bg-white py-16 md:py-24 border-y border-[#e7eae4]" aria-labelledby="proof-title">
+  <!-- 4. The program: four steps as one ordered list. -->
+  <section class="bg-[#F4F4F0] py-20 md:py-28" aria-labelledby="journey-title">
     <div class={wrap}>
-      <h2 id="proof-title" class={h2}>Systems we’ve built and run</h2>
-      <div class="mt-10 grid md:grid-cols-3 gap-5">
+      <h2 id="journey-title" class={`${h2} max-w-2xl`}>Manual → AI, in four steps</h2>
+      <p class={`mt-5 max-w-2xl ${lead}`}>
+        Manual <span aria-hidden="true">→</span><span class="sr-only">to</span> AI takes your organization from manual work
+        to AI-powered operations, one step at a time. You choose how far to go.
+      </p>
+      <ol class="mt-12 m-0 p-0 list-none rounded-2xl border border-[#E1E1DB] bg-white overflow-hidden">
+        {
+          M2A_STEPS.map((s) => (
+            <li class="grid md:grid-cols-[220px_1fr] gap-2 md:gap-10 px-6 md:px-10 py-7 md:py-8 border-t border-[#ECECE7] first:border-t-0">
+              <div class="flex items-baseline gap-4">
+                <span class="font-heading text-sm font-bold text-[#8B5E34] tabular-nums">0{s.key}</span>
+                <h3 class="font-heading text-xl md:text-2xl font-bold tracking-[-0.01em] text-[#10241C]">{s.title}</h3>
+              </div>
+              <div>
+                <p class="text-lg text-[#26352E]">{s.line}</p>
+                <p class="mt-1.5 text-[15.5px] text-[#4A564F]">
+                  <span class="font-semibold text-[#0B3D2E]">You get:</span> {s.get}
+                </p>
+              </div>
+            </li>
+          ))
+        }
+      </ol>
+      <div class="mt-10 grid md:grid-cols-[1fr_auto] gap-6 md:gap-12 items-center">
+        <p class="text-[16.5px] text-[#3E4A44] max-w-2xl">
+          AI LEAP training runs inside Plan and Automate, so your people can use what we build. Built on ISO 9001, so
+          the fixes stay fixed. <strong class="text-[#10241C]">Processes already in good shape?</strong> Start with
+          <a
+            href="/ai-leap"
+            data-event="leap_click"
+            data-placement="home_journey"
+            class="font-semibold text-[#0B3D2E] underline underline-offset-4 decoration-[#6CC24A] decoration-2"
+            >AI LEAP</a
+          >. {FIX_FIRST_RULE}
+        </p>
+        <a href="/manual-to-ai" data-event="program_click" data-placement="home_journey" class="btn-primary !px-7"
+          >See the full program →</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Beyond ChatGPT: the entry offer, beside a real session photo. -->
+  <section class="bg-white py-20 md:py-28" aria-labelledby="seminar-title">
+    <div class={`${wrap} grid lg:grid-cols-2 gap-12 lg:gap-16 items-start`}>
+      <div>
+        <h2 id="seminar-title" class={h2}>Start with Beyond ChatGPT</h2>
+        <p class={`mt-5 ${lead}`}>
+          A free 60–90 minute seminar for your board and leadership team. See what AI can really do for your
+          organization, live, and where your processes stand today.
+        </p>
+        <ul class="mt-8 grid sm:grid-cols-2 gap-x-8 gap-y-5 m-0 p-0 list-none">
+          {
+            SEMINAR_SEES.map((s) => (
+              <li class="border-t-2 border-[#6CC24A] pt-3">
+                <span class="block font-heading font-bold text-[#10241C]">{s.title}</span>
+                <span class="block mt-1 text-[15px] text-[#4A564F]">{s.line}</span>
+              </li>
+            ))
+          }
+        </ul>
+        <p class="mt-8 text-[15px] text-[#4A564F]">
+          For cooperatives, manufacturers, distributors and multi-site service companies. Free for qualified
+          organizations. We confirm the date and format within one business day.
+        </p>
+        <a
+          href={SEMINAR_URL}
+          data-event="cta_beyond_chatgpt_click"
+          data-placement="home_seminar"
+          class="btn-primary mt-7 text-lg !px-7">Book your free seminar</a
+        >
+      </div>
+      <Image
+        src={teamPhoto}
+        alt="Allan Asuncion facilitating a working session around a table"
+        widths={[560, 800, 1120]}
+        sizes="(min-width: 1024px) 512px, 100vw"
+        class="w-full aspect-[4/3] object-cover rounded-2xl"
+        loading="lazy"
+      />
+    </div>
+  </section>
+
+  <!-- 6. Proof: systems built and run. -->
+  <section class="bg-[#F4F4F0] py-20 md:py-28" aria-labelledby="proof-title">
+    <div class={wrap}>
+      <div class="flex flex-wrap items-end justify-between gap-4">
+        <h2 id="proof-title" class={h2}>Systems we’ve built and run</h2>
+        <a href="/our-work" class="pp-text-link">See all our work →</a>
+      </div>
+      <div class="mt-12 grid md:grid-cols-3 gap-5">
         <ProofCard
           title="35th Mindanao Business Conference"
           badge="Official Digital Check-In Partner"
@@ -259,17 +284,15 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
           placement="home_proof"
         />
       </div>
-      <a href="/our-work" class="pp-text-link mt-8">See all our work →</a>
     </div>
   </section>
 
-  <!-- 8. Founder -->
-  <section id="about" class="py-16 md:py-24" aria-label="Founder">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+  <!-- 7. Founder. -->
+  <section id="about" class="bg-white py-20 md:py-28" aria-labelledby="founder-title">
+    <div class={wrap}>
       <FounderBlock placement="home_founder" />
     </div>
   </section>
 
-  <!-- 9. Final CTA -->
   <CtaBand placement="home_final" />
 </Layout>
