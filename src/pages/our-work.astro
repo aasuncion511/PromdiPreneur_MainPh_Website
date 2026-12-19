@@ -7,6 +7,7 @@ import CtaBand from '~/components/m2a/CtaBand.astro';
 import TrackedLink from '~/components/promdi/TrackedLink.astro';
 import minbizDesk from '~/assets/images/rebuild/minbizcon-registration.jpg';
 import minbizTeam from '~/assets/images/rebuild/allan-minbizcon-helpdesk.jpg';
+import minbizCrew from '~/assets/images/rebuild/minbizcon-team.jpg';
 import socriSite from '~/assets/images/hub/socri-site-hero-1200.webp';
 import freshSite from '~/assets/images/hub/freshstart-site-hero-1200.webp';
 import payrollDash from '~/assets/images/hub/payroll-dashboard-demo.webp';
@@ -88,6 +89,19 @@ const imgCls = 'w-full aspect-[16/10] object-cover object-top rounded-2xl';
         loading="lazy"
       />
     </div>
+    <figure class={`${wrap} mt-12 m-0`}>
+      <Image
+        src={minbizCrew}
+        alt="Allan Asuncion with the registration and help desk team at the 35th Mindanao Business Conference"
+        widths={[640, 1120, 1600, 2000]}
+        sizes="(min-width: 1120px) 1056px, 100vw"
+        class="w-full aspect-[2.2/1] object-cover rounded-2xl"
+        loading="lazy"
+      />
+      <figcaption class="mt-3 text-[15px] text-[#4A564F]">
+        The registration and help desk team we trained and ran on the day. Allan is second from right.
+      </figcaption>
+    </figure>
   </section>
 
   <section class="bg-white py-20 md:py-28" aria-label="Client and own-company systems">
