@@ -4,6 +4,8 @@ import Layout from '~/layouts/PageLayout.astro';
 import JourneyDiagram from '~/components/m2a/JourneyDiagram.astro';
 import SeminarRequestForm from '~/components/m2a/SeminarRequestForm.astro';
 import RequestByEmail from '~/components/m2a/RequestByEmail.astro';
+import { Image } from 'astro:assets';
+import seminarPhoto from '~/assets/images/rebuild/seminar.jpg';
 
 import {
   ISO_FOUNDATION,
@@ -49,30 +51,42 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
 ---
 
 <Layout metadata={metadata} services={services}>
-  <section class="bg-[#0B3D2E] text-[#BFD8CC]" aria-labelledby="bc-title">
-    <div class={`${wrap} py-14 md:py-24`}>
-      <p class="pp-eyebrow-dark">Complimentary executive seminar</p>
-      <h1 id="bc-title" class="!text-white text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight">
-        Beyond ChatGPT
-      </h1>
-      <p class="mt-6 text-xl md:text-2xl leading-relaxed text-[#e4efe9] max-w-2xl">
-        What AI can really do for your organization, and how to get it right the first time.
-      </p>
-      <ul class="mt-7 flex flex-wrap gap-2 m-0 p-0 list-none">
-        {
-          DETAILS.map((d) => (
-            <li class="rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 font-heading text-sm font-semibold text-white">
-              {d}
-            </li>
-          ))
-        }
-      </ul>
-      <a
-        href="#request"
-        data-event="cta_beyond_chatgpt_click"
-        data-placement="seminar_hero"
-        class="btn-bright mt-9 text-lg !px-7">Request your free seminar</a
-      >
+  <section class="bg-[#0B3D2E] text-[#BFD8CC] overflow-hidden" aria-labelledby="bc-title">
+    <div class={`${wrap} py-14 md:py-24 grid lg:grid-cols-[1.1fr_.9fr] gap-12 items-center`}>
+      <div>
+        <p class="pp-eyebrow-dark">Complimentary executive seminar</p>
+        <h1 id="bc-title" class="!text-white text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight">
+          Beyond ChatGPT
+        </h1>
+        <p class="mt-6 text-xl md:text-2xl leading-relaxed text-[#e4efe9] max-w-2xl">
+          What AI can really do for your organization, and how to get it right the first time.
+        </p>
+        <ul class="mt-7 flex flex-wrap gap-2 m-0 p-0 list-none">
+          {
+            DETAILS.map((d) => (
+              <li class="rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 font-heading text-sm font-semibold text-white">
+                {d}
+              </li>
+            ))
+          }
+        </ul>
+        <a
+          href="#request"
+          data-event="cta_beyond_chatgpt_click"
+          data-placement="seminar_hero"
+          class="btn-bright mt-9 text-lg !px-7">Request your free seminar</a
+        >
+      </div>
+      <!-- Illustrative photo of an executive seminar (Allan, 2026-12-19); not a past PromdiPreneur event. -->
+      <Image
+        src={seminarPhoto}
+        alt="Leaders at round tables watching a live AI demonstration on a projector screen"
+        widths={[640, 960, 1264]}
+        sizes="(min-width: 1024px) 520px, 100vw"
+        loading="eager"
+        fetchpriority="high"
+        class="w-full h-auto rounded-3xl shadow-2xl ring-1 ring-white/10 object-cover aspect-[3/2]"
+      />
     </div>
   </section>
 

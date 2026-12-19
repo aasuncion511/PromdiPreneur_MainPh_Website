@@ -6,6 +6,8 @@ import TwoWaysCompare from '~/components/m2a/TwoWaysCompare.astro';
 import ProofCard from '~/components/m2a/ProofCard.astro';
 import FounderBlock from '~/components/m2a/FounderBlock.astro';
 import CtaBand from '~/components/m2a/CtaBand.astro';
+import { Image } from 'astro:assets';
+import boardroom from '~/assets/images/rebuild/boardroom.jpg';
 import minbizDesk from '~/assets/images/hub/minbizcon-desk-blurred-1100.webp';
 import socriSite from '~/assets/images/hub/socri-site-hero-1200.webp';
 import freshCrew from '~/assets/images/hub/fresh-start-steam-clean.webp';
@@ -66,7 +68,8 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
             href={SEMINAR_URL}
             data-event="cta_beyond_chatgpt_click"
             data-placement="home_hero"
-            class="btn-bright text-lg !px-7">{CTA_M2A.long}</a
+            class="btn-bright text-lg !px-7 whitespace-nowrap"
+            ><span class="sm:hidden">{CTA_M2A.short}</span><span class="hidden sm:inline">{CTA_M2A.long}</span></a
           >
           <a
             href={CHECKUP_URL}
@@ -77,40 +80,26 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
           >
         </div>
       </div>
-      <!-- Hero visual: the journey at a glance (HTML/CSS, not an image). [TODO: Allan] optional boardroom photo. -->
-      <div class="rounded-3xl bg-[#072A20] border border-white/10 p-6 md:p-8 shadow-2xl" aria-hidden="true">
-        <div class="rounded-2xl bg-[#EDE6D8] px-5 py-4">
-          <p class="font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-[#8B5E34]">Today</p>
-          <p class="font-heading text-xl font-extrabold text-[#0B3D2E]">Manual</p>
-        </div>
-        <div class="text-center my-1">
-          <svg class="w-6 h-6 inline rotate-90" viewBox="0 0 24 24" fill="none" stroke="#c99a68" stroke-width="2.5"
-            ><path d="M5 12h14M13 6l6 6-6 6"></path></svg
+      <!-- Hero visual (Allan, 2026-12-19: more imagery). Illustrative photo of a leadership session; not a client. -->
+      <figure class="relative m-0">
+        <Image
+          src={boardroom}
+          alt="Leaders of an organization reviewing a process flow together in a boardroom"
+          widths={[640, 960, 1264]}
+          sizes="(min-width: 1024px) 560px, 100vw"
+          loading="eager"
+          fetchpriority="high"
+          class="w-full h-auto rounded-3xl shadow-2xl ring-1 ring-white/10 object-cover aspect-[3/2]"
+        />
+        <figcaption
+          class="absolute -bottom-5 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-xs rounded-2xl bg-white px-4 py-3 shadow-xl"
+        >
+          <span class="block font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-[#8B5E34]"
+            >The journey</span
           >
-        </div>
-        <div class="grid grid-cols-4 gap-2">
-          {
-            M2A_STEPS.map((s) => (
-              <div class="rounded-xl bg-white border-t-4 border-[#6CC24A] px-1 py-3 text-center">
-                <span class="font-heading text-xs font-extrabold text-[#8B5E34]">{s.key}</span>
-                <p class="font-heading text-[12px] sm:text-sm font-extrabold text-[#0B3D2E]">{s.title}</p>
-              </div>
-            ))
-          }
-        </div>
-        <p class="mt-2 rounded-lg bg-[#0B3D2E] text-white text-center font-heading text-xs font-bold py-2">
-          Built on ISO 9001
-        </p>
-        <div class="text-center my-1">
-          <svg class="w-6 h-6 inline rotate-90" viewBox="0 0 24 24" fill="none" stroke="#c99a68" stroke-width="2.5"
-            ><path d="M5 12h14M13 6l6 6-6 6"></path></svg
-          >
-        </div>
-        <div class="rounded-2xl bg-[#0B3D2E] border border-[#6CC24A]/40 px-5 py-4">
-          <p class="font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-[#BFD8CC]">Result</p>
-          <p class="font-heading text-xl font-extrabold text-[#6CC24A]">AI-Powered</p>
-        </div>
-      </div>
+          <span class="block font-heading text-sm font-extrabold text-[#0B3D2E]">Review → Fix → Plan → Automate</span>
+        </figcaption>
+      </figure>
     </div>
   </section>
 
