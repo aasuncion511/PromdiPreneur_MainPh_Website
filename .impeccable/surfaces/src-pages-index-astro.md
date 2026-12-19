@@ -19,6 +19,6 @@ STORY: Visitor sees Allan leading a room, reads that we fix the process before a
 
 FIRST VIEWPORT: Full-bleed photo of Allan presenting, dark-green gradient from the left over 60% of the width, white H1 with the second sentence in bright green, one-line subhead, bright pill "Book a free Beyond ChatGPT seminar" plus an outline pill for the check-up, audience line beneath. A white proof strip with three facts sits right under the hero.
 
-FORM: seed: none (pinned) "I want that kind of design. Professionally done" (tellix.ai reference, Allan, 2026-12-19).
+FORM: seed: none (pinned) "I want that kind of design. Professionally done, not the parang AI slap ang design" (tellix.ai reference, Allan, 2026-12-19): full-width hero photo, proof-led sections, calm white/gray bands, the green brand. Hero photo confirmed: "You presenting (classroom)". Founder portrait from Allan's Drive studio set.
 
 FINISH: "unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance"

@@ -2,18 +2,18 @@
 import { Image } from 'astro:assets';
 import TrackedLink from '~/components/promdi/TrackedLink.astro';
 import { Icon } from 'astro-icon/components';
-import headshot from '~/assets/images/rebuild/allan-headshot.jpg';
+import headshot from '~/assets/images/rebuild/allan-portrait-studio.jpg';
 import { FOUNDER } from '~/data/offers';
 const { placement = 'founder' } = Astro.props as { placement?: string };
 ---
 
-<div class="grid md:grid-cols-[300px_1fr] gap-10 md:gap-14 items-start">
+<div class="grid md:grid-cols-[340px_1fr] gap-10 md:gap-14 items-start">
   <Image
     src={headshot}
     alt="Allan Asuncion, founder of PromdiPreneur"
-    widths={[300, 600]}
-    sizes="(min-width: 768px) 300px, 240px"
-    class="w-[240px] md:w-full aspect-square object-cover rounded-2xl"
+    widths={[340, 680, 1020]}
+    sizes="(min-width: 768px) 340px, 280px"
+    class="w-[280px] md:w-full aspect-[4/5] object-cover object-top rounded-2xl bg-[#D9DAD7]"
     loading="lazy"
   />
   <div>
@@ -41,7 +41,9 @@ const { placement = 'founder' } = Astro.props as { placement?: string };
       <TrackedLink dest="linkedin" placement={placement} class="pp-text-link"
         ><Icon name="tabler:brand-linkedin" class="w-5 h-5" />LinkedIn</TrackedLink
       >
-      <a href="/about" class="pp-text-link">More about Allan →</a>
+      <a href="/about" class="pp-text-link inline-flex items-center gap-1.5"
+        >More about Allan <Icon name="tabler:arrow-right" class="w-4 h-4" aria-hidden="true" /></a
+      >
     </p>
   </div>
 </div>

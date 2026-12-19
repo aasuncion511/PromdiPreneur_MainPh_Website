@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
+import { Icon } from 'astro-icon/components';
 import TrackedLink from '~/components/promdi/TrackedLink.astro';
 import type { DestinationId } from '~/data/brand';
 export interface Props {
@@ -42,21 +43,18 @@ const row = layout === 'row';
     )
   }
   <div class:list={['p-5 md:p-6 flex flex-col flex-1', row && 'md:p-10 md:justify-center']}>
-    <p
-      class="inline-flex self-start rounded-full bg-[#eaf3e4] text-[#0B3D2E] px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-[0.08em]"
-    >
-      {badge}
-    </p>
-    <h3 class="mt-3 text-xl font-extrabold">{title}</h3>
+    <h3 class="text-xl font-extrabold">{title}</h3>
+    <p class="mt-1 text-sm font-semibold text-[#8B5E34]">{badge}</p>
     <p class="mt-2 text-[15.5px] text-[#3E4A44]">{body}</p>
     {
       link && (
         <TrackedLink
           dest={link.dest}
           placement={placement}
-          class="pp-text-link mt-auto pt-3 after:absolute after:inset-0 after:content-['']"
+          class="pp-text-link mt-auto pt-3 inline-flex items-center gap-1.5 self-start after:absolute after:inset-0 after:content-['']"
         >
-          {link.text} →
+          {link.text}
+          <Icon name="tabler:arrow-up-right" class="w-4 h-4" aria-hidden="true" />
         </TrackedLink>
       )
     }

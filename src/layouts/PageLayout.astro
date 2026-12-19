@@ -50,8 +50,9 @@ const meta: MetaData = preview ? { ...metadata, robots: { index: false, follow: 
         <div class="h-20 xl:hidden" aria-hidden="true" />
         {/* Rebuild v1: sticky bottom bar on phones and tablets — Message us · Book Beyond ChatGPT (not a popup) */}
         <aside
+          id="sticky-bar"
           aria-label="Quick contact"
-          class="xl:hidden fixed inset-x-0 bottom-0 z-30 flex gap-2 border-t border-[#E3E6DF] bg-white/95 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-[0_-6px_20px_rgba(0,0,0,.08)]"
+          class="xl:hidden fixed motion-safe:transition-transform motion-safe:duration-300 inset-x-0 bottom-0 z-30 flex gap-2 border-t border-[#E3E6DF] bg-white/95 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-[0_-6px_20px_rgba(0,0,0,.08)]"
         >
           <TrackedLink
             dest="messenger"
@@ -73,4 +74,16 @@ const meta: MetaData = preview ? { ...metadata, robots: { index: false, follow: 
       </>
     )
   }
+  <script is:inline>
+    (() => {
+      const bar = document.getElementById('sticky-bar');
+      const hero = document.getElementById('hero-ctas');
+      if (!bar || !hero || !('IntersectionObserver' in window)) return;
+      const set = (hidden) => {
+        bar.style.transform = hidden ? 'translateY(110%)' : '';
+        bar.inert = hidden;
+      };
+      new IntersectionObserver(([e]) => set(e.isIntersecting || e.boundingClientRect.top > 0)).observe(hero);
+    })();
+  </script>
 </Layout>
