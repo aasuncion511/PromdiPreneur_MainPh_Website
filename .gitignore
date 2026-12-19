@@ -25,3 +25,8 @@ pnpm-lock.yaml
 .local-data
 scripts/out
 .netlify
+
+# Impeccable: local-only settings
+.claude/settings.local.json
+.impeccable/config.local.json
+.impeccable/questions/
