@@ -3,6 +3,8 @@ import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
 import JourneyDiagram from '~/components/m2a/JourneyDiagram.astro';
 import SeminarRequestForm from '~/components/m2a/SeminarRequestForm.astro';
+import RequestByEmail from '~/components/m2a/RequestByEmail.astro';
+
 import {
   ISO_FOUNDATION,
   LEAP_BAR,
@@ -32,6 +34,9 @@ const services = [
     url: '/beyond-chatgpt',
   },
 ];
+// The online form goes live once the Google Sheet is connected (docs/GOOGLE_SETUP.md): set PUBLIC_SEMINAR_FORM_LIVE=1
+// in Netlify together with SEMINAR_SHEET_URL + SHEET_SHARED_TOKEN. Until then: request by email or Messenger.
+const SEMINAR_FORM_LIVE = import.meta.env.PUBLIC_SEMINAR_FORM_LIVE === '1';
 const DETAILS = [
   'For cooperatives and corporations',
   '60–90 minutes',
@@ -158,13 +163,32 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
 
   <section id="request" class="bg-white py-16 md:py-24 border-t border-[#e7eae4]" aria-labelledby="request-title">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
-      <p class="pp-eyebrow">Request form</p>
+      <p class="pp-eyebrow">Request</p>
       <h2 id="request-title" class={h2}>Request your free seminar</h2>
       <p class="mt-4 text-lg">
         Tell us about your organization. We confirm the date and format by email, usually within one business day.
       </p>
       <div class="mt-8">
-        <SeminarRequestForm />
+        {
+          SEMINAR_FORM_LIVE ? (
+            <SeminarRequestForm />
+          ) : (
+            <RequestByEmail
+              subject="Beyond ChatGPT seminar request"
+              placement="seminar_request"
+              fields={[
+                'Your name and job title:',
+                'Organization:',
+                'Type (cooperative, manufacturing, distribution, multi-site services, other):',
+                'Number of branches or sites:',
+                'Mobile number:',
+                'On-site or online:',
+                'Preferred month:',
+                'What your leaders should learn:',
+              ]}
+            />
+          )
+        }
       </div>
       <p class="mt-8 text-sm text-muted">
         Free for qualified organizations, subject to schedule. This is a practical preview, not an audit or a commitment

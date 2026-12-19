@@ -1,0 +1,51 @@
+---
+/**
+ * Interim request card (Allan, 2026-12-19: "booking forms will be created later"). Used while the online form or
+ * booking page is not connected yet. Works today: opens the visitor's email app with a short template to admin@, or
+ * Messenger. No data passes through the website.
+ */
+import TrackedLink from '~/components/promdi/TrackedLink.astro';
+import { BRAND } from '~/data/brand';
+
+export interface Props {
+  subject: string;
+  /** Lines the visitor fills in, e.g. "Organization:". */
+  fields: string[];
+  placement: string;
+  intro?: string;
+}
+const { subject, fields, placement, intro } = Astro.props;
+const body = `Hello PromdiPreneur team,\n\n${fields.map((f) => `${f} `).join('\n')}\n\nThank you.`;
+const href = `mailto:${BRAND.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+---
+
+<div class="rounded-2xl border border-[#e7eae4] bg-[#F7F6F0] p-6 md:p-8" data-request-by-email>
+  {intro && <p class="text-lg">{intro}</p>}
+  <p class={intro ? 'mt-4 font-semibold' : 'font-semibold'}>Please include:</p>
+  <ul class="mt-3 grid gap-2 sm:grid-cols-2 text-[15px]">
+    {
+      fields.map((f) => (
+        <li class="flex gap-2">
+          <span aria-hidden="true" class="text-[#6CC24A] font-bold">
+            ✓
+          </span>
+          {f.replace(/:$/, '')}
+        </li>
+      ))
+    }
+  </ul>
+  <div class="mt-6 flex flex-col sm:flex-row gap-3">
+    <a
+      href={href}
+      class="btn btn-primary"
+      data-event="contact_email_click"
+      data-placement={placement}
+      data-request-email>Email your request</a
+    >
+    <TrackedLink dest="messenger" placement={placement} class="btn btn-secondary">Message us on Messenger</TrackedLink>
+  </div>
+  <p class="mt-4 text-sm text-muted">
+    Or write to <a href={`mailto:${BRAND.email}`} class="underline text-[#0B3D2E]">{BRAND.email}</a>. We reply within
+    one business day.
+  </p>
+</div>

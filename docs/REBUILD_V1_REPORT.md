@@ -45,3 +45,11 @@ contact form's CRM sync, the GHL path of the legacy guide form (now parked, alwa
 privacy policy. Added: `server/sheets.ts` (server-side Apps Script proxy; success only on `{"ok":true}`),
 `apps-script/seminar-requests.gs`, `docs/GOOGLE_SETUP.md`. Outbound links to GHL-hosted sites (shop, kits, payroll,
 Fresh Start) are plain links, not integrations, and stay.
+
+## Went live (Allan, 2026-12-19: "replace the old site … booking forms will be created later")
+
+Merged into `feature/website-v2` (production). Until Google is connected, the seminar request and the check-up use an
+email/Messenger card (`src/components/m2a/RequestByEmail.astro`): it opens the visitor's email app with a short
+template to admin@. To switch on the online form: finish `docs/GOOGLE_SETUP.md` Part B and also set
+`PUBLIC_SEMINAR_FORM_LIVE=1` in Netlify (Builds scope), then redeploy. To switch on booking: send Claude the Google
+booking link (Part A). QA: default build 87/87, form-on build 90/90.

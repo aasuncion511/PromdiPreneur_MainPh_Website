@@ -1,7 +1,7 @@
 ---
 import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
-import InquiryForm from '~/components/promdi/InquiryForm.astro';
+import RequestByEmail from '~/components/m2a/RequestByEmail.astro';
 import TrackedLink from '~/components/promdi/TrackedLink.astro';
 import { DESTINATIONS, FEATURES } from '~/data/brand';
 
@@ -101,10 +101,20 @@ const expect = [
             <>
               <h2 class="text-2xl font-bold">Request your Business Check-up</h2>
               <p class="mt-1 mb-5 text-muted">
-                Online booking is being set up. Tell us a little about your business, and we’ll reply to schedule a
-                weekday slot between 1:30 and 3:30 PM.
+                Online booking opens soon. Send us a short note and we’ll reply with a weekday slot between 1:30 and
+                3:30 PM (PH time).
               </p>
-              <InquiryForm />
+              <RequestByEmail
+                subject="Free 30-min check-up request"
+                placement="diagnostic_request"
+                fields={[
+                  'Your name and role:',
+                  'Organization:',
+                  'Mobile number:',
+                  'Two or three preferred weekdays:',
+                  'Where your organization gets stuck:',
+                ]}
+              />
             </>
           )
         }

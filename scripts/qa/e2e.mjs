@@ -469,62 +469,79 @@ for (const [label, q, txt] of [
   await mode('seminar=inactive&reset=1');
   clear();
   await page.goto(BASE + '/beyond-chatgpt');
-  await page.locator('#pp-seminar button[type=submit]').click();
-  check(
-    'seminar form: empty submit → error summary + 7 field errors, nothing sent',
-    (await page.locator('#pp-seminar-summary').isVisible()) &&
-      (await page.locator('#pp-seminar [aria-invalid=true]').count()) === 7 &&
-      read('sheet').length === 0
-  );
-  const fill = async () => {
-    await page.fill('#s-fullName', 'Ana QA Cruz');
-    await page.fill('#s-jobTitle', 'General Manager');
-    await page.fill('#s-organization', 'QA Multi-Purpose Cooperative');
-    await page.selectOption('#s-orgType', 'Cooperative');
-    await page.fill('#s-sites', '12');
-    await page.fill('#s-email', 'ana.qa@example.coop');
-    await page.fill('#s-mobile', '0917 123 4567');
-    await page.check('#s-consent');
-  };
-  await fill();
-  await page.locator('#pp-seminar button[type=submit]').click();
-  await page.locator('#pp-seminar-error').waitFor({ state: 'visible' });
-  check(
-    'seminar form: switched OFF (default) → honest "not sent" + email/Messenger, nothing saved',
-    (await page.locator('#pp-seminar-error').innerText()).includes('not sent') &&
-      (await page.locator('#pp-seminar-thanks').isHidden()) &&
-      read('sheet').length === 0
-  );
-  await mode('seminar=fail&reset=1');
-  const [failResp] = await Promise.all([
-    page.waitForResponse((r) => r.url().endsWith('/api/seminar-request')),
-    page.locator('#pp-seminar button[type=submit]').click(),
-  ]);
-  await page.locator('#pp-seminar-error').waitFor({ state: 'visible' });
-  check(
-    'seminar form: sheet not confirming → 502 + "not sent", never a thank-you',
-    failResp.status() === 502 && (await page.locator('#pp-seminar-thanks').isHidden()) && read('sheet').length === 0
-  );
-  await mode('seminar=active&reset=1');
-  await page.locator('#pp-seminar button[type=submit]').click();
-  await page.locator('#pp-seminar-thanks').waitFor({ state: 'visible' });
-  const sent = read('sheet');
-  check(
-    'seminar form: switched ON → thank-you state; one Google Sheet row with every answer',
-    (await page.locator('#pp-seminar-thanks').innerText()).includes('within one business day') &&
-      sent.length === 1 &&
-      sent[0].form === 'beyond-chatgpt-request' &&
-      sent[0].orgType === 'Cooperative' &&
-      sent[0].note.includes('Branches or sites: 12'),
-    JSON.stringify(sent[0])
-  );
-  const hp = await fetch(BASE + '/api/seminar-request', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ pp_extra_info: 'bot', fullName: 'x' }),
-  });
-  check('seminar form: honeypot answers ok but sends nothing', hp.status === 200 && read('sheet').length === 1);
-  await mode('seminar=inactive&reset=1');
+  const formLive = (await page.locator('#pp-seminar').count()) === 1;
+  if (!formLive) {
+    // Default build (PUBLIC_SEMINAR_FORM_LIVE unset): interim email/Messenger card, no form, no API call.
+    const mail = await page.locator('#request a[data-request-email]').getAttribute('href');
+    check(
+      'seminar request (form not connected yet): email card to admin@ with subject + Messenger link, no form',
+      mail?.startsWith('mailto:admin@promdipreneur.com?subject=Beyond%20ChatGPT%20seminar%20request') &&
+        (await page.locator('#request a[data-placement=seminar_request][href*="/go/"]').count()) === 1
+    );
+    await page.goto(BASE + '/diagnostic');
+    check(
+      'diagnostic (booking not connected yet): email card + Messenger, no calendar, no form',
+      (await page.locator('iframe').count()) === 0 &&
+        (await page.locator('a[data-request-email][data-placement=diagnostic_request]').count()) === 1
+    );
+  } else {
+    await page.locator('#pp-seminar button[type=submit]').click();
+    check(
+      'seminar form: empty submit → error summary + 7 field errors, nothing sent',
+      (await page.locator('#pp-seminar-summary').isVisible()) &&
+        (await page.locator('#pp-seminar [aria-invalid=true]').count()) === 7 &&
+        read('sheet').length === 0
+    );
+    const fill = async () => {
+      await page.fill('#s-fullName', 'Ana QA Cruz');
+      await page.fill('#s-jobTitle', 'General Manager');
+      await page.fill('#s-organization', 'QA Multi-Purpose Cooperative');
+      await page.selectOption('#s-orgType', 'Cooperative');
+      await page.fill('#s-sites', '12');
+      await page.fill('#s-email', 'ana.qa@example.coop');
+      await page.fill('#s-mobile', '0917 123 4567');
+      await page.check('#s-consent');
+    };
+    await fill();
+    await page.locator('#pp-seminar button[type=submit]').click();
+    await page.locator('#pp-seminar-error').waitFor({ state: 'visible' });
+    check(
+      'seminar form: switched OFF (default) → honest "not sent" + email/Messenger, nothing saved',
+      (await page.locator('#pp-seminar-error').innerText()).includes('not sent') &&
+        (await page.locator('#pp-seminar-thanks').isHidden()) &&
+        read('sheet').length === 0
+    );
+    await mode('seminar=fail&reset=1');
+    const [failResp] = await Promise.all([
+      page.waitForResponse((r) => r.url().endsWith('/api/seminar-request')),
+      page.locator('#pp-seminar button[type=submit]').click(),
+    ]);
+    await page.locator('#pp-seminar-error').waitFor({ state: 'visible' });
+    check(
+      'seminar form: sheet not confirming → 502 + "not sent", never a thank-you',
+      failResp.status() === 502 && (await page.locator('#pp-seminar-thanks').isHidden()) && read('sheet').length === 0
+    );
+    await mode('seminar=active&reset=1');
+    await page.locator('#pp-seminar button[type=submit]').click();
+    await page.locator('#pp-seminar-thanks').waitFor({ state: 'visible' });
+    const sent = read('sheet');
+    check(
+      'seminar form: switched ON → thank-you state; one Google Sheet row with every answer',
+      (await page.locator('#pp-seminar-thanks').innerText()).includes('within one business day') &&
+        sent.length === 1 &&
+        sent[0].form === 'beyond-chatgpt-request' &&
+        sent[0].orgType === 'Cooperative' &&
+        sent[0].note.includes('Branches or sites: 12'),
+      JSON.stringify(sent[0])
+    );
+    const hp = await fetch(BASE + '/api/seminar-request', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ pp_extra_info: 'bot', fullName: 'x' }),
+    });
+    check('seminar form: honeypot answers ok but sends nothing', hp.status === 200 && read('sheet').length === 1);
+    await mode('seminar=inactive&reset=1');
+  }
 
   await page.goto(BASE + '/ai-leap');
   await page.locator('#pp-selfcheck button[type=submit]').click();
