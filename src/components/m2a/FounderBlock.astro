@@ -24,7 +24,17 @@ const { placement = 'founder' } = Astro.props as { placement?: string };
       <strong class="block font-heading text-lg text-[#0B3D2E]">{FOUNDER.name}</strong>
       {FOUNDER.role} · {FOUNDER.years}
     </p>
-    <p class="mt-3 flex flex-wrap gap-x-5">
+    <ul class="mt-5 m-0 p-0 list-none space-y-2">
+      {
+        FOUNDER.proof.map((line) => (
+          <li class="flex items-start gap-2.5 text-[#3E4A44]">
+            <Icon name="tabler:circle-check" class="w-5 h-5 mt-0.5 shrink-0 text-[#4E9B32]" aria-hidden="true" />
+            <span>{line}</span>
+          </li>
+        ))
+      }
+    </ul>
+    <p class="mt-4 flex flex-wrap gap-x-5">
       <TrackedLink dest="linkedin" placement={placement} class="pp-text-link"
         ><Icon name="tabler:brand-linkedin" class="w-5 h-5" />LinkedIn</TrackedLink
       >

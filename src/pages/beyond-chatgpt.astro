@@ -40,6 +40,7 @@ const services = [
 // in Netlify together with SEMINAR_SHEET_URL + SHEET_SHARED_TOKEN. Until then: request by email or Messenger.
 const SEMINAR_FORM_LIVE = import.meta.env.PUBLIC_SEMINAR_FORM_LIVE === '1';
 const DETAILS = [
+  'Complimentary',
   'For cooperatives and corporations',
   '60–90 minutes',
   'On-site or online for your board',
@@ -54,7 +55,6 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
   <section class="bg-[#0B3D2E] text-[#BFD8CC] overflow-hidden" aria-labelledby="bc-title">
     <div class={`${wrap} py-14 md:py-24 grid lg:grid-cols-[1.1fr_.9fr] gap-12 items-center`}>
       <div>
-        <p class="pp-eyebrow-dark">Complimentary executive seminar</p>
         <h1 id="bc-title" class="!text-white text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight">
           Beyond ChatGPT
         </h1>
@@ -92,12 +92,11 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
 
   <section class="py-16 md:py-24" aria-labelledby="see-title">
     <div class={wrap}>
-      <p class="pp-eyebrow">What your leaders will see</p>
       <h2 id="see-title" class={h2}>A practical preview, in plain language</h2>
       <ul class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 m-0 p-0 list-none">
         {
           SEMINAR_SEES.map((s, i) => (
-            <li class="rounded-2xl bg-white border border-[#dfe3dc] border-t-[5px] border-t-[#6CC24A] p-6">
+            <li class="rounded-2xl bg-white border border-[#dfe3dc] p-6">
               <Icon name={s.icon} class="w-8 h-8 text-[#0B3D2E]" aria-hidden="true" />
               <p class="mt-3 font-heading text-[13px] font-bold text-[#8B5E34]">{i + 1}</p>
               <h3 class="text-xl font-extrabold">{s.title}</h3>
@@ -112,7 +111,6 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
   <section class="bg-white py-16 md:py-24 border-y border-[#e7eae4]" aria-labelledby="agenda-title">
     <div class={`${wrap} grid lg:grid-cols-[.8fr_1.2fr] gap-10 lg:gap-16`}>
       <div>
-        <p class="pp-eyebrow">Agenda</p>
         <h2 id="agenda-title" class={h2}>{total} minutes, start to finish</h2>
         <p class="mt-4 text-lg">We shorten it to 60 minutes when your board’s schedule is tight.</p>
         <h3 class="mt-10 text-2xl font-extrabold">Who it’s for</h3>
@@ -144,7 +142,6 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
 
   <section class="py-16 md:py-24" aria-labelledby="after-title">
     <div class={wrap}>
-      <p class="pp-eyebrow">What happens after</p>
       <h2 id="after-title" class={`${h2} max-w-3xl`}>Most organizations leave with a clear first step</h2>
       <p class="mt-4 text-lg max-w-3xl">
         If you want help, we’ll show you two ways forward: the full Manual → AI program, or AI LEAP, one stage at a
@@ -177,7 +174,6 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
 
   <section id="request" class="bg-white py-16 md:py-24 border-t border-[#e7eae4]" aria-labelledby="request-title">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
-      <p class="pp-eyebrow">Request</p>
       <h2 id="request-title" class={h2}>Request your free seminar</h2>
       <p class="mt-4 text-lg">
         Tell us about your organization. We confirm the date and format by email, usually within one business day.

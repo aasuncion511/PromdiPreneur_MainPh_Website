@@ -44,7 +44,6 @@ const imgCls = 'w-full aspect-[16/10] object-cover object-top rounded-2xl';
 <Layout metadata={metadata}>
   <section class="bg-[#0B3D2E] text-[#BFD8CC]" aria-labelledby="work-title">
     <div class={`${wrap} py-14 md:py-20`}>
-      <p class="pp-eyebrow-dark">Our Work</p>
       <h1 id="work-title" class="!text-white text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight max-w-4xl">
         We build and run real systems
       </h1>
@@ -56,7 +55,11 @@ const imgCls = 'w-full aspect-[16/10] object-cover object-top rounded-2xl';
   <section class="py-16 md:py-20" aria-labelledby="mbc-title">
     <div class={`${wrap} grid lg:grid-cols-2 gap-10 items-center`}>
       <div>
-        <p class="pp-eyebrow">Official Digital Check-In Partner</p>
+        <p
+          class="inline-flex self-start rounded-full bg-[#eaf3e4] text-[#0B3D2E] px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-[0.08em]"
+        >
+          Official Digital Check-In Partner
+        </p>
         <h2 id="mbc-title" class={h2}>35th Mindanao Business Conference</h2>
         <p class="mt-4 text-lg">
           We spotted the risk in a manual registration plan, then designed and ran QR registration, daily check-in
@@ -104,7 +107,11 @@ const imgCls = 'w-full aspect-[16/10] object-cover object-top rounded-2xl';
           class={imgCls}
           loading="lazy"
         />
-        <p class="pp-eyebrow mt-6">Client · Live</p>
+        <p
+          class="inline-flex self-start rounded-full bg-[#eaf3e4] text-[#0B3D2E] px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-[0.08em] mt-6"
+        >
+          Client · Live
+        </p>
         <h2 class="text-2xl md:text-3xl font-extrabold">Socri Private Resort</h2>
         <p class="mt-3 text-lg">Website, availability calendar and booking requests.</p>
         <TrackedLink dest="socri" placement="our_work" class="pp-text-link mt-2">socriresort.com →</TrackedLink>
@@ -118,7 +125,11 @@ const imgCls = 'w-full aspect-[16/10] object-cover object-top rounded-2xl';
           class={imgCls}
           loading="lazy"
         />
-        <p class="pp-eyebrow mt-6">Our own company · Live</p>
+        <p
+          class="inline-flex self-start rounded-full bg-[#eaf3e4] text-[#0B3D2E] px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-[0.08em] mt-6"
+        >
+          Our own company · Live
+        </p>
         <h2 class="text-2xl md:text-3xl font-extrabold">Fresh Start Cleaning Services</h2>
         <p class="mt-3 text-lg">
           The live test bed for our systems: inquiries, quotes, crews and follow-up on one system. Every workflow we
@@ -139,7 +150,9 @@ const imgCls = 'w-full aspect-[16/10] object-cover object-top rounded-2xl';
               class={imgCls}
               loading="lazy"
             />
-            <p class="pp-eyebrow mt-6">Built and running</p>
+            <p class="inline-flex self-start rounded-full bg-[#eaf3e4] text-[#0B3D2E] px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-[0.08em] mt-6">
+              Built and running
+            </p>
             <h2 class="text-2xl md:text-3xl font-extrabold">Payroll SME system</h2>
             <p class="mt-3 text-lg">Google Sheets and Apps Script payroll that runs every cutoff the same way.</p>
           </article>
@@ -150,12 +163,11 @@ const imgCls = 'w-full aspect-[16/10] object-cover object-top rounded-2xl';
 
   <section class="py-16 md:py-20" aria-labelledby="track-title">
     <div class={wrap}>
-      <p class="pp-eyebrow">Founder track record</p>
       <h2 id="track-title" class={h2}>Operations built from scratch</h2>
       <div class="mt-10 grid md:grid-cols-3 gap-4">
         {
           TRACK.map((t) => (
-            <div class="rounded-2xl bg-white border border-[#dfe3dc] border-t-[5px] border-t-[#6CC24A] p-6">
+            <div class="rounded-2xl bg-white border border-[#dfe3dc] p-6">
               <h3 class="text-xl font-extrabold">{t.title}</h3>
               <p class="mt-2">{t.text}</p>
               {t.note && <p class="mt-2 text-sm italic text-muted">{t.note}</p>}

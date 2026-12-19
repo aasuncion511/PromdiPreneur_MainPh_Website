@@ -4,8 +4,11 @@ import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
 import CtaBand from '~/components/m2a/CtaBand.astro';
 import TrackedLink from '~/components/promdi/TrackedLink.astro';
-import headshot from '~/assets/images/profile/allan-minbizcon-800.webp';
-import careerTalk from '~/assets/images/profile/journey-career-talk-800.webp';
+import headshot from '~/assets/images/rebuild/allan-headshot.jpg';
+import facilitating from '~/assets/images/rebuild/allan-facilitating-session.jpg';
+import coaching from '~/assets/images/rebuild/allan-coaching-team.jpg';
+import nlpTraining from '~/assets/images/rebuild/allan-nlp-certification.jpg';
+import tvGuesting from '~/assets/images/rebuild/allan-bottomline-tv.jpg';
 import { BRAND } from '~/data/brand';
 import { FOUNDER } from '~/data/offers';
 
@@ -33,7 +36,7 @@ const ROLES = [
 ];
 const CREDENTIALS = [
   'BA Philosophy (Seminario de San Jose)',
-  'NLP Practitioner and Master Practitioner',
+  'Certified NLP Practitioner (American Union of NLP, 2018)',
   'Authorized Managing Officer (AMO)',
   'Loss Control Management (LCM)',
   'Construction Occupational Safety and Health (COSH)',
@@ -48,6 +51,33 @@ const JOURNEY = [
   'The Bottomline with Boy Abunda: television guest appearance',
   '35th Mindanao Business Conference: Official Digital Check-In Partner',
 ];
+// Real photos from Allan's Drive (2026-12-19). Historical; see the disclaimer under the gallery.
+const GALLERY = [
+  {
+    src: facilitating,
+    alt: 'Allan facilitating a corporate career session; audience seen from behind',
+    cap: 'Corporate career session',
+    cls: 'col-span-2 aspect-[4/3]',
+  },
+  {
+    src: coaching,
+    alt: 'Allan coaching a team of engineers around a table',
+    cap: 'Career coaching for engineers',
+    cls: 'aspect-[4/5]',
+  },
+  {
+    src: nlpTraining,
+    alt: 'Allan at his NLP practitioner training, holding a workshop certificate',
+    cap: 'NLP practitioner training',
+    cls: 'aspect-[4/5]',
+  },
+  {
+    src: tvGuesting,
+    alt: 'Allan on The Bottomline with Boy Abunda, shown on a television screen',
+    cap: 'The Bottomline with Boy Abunda',
+    cls: 'col-span-2 aspect-[16/9]',
+  },
+];
 const wrap = 'max-w-7xl mx-auto px-4 sm:px-6';
 const h2 = 'text-3xl md:text-[2.4rem] leading-tight font-extrabold';
 ---
@@ -55,7 +85,6 @@ const h2 = 'text-3xl md:text-[2.4rem] leading-tight font-extrabold';
 <Layout metadata={metadata}>
   <section class="bg-[#0B3D2E] text-[#BFD8CC]" aria-labelledby="about-title">
     <div class={`${wrap} py-14 md:py-20`}>
-      <p class="pp-eyebrow-dark">About</p>
       <h1 id="about-title" class="!text-white text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight max-w-4xl">
         Built on 20+ years of operations. Focused on AI that works.
       </h1>
@@ -65,7 +94,6 @@ const h2 = 'text-3xl md:text-[2.4rem] leading-tight font-extrabold';
   <section class="py-16 md:py-20" aria-labelledby="story-title">
     <div class={`${wrap} grid md:grid-cols-[1fr_1.4fr] gap-10 md:gap-16 items-start`}>
       <div>
-        <p class="pp-eyebrow">Our story</p>
         <h2 id="story-title" class={h2}>From coaching practice to business and AI solutions</h2>
       </div>
       <div class="space-y-5 text-lg">
@@ -144,7 +172,6 @@ const h2 = 'text-3xl md:text-[2.4rem] leading-tight font-extrabold';
 
   <section class="py-16 md:py-20" aria-labelledby="philosophy-title">
     <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
-      <p class="pp-eyebrow">Our philosophy</p>
       <h2 id="philosophy-title" class="text-4xl md:text-5xl font-extrabold">People first. Then systems. Then AI.</h2>
       <p class="mt-5 text-xl">“The owner and the people in the business are the soul of the company.”</p>
     </div>
@@ -165,17 +192,23 @@ const h2 = 'text-3xl md:text-[2.4rem] leading-tight font-extrabold';
           }
         </ol>
       </div>
-      <figure class="m-0">
-        <Image
-          src={careerTalk}
-          alt="Allan speaking at a career guidance talk; audience seen from behind"
-          widths={[480, 800]}
-          sizes="(min-width: 1024px) 420px, 100vw"
-          class="w-full aspect-[4/3] object-cover rounded-2xl"
-          loading="lazy"
-        />
-        <figcaption class="mt-2 text-sm text-muted">Career guidance talk</figcaption>
-      </figure>
+      <div class="grid grid-cols-2 gap-3">
+        {
+          GALLERY.map((g) => (
+            <figure class={`m-0 ${g.cls.includes('col-span-2') ? 'col-span-2' : ''}`}>
+              <Image
+                src={g.src}
+                alt={g.alt}
+                widths={[400, 800, 1200]}
+                sizes="(min-width: 1024px) 480px, 100vw"
+                class={`w-full object-cover rounded-2xl ${g.cls.replace('col-span-2', '')}`}
+                loading="lazy"
+              />
+              <figcaption class="mt-1.5 text-sm text-muted">{g.cap}</figcaption>
+            </figure>
+          ))
+        }
+      </div>
       <p class="lg:col-span-2 border-t border-[#e7eae4] pt-4 text-[15px] italic text-muted">
         Historical photographs show the founder's experience and selected engagements. They do not imply current client
         relationships or endorsements.

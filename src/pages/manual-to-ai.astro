@@ -64,12 +64,11 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
   <section class="bg-[#0B3D2E] text-[#BFD8CC]" aria-labelledby="m2a-title">
     <div class={`${wrap} py-14 md:py-24 grid lg:grid-cols-[1.1fr_.9fr] gap-12 items-center`}>
       <div>
-        <p class="pp-eyebrow-dark">Flagship program</p>
         <h1 id="m2a-title" class="!text-white text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight">
           Manual <span class="text-[#6CC24A]" aria-hidden="true">→</span><span class="sr-only">to</span> AI
         </h1>
         <p class="mt-6 text-xl md:text-2xl text-[#e4efe9]">
-          Business Transformation &amp; AI Solutions, built on ISO 9001.
+          Our flagship program: business transformation and AI solutions, built on ISO 9001.
         </p>
         <p class="mt-3 font-heading text-2xl font-extrabold text-[#6CC24A]">{CORE_LINE}</p>
         <div class="mt-9 flex flex-col sm:flex-row sm:flex-wrap gap-3">
@@ -104,11 +103,11 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
     <div class={wrap}>
       <h2 id="problem-title" class={`${h2} max-w-3xl`}>Every leader wants AI. Most processes aren’t ready for it.</h2>
       <div class="mt-10 grid md:grid-cols-2 gap-4">
-        <div class="rounded-2xl bg-white border border-[#dfe3dc] border-l-[6px] border-l-[#6CC24A] p-6 md:p-8">
+        <div class="rounded-2xl bg-[#eef6e8] border-2 border-[#6CC24A] p-6 md:p-8">
           <h3 class="text-2xl font-extrabold">{PROBLEM_CARDS.good.title}</h3>
           <p class="mt-2 text-lg">{PROBLEM_CARDS.good.line}</p>
         </div>
-        <div class="rounded-2xl bg-[#EDE6D8] border border-[#d9cfbb] border-l-[6px] border-l-[#8B5E34] p-6 md:p-8">
+        <div class="rounded-2xl bg-[#EDE6D8] border-2 border-[#c9b48f] p-6 md:p-8">
           <h3 class="text-2xl font-extrabold">{PROBLEM_CARDS.bad.title}</h3>
           <p class="mt-2 text-lg">{PROBLEM_CARDS.bad.line}</p>
         </div>
@@ -118,7 +117,6 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
 
   <section class="bg-white py-16 md:py-24 border-y border-[#e7eae4]" aria-labelledby="journey-title">
     <div class={wrap}>
-      <p class="pp-eyebrow">The journey</p>
       <h2 id="journey-title" class={h2}>Review → Fix → Plan → Automate</h2>
       <JourneyDiagram
         class="mt-10"
@@ -138,7 +136,6 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
 
   <section class="py-16 md:py-24" aria-labelledby="ba-title">
     <div class={wrap}>
-      <p class="pp-eyebrow">Before and after</p>
       <h2 id="ba-title" class={`${h2} mb-10`}>From manual to AI-powered</h2>
       <BeforeAfterTable />
     </div>
@@ -146,7 +143,6 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
 
   <section class="bg-white py-16 md:py-24 border-y border-[#e7eae4]" aria-labelledby="iso-title">
     <div class={wrap}>
-      <p class="pp-eyebrow">The foundation</p>
       <h2 id="iso-title" class={h2}>Why ISO 9001</h2>
       <div class="mt-10 grid md:grid-cols-3 gap-4">
         {
@@ -174,12 +170,11 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
 
   <section class="py-16 md:py-24" aria-labelledby="stay-title">
     <div class={wrap}>
-      <p class="pp-eyebrow">After the program</p>
       <h2 id="stay-title" class={h2}>And we stay with you</h2>
-      <div class="mt-10 grid md:grid-cols-3 gap-4">
+      <div class="mt-10 grid md:grid-cols-3 md:divide-x divide-[#dfe3dc] border-y border-[#dfe3dc]">
         {
           STAY_WITH_YOU.map((s) => (
-            <div class="rounded-2xl bg-white border border-[#dfe3dc] p-6">
+            <div class="py-7 md:px-8 md:first:pl-0 border-b md:border-b-0 border-[#dfe3dc] last:border-b-0">
               <Icon name={s.icon} class="w-8 h-8 text-[#0B3D2E]" aria-hidden="true" />
               <h3 class="mt-3 text-xl font-extrabold">{s.title}</h3>
               <p class="mt-2">{s.line}</p>
@@ -201,7 +196,7 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
       <ol class="mt-10 grid md:grid-cols-4 gap-4 m-0 p-0 list-none">
         {
           EXAMPLE.map((e, i) => (
-            <li class="rounded-2xl bg-[#F7F6F0] border-t-[5px] border-[#6CC24A] p-5">
+            <li class="rounded-2xl bg-[#F7F6F0] border border-[#dfe3dc] p-5">
               <p class="font-heading text-lg font-extrabold text-[#0B3D2E]">
                 {i + 1}. {e.step}
               </p>
@@ -236,7 +231,6 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
 
   <section class="pb-16 md:pb-24" aria-labelledby="start-title">
     <div class={wrap}>
-      <p class="pp-eyebrow">How to start</p>
       <h2 id="start-title" class={h2}>Three simple steps</h2>
       <ol class="mt-10 grid md:grid-cols-3 gap-4 m-0 p-0 list-none">
         {
