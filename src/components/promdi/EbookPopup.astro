@@ -5,7 +5,7 @@ import { EBOOK, FEATURES } from '~/data/brand';
 import { getPermalink } from '~/utils/permalinks';
 
 // Website v2.1 (Allan, 2026-12-05): free ebook pop-up, 2 fields (first name + email), same pipeline as the ebook
-// page (/api/guide-request → GHL tag "LM | Ebook" → GHL workflow emails the PDF link).
+// page (/api/guide-request, parked since GoHighLevel was removed on 2026-12-19).
 // Rules: never on first load. Opens after 45 s, at 60% scroll, or on desktop exit intent; once per 7 days;
 // never on booking, contact, ebook or thank-you pages. Shown only when FEATURES.ebookLive is true, so nobody signs
 // up while delivery is off. Preview review: add ?popup=1 to any page to open it immediately.

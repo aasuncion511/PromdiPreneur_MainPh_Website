@@ -157,19 +157,3 @@ test('CSV export neutralises spreadsheet formulas', () => {
   const csv = toCsv([rec]);
   assert.ok(csv.includes(`"'=HYPERLINK(""http://evil"")"`));
 });
-
-test('optional CRM sync: success recorded; CRM failure never blocks or fakes the visitor result', async () => {
-  const { deps, saved } = fakeDeps({ crm: { sync: async () => {} } });
-  assert.equal((await handleInquiry(good, '1.1.1.1', 'UA', deps)).status, 200);
-  assert.equal(saved.at(-1)!.crmStatus, 'synced');
-  const f = fakeDeps({
-    crm: {
-      sync: async () => {
-        throw new Error('GHL down');
-      },
-    },
-  });
-  const r = await handleInquiry(good, '1.1.1.1', 'UA', f.deps);
-  assert.equal(r.status, 200, 'stored + emailed = accepted, even if CRM sync failed');
-  assert.equal(f.saved.at(-1)!.crmStatus, 'failed');
-});

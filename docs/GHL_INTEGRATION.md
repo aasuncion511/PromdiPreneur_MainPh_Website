@@ -1,3 +1,6 @@
+> **Retired 2026-12-19.** Allan removed GoHighLevel from the website. Booking and forms now use Google Calendar and
+> Apps Script: see `docs/GOOGLE_SETUP.md`. This file is kept for history only.
+
 # GoHighLevel integration
 
 GHL stays the customer operating system (CRM, calendars, store, workflows). The website does not become a second CRM. **Nothing in this repo modifies existing GHL funnels, stores, workflows, pixels or calendars.** The site links to them and, once configured, creates or updates contacts through the API.

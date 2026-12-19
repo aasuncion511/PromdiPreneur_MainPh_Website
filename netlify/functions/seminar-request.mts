@@ -1,8 +1,9 @@
-// Beyond ChatGPT seminar request -> GHL. Inactive (503) until SEMINAR_ACTIVE=true and GHL credentials exist.
+// Beyond ChatGPT seminar request -> Google Sheet (Apps Script). Inactive (503) until SEMINAR_SHEET_URL and
+// SHEET_SHARED_TOKEN are set in Netlify. See docs/GOOGLE_SETUP.md.
 import type { Config, Context } from '@netlify/functions';
 import { getStore } from '@netlify/blobs';
 import { handleSeminarRequest } from '../../server/seminar.ts';
-import { ghlConfigFromEnv, upsertGhlContact } from '../../server/ghl.ts';
+import { postToSheet, sheetConfigFromEnv } from '../../server/sheets.ts';
 
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), {
@@ -23,11 +24,11 @@ export default async (req: Request, context: Context) => {
   } catch {
     return json(400, { ok: false, error: 'bad_json' });
   }
-  const ghl = ghlConfigFromEnv(process.env);
+  const sheet = sheetConfigFromEnv(process.env, 'SEMINAR_SHEET_URL');
   const limits = getStore({ name: 'seminar-ratelimit', consistency: 'strong' });
   const r = await handleSeminarRequest(body, context.ip, {
-    active: process.env.SEMINAR_ACTIVE === 'true',
-    upsert: ghl ? (c) => upsertGhlContact(c, ghl) : null,
+    active: Boolean(sheet),
+    save: sheet ? (row) => postToSheet(sheet, { type: 'seminar', row }) : null,
     rateLimit: {
       async hit(key) {
         const bucket = `${key}:${new Date().toISOString().slice(0, 13)}`;

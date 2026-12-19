@@ -6,8 +6,9 @@ import TrackedLink from '~/components/promdi/TrackedLink.astro';
 import { DESTINATIONS, FEATURES } from '~/data/brand';
 
 // Addendum 1 (Allan, 2026-11-01): the free 30-minute Business Systems Diagnostic with Allan, weekdays 1:30–3:30 PM
-// (Philippine time). /discovery redirects here. It embeds the GHL calendar only when FEATURES.bookingLive is true;
-// until then it never shows a fake booking widget (calendar URL: TODO: VERIFY).
+// (Philippine time). /discovery redirects here. It embeds the Google Calendar appointment schedule only when
+// FEATURES.bookingLive is true and the link is set (src/data/brand.ts); until then it shows the email request form,
+// never a fake booking widget. GoHighLevel removed 2026-12-19.
 // Rebuild v1 §5.7: embed, times, fallback link unchanged; copy refreshed for leaders; noindex (§7).
 const metadata = {
   title: 'Book a Free 30-Minute Check-up | PromdiPreneur',
@@ -18,6 +19,12 @@ const metadata = {
   openGraph: { images: [{ url: '~/assets/images/og/diagnostic.png', width: 1200, height: 630 }] },
 };
 const booking = DESTINATIONS.discoveryBooking;
+// Google's embed form of a schedule link is the same URL with ?gv=true (short calendar.app.google links redirect).
+const embedUrl = booking.url
+  ? booking.url.includes('/appointments/schedules/')
+    ? `${booking.url}${booking.url.includes('?') ? '&' : '?'}gv=true`
+    : booking.url
+  : '';
 const expect = [
   'You tell us where your organization gets stuck.',
   'We point out where time and money are leaking.',
@@ -74,9 +81,9 @@ const expect = [
             <>
               <h2 class="text-2xl font-bold">Pick a time</h2>
               <p class="mt-1 mb-5 text-muted">Choose a slot that suits you. You’ll get a confirmation by email.</p>
-              {/* The existing GHL calendar, embedded as-is (no copy of its logic on this site). */}
+              {/* Google Calendar appointment schedule, embedded as-is (Google's own booking page). */}
               <iframe
-                src={booking.url}
+                src={embedUrl}
                 title="Book a free 30-minute check-up with PromdiPreneur"
                 class="w-full min-h-[760px] rounded-xl border border-black/10 bg-white"
                 loading="lazy"

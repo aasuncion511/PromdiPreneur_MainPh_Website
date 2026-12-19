@@ -2,8 +2,8 @@
 /**
  * Free ebook signup (v3 §8.2 + Final Ebook Addendum §3–§4).
  * Fields: First Name, Email, Business Type. Required processing notice (resource fulfilment) and a SEPARATE,
- * optional, unticked marketing checkbox. POST /api/guide-request → GHL contact upsert (tag "LM | Ebook");
- * the GHL workflow emails the download link once. Success is shown only after the server confirms the upsert.
+ * optional, unticked marketing checkbox. POST /api/guide-request (parked since GoHighLevel was removed: it answers
+ * "inactive" and the form shows its email fallback). Success is shown only after the server confirms.
  * While FEATURES.ebookLive is false the form is visible but disabled and says nothing is collected.
  */
 import TrackedLink from './TrackedLink.astro';

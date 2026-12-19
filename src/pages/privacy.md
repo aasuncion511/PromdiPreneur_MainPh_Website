@@ -19,7 +19,7 @@ Please don't send sensitive information such as government ID numbers, health de
 
 <h2 id="beyond-chatgpt">Beyond ChatGPT seminar requests</h2>
 
-When you request a free Beyond ChatGPT seminar, the form collects your full name, job title, organization name and type, work email and mobile number, plus optional details: number of branches or sites, number of employees, preferred format and month, expected attendees, and what you want your leaders to learn. We also record your agreement to be contacted about the request, the page you came from and any campaign tags. We use this only to confirm fit, date and format, and to follow up on that request. It is saved in our customer management system (GoHighLevel). We don't add you to newsletters or other lists from this form. **Online requests open only after the form is switched on; until then nothing is collected from it.**
+When you request a free Beyond ChatGPT seminar, the form collects your full name, job title, organization name and type, work email and mobile number, plus optional details: number of branches or sites, number of employees, preferred format and month, expected attendees, and what you want your leaders to learn. We also record your agreement to be contacted about the request, the page you came from and any campaign tags. We use this only to confirm fit, date and format, and to follow up on that request. It is saved in a private Google Sheet in our Google Workspace account, and an email alert goes to admin@promdipreneur.com. We don't add you to newsletters or other lists from this form. **Online requests open only after the form is switched on; until then nothing is collected from it.**
 
 ## The free business guide
 
@@ -31,7 +31,7 @@ Only to answer your inquiry or seminar request, or send the guide you asked for,
 
 ## Where it is kept and who can see it
 
-Inquiries are stored privately with our website host (Netlify) and a notification copy is emailed to admin@promdipreneur.com through our email provider (Resend). Contact details may also be saved in our customer management system (GoHighLevel) so we can follow up properly. These providers may process data outside the Philippines. Only PromdiPreneur can access this information; it is never publicly visible.
+Inquiries are stored privately with our website host (Netlify) and a notification copy is emailed to admin@promdipreneur.com through our email provider (Resend). Seminar requests are saved in a private Google Sheet (Google Workspace). If you book a check-up, the booking is handled by Google Calendar, which records your name, email and chosen time. These providers may process data outside the Philippines. Only PromdiPreneur can access this information; it is never publicly visible.
 
 We keep inquiries for up to 12 months after our last conversation, then delete them, unless you become a client and the information is needed for that work.
 

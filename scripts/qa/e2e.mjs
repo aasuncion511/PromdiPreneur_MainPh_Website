@@ -21,7 +21,7 @@ const check = (name, ok, detail = '') => {
 };
 const mode = (q) => fetch(`${BASE}/__qa/mode?${q}`).then((r) => r.json());
 const clear = () =>
-  ['inquiries', 'outbox', 'ghl'].forEach(
+  ['inquiries', 'outbox', 'leads', 'sheet'].forEach(
     (d) => (rmSync(join(data, d), { recursive: true, force: true }), mkdirSync(join(data, d), { recursive: true }))
   );
 const read = (d) => readdirSync(join(data, d)).map((f) => JSON.parse(readFileSync(join(data, d, f), 'utf8')));
@@ -401,8 +401,8 @@ async function submitInquiry(page) {
       mails[0]?.subject === `[PromdiPreneur] New Business Question — ${PII.business}`
   );
   check(
-    'contact success: UTM + landing page stored; CRM sync recorded',
-    recs[0]?.source.utm_campaign === 'qa-form' && recs[0]?.crmStatus === 'synced' && read('ghl').length === 1
+    'contact success: UTM + landing page stored; no CRM step (GoHighLevel removed)',
+    recs[0]?.source.utm_campaign === 'qa-form' && !('crmStatus' in recs[0])
   );
   const ev = await events(page);
   await page.goto(BASE + '/contact');
@@ -474,7 +474,7 @@ for (const [label, q, txt] of [
     'seminar form: empty submit → error summary + 7 field errors, nothing sent',
     (await page.locator('#pp-seminar-summary').isVisible()) &&
       (await page.locator('#pp-seminar [aria-invalid=true]').count()) === 7 &&
-      read('ghl').length === 0
+      read('sheet').length === 0
   );
   const fill = async () => {
     await page.fill('#s-fullName', 'Ana QA Cruz');
@@ -490,29 +490,40 @@ for (const [label, q, txt] of [
   await page.locator('#pp-seminar button[type=submit]').click();
   await page.locator('#pp-seminar-error').waitFor({ state: 'visible' });
   check(
-    'seminar form: switched OFF (default) → honest "not sent" + email/Messenger, nothing reaches GHL',
+    'seminar form: switched OFF (default) → honest "not sent" + email/Messenger, nothing saved',
     (await page.locator('#pp-seminar-error').innerText()).includes('not sent') &&
       (await page.locator('#pp-seminar-thanks').isHidden()) &&
-      read('ghl').length === 0
+      read('sheet').length === 0
+  );
+  await mode('seminar=fail&reset=1');
+  const [failResp] = await Promise.all([
+    page.waitForResponse((r) => r.url().endsWith('/api/seminar-request')),
+    page.locator('#pp-seminar button[type=submit]').click(),
+  ]);
+  await page.locator('#pp-seminar-error').waitFor({ state: 'visible' });
+  check(
+    'seminar form: sheet not confirming → 502 + "not sent", never a thank-you',
+    failResp.status() === 502 && (await page.locator('#pp-seminar-thanks').isHidden()) && read('sheet').length === 0
   );
   await mode('seminar=active&reset=1');
   await page.locator('#pp-seminar button[type=submit]').click();
   await page.locator('#pp-seminar-thanks').waitFor({ state: 'visible' });
-  const sent = read('ghl');
+  const sent = read('sheet');
   check(
-    'seminar form: switched ON → thank-you state; one GHL contact tagged beyond-chatgpt-request + org type',
+    'seminar form: switched ON → thank-you state; one Google Sheet row with every answer',
     (await page.locator('#pp-seminar-thanks').innerText()).includes('within one business day') &&
       sent.length === 1 &&
-      sent[0].tags.join() === 'beyond-chatgpt-request,org: cooperative' &&
+      sent[0].form === 'beyond-chatgpt-request' &&
+      sent[0].orgType === 'Cooperative' &&
       sent[0].note.includes('Branches or sites: 12'),
-    JSON.stringify(sent[0]?.tags)
+    JSON.stringify(sent[0])
   );
   const hp = await fetch(BASE + '/api/seminar-request', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ pp_extra_info: 'bot', fullName: 'x' }),
   });
-  check('seminar form: honeypot answers ok but sends nothing', hp.status === 200 && read('ghl').length === 1);
+  check('seminar form: honeypot answers ok but sends nothing', hp.status === 200 && read('sheet').length === 1);
   await mode('seminar=inactive&reset=1');
 
   await page.goto(BASE + '/ai-leap');
@@ -604,8 +615,8 @@ for (const [label, q, txt] of [
     body: JSON.stringify({ firstName: 'A', email: 'a@b.co', businessType: 'Other' }),
   });
   check(
-    'ebook API: inactive → 503, nothing sent to GHL',
-    api.status === 503 && (await api.json()).error === 'inactive' && read('ghl').length === 0
+    'ebook API: inactive → 503, nothing saved',
+    api.status === 503 && (await api.json()).error === 'inactive' && read('leads').length === 0
   );
   const pdf = await fetch(BASE + '/resources/promdipreneur-business-opening-checklist-ph.pdf', { redirect: 'manual' });
   check('ebook PDF: in the repo but NOT published while the ebook is inactive (no early download)', pdf.status === 404);
@@ -648,11 +659,11 @@ for (const [label, q, txt] of [
     businessType: 'Water refilling station',
     source: { utm_source: 'facebook' },
   });
-  const g = read('ghl')[0];
+  const g = read('leads')[0];
   check(
-    'ebook API (when activated): one GHL upsert, tag "LM | Ebook", business type, marketing_consent=no by default',
+    'ebook API (when activated in QA): one lead, tag "LM | Ebook", business type, marketing_consent=no by default',
     ok.status === 200 &&
-      read('ghl').length === 1 &&
+      read('leads').length === 1 &&
       g?.tags?.length === 1 &&
       g.tags[0] === 'LM | Ebook' &&
       g.fields?.business_type === 'Water refilling station' &&

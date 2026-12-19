@@ -1,8 +1,9 @@
 ---
 /**
- * Beyond ChatGPT request form (Rebuild v1 §5.2.6) → POST /api/seminar-request (server/seminar.ts) → GoHighLevel
- * contact tagged "beyond-chatgpt-request" + "org: <type>". The endpoint stays OFF (503) until SEMINAR_ACTIVE=true
- * is set in Netlify. Success shows ONLY when the server confirms GHL saved the contact. No fake success, ever.
+ * Beyond ChatGPT request form (Rebuild v1 §5.2.6) → POST /api/seminar-request (server/seminar.ts) → one row in the
+ * "Seminar Requests" Google Sheet via Apps Script + email alert to admin@. The endpoint stays OFF (503) until
+ * SEMINAR_SHEET_URL and SHEET_SHARED_TOKEN are set in Netlify (docs/GOOGLE_SETUP.md). Success shows ONLY when the
+ * sheet confirms the row. No fake success, ever.
  */
 import TrackedLink from '~/components/promdi/TrackedLink.astro';
 import { BRAND } from '~/data/brand';

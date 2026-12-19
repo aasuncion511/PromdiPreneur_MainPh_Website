@@ -1,8 +1,8 @@
 // Local QA server: serves dist/ like Netlify and runs the REAL server pipelines with local stand-ins:
-//   /api/inquiry        server/inquiry-core.ts  (file storage in .local-data/, captured emails, fake CRM sync)
-//   /api/guide-request  server/guide.ts         (inactive unless GUIDE_MODE=active; GHL upsert captured to .local-data/ghl/)
+//   /api/inquiry        server/inquiry-core.ts  (file storage in .local-data/, captured emails)
+//   /api/guide-request  server/guide.ts         (inactive unless GUIDE_MODE=active; leads captured to .local-data/leads/)
 //   MAIL_MODE=capture|fail|unconfigured   GUIDE_MODE=inactive|active   (switch at runtime via /__qa/mode?mail=..&guide=..&reset=1)
-//   SEMINAR_MODE=inactive|active  (/api/seminar-request, server/seminar.ts; switch via /__qa/mode?seminar=..)
+//   SEMINAR_MODE=inactive|active|fail  (/api/seminar-request, server/seminar.ts; sheet rows captured to .local-data/sheet/)
 // Usage: PORT=4321 node scripts/local-server.mjs
 import { createServer } from 'node:http';
 import { gzipSync } from 'node:zlib';
@@ -20,7 +20,7 @@ const port = Number(process.env.PORT || 4321);
 let mailMode = process.env.MAIL_MODE || 'capture';
 let guideMode = process.env.GUIDE_MODE || 'inactive';
 let seminarMode = process.env.SEMINAR_MODE || 'inactive';
-for (const d of ['inquiries', 'outbox', 'ghl']) mkdirSync(join(data, d), { recursive: true });
+for (const d of ['inquiries', 'outbox', 'leads', 'sheet']) mkdirSync(join(data, d), { recursive: true });
 const hits = new Map();
 const hit = async (k) => {
   const n = (hits.get(k) || 0) + 1;
@@ -41,9 +41,14 @@ const types = {
   '.txt': 'text/plain',
   '.json': 'application/json',
 };
-const ghlCapture = async (c) => {
-  writeFileSync(join(data, 'ghl', `${Date.now()}.json`), JSON.stringify(c, null, 2));
-  return 'local-contact';
+const leadCapture = async (c) => {
+  writeFileSync(join(data, 'leads', `${Date.now()}.json`), JSON.stringify(c, null, 2));
+  return 'local-lead';
+};
+// Stand-in for the Apps Script web app: one JSON file per row (what the Google Sheet would receive).
+const sheetCapture = async (row) => {
+  if (seminarMode === 'fail') throw new Error('Simulated Apps Script outage');
+  writeFileSync(join(data, 'sheet', `${Date.now()}.json`), JSON.stringify(row, null, 2));
 };
 
 createServer(async (req, res) => {
@@ -68,8 +73,8 @@ createServer(async (req, res) => {
     const ip = String(req.headers['x-test-ip'] || req.socket.remoteAddress || '');
     if (url.pathname === '/api/seminar-request') {
       const r = await handleSeminarRequest(body, ip, {
-        active: seminarMode === 'active',
-        upsert: ghlCapture,
+        active: seminarMode !== 'inactive',
+        save: sheetCapture,
         rateLimit: { hit },
         hashIp,
       });
@@ -78,7 +83,7 @@ createServer(async (req, res) => {
     if (url.pathname === '/api/guide-request') {
       const r = await handleGuideRequest(body, ip, {
         active: guideMode === 'active',
-        upsert: ghlCapture,
+        upsert: leadCapture,
         rateLimit: { hit },
         hashIp,
       });
@@ -92,7 +97,6 @@ createServer(async (req, res) => {
       },
       rateLimit: { hit },
       hashIp,
-      crm: { sync: async (rec) => void (await ghlCapture({ inquiry: rec.id, email: rec.email })) },
       mailer: {
         send: async (m) => {
           if (mailMode === 'fail') throw new Error('Simulated mail provider outage');

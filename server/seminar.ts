@@ -1,21 +1,19 @@
 /**
  * Beyond ChatGPT seminar request pipeline (Website Rebuild Handoff v1, 2026-12-19, §5.2). INACTIVE by default.
  *
- * Accepts a request only when BOTH are true:
- *   SEMINAR_ACTIVE === 'true'  (Allan approved the preview and the GHL follow-up workflow exists)
- *   GHL is configured          (GHL_PRIVATE_TOKEN, the same Netlify secret the other forms use)
+ * Accepts a request only when the Google Sheet is connected (SEMINAR_SHEET_URL + SHEET_SHARED_TOKEN set in Netlify;
+ * see docs/GOOGLE_SETUP.md). No GoHighLevel (Allan, 2026-12-19).
  *
- * Flow: honeypot → validate → rate limit (5 per IP per hour) → GHL contact upsert with tags
- * "beyond-chatgpt-request" + "org: <type>" and a note holding every answer → { ok: true } ONLY when GHL confirmed.
- * A GHL workflow on the tag sends the reply (dates are confirmed by email; no calendar on this form).
+ * Flow: honeypot → validate → rate limit (5 per IP per hour) → one row to the "Seminar Requests" sheet via Apps
+ * Script, which also emails admin@promdipreneur.com → { ok: true } ONLY when the script confirmed the row.
+ * The team replies by email to confirm fit, date and format (no calendar on this form).
  */
-import type { GhlContact } from './ghl.ts';
 
 export const SEMINAR_TAG = 'beyond-chatgpt-request';
 export const ORG_TYPES = ['Cooperative', 'Manufacturing', 'Distribution', 'Multi-site services', 'Other'] as const;
 export const EMPLOYEE_RANGES = ['Under 50', '50–199', '200–499', '500+'] as const;
 export const FORMATS = ['On-site', 'Online'] as const;
-/** Bump when the consent wording on the form changes (stored in the contact note). */
+/** Bump when the consent wording on the form changes (stored with every row). */
 export const CONSENT_VERSION = 'seminar-form-v1';
 export const CONSENT_TEXT =
   'I agree to PromdiPreneur contacting me about this request, as described in the Privacy Policy.';
@@ -101,9 +99,23 @@ export function buildNote(v: SeminarRequest, now: string, landingPage = ''): str
   ].join('\n');
 }
 
+/** One sheet row. Keys match the header row the Apps Script creates (apps-script/seminar-requests.gs). */
+export type SeminarRow = SeminarRequest & {
+  form: typeof SEMINAR_TAG;
+  submittedAt: string;
+  landingPage: string;
+  utmSource: string;
+  utmMedium: string;
+  utmCampaign: string;
+  utmContent: string;
+  referrer: string;
+  consent: string;
+  note: string;
+};
+
 export type SeminarDeps = {
   active: boolean;
-  upsert: ((c: GhlContact) => Promise<string>) | null;
+  save: ((row: SeminarRow) => Promise<void>) | null;
   rateLimit: { hit(key: string): Promise<number> };
   hashIp(ip: string): Promise<string>;
   now?: () => Date;
@@ -114,40 +126,36 @@ export type SeminarResult = {
 };
 
 export async function handleSeminarRequest(raw: unknown, ip: string, deps: SeminarDeps): Promise<SeminarResult> {
-  if (!deps.active || !deps.upsert) return { status: 503, body: { ok: false, error: 'inactive' } };
+  if (!deps.active || !deps.save) return { status: 503, body: { ok: false, error: 'inactive' } };
   const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
-  // Honeypot filled: a bot. Answer like success so it doesn't retry; nothing reaches GHL.
+  // Honeypot filled: a bot. Answer like success so it doesn't retry; nothing is saved.
   if (typeof r.pp_extra_info === 'string' && r.pp_extra_info.trim()) return { status: 200, body: { ok: true } };
   const v = validateSeminar(raw);
   if (!v.ok) return { status: 400, body: { ok: false, error: 'validation', fields: v.errors } };
   if ((await deps.rateLimit.hit(await deps.hashIp(ip || 'unknown'))) > 5)
     return { status: 429, body: { ok: false, error: 'rate_limited' } };
   const now = (deps.now ?? (() => new Date()))().toISOString();
-  const [firstName, ...rest] = v.value.fullName.split(' ');
   const src = (r.source && typeof r.source === 'object' ? r.source : {}) as Record<string, unknown>;
+  const landingPage = clean(src.landingPage, 300);
   try {
-    await deps.upsert({
-      firstName,
-      lastName: rest.join(' ') || undefined,
-      email: v.value.email,
-      phone: v.value.mobile,
-      companyName: v.value.organization,
-      tags: [SEMINAR_TAG, `org: ${v.value.orgType.toLowerCase()}`],
-      source: 'promdipreneur.com Beyond ChatGPT',
-      note: buildNote(v.value, now, clean(src.landingPage, 300)),
-      fields: {
-        utm_source: clean(src.utm_source, 150),
-        utm_medium: clean(src.utm_medium, 150),
-        utm_campaign: clean(src.utm_campaign, 150),
-        utm_content: clean(src.utm_content, 150),
-        landing_page: clean(src.landingPage, 300),
-        referrer: clean(src.referrer, 300),
-        consent_record: `${CONSENT_VERSION} | ${now}`,
-      },
+    await deps.save({
+      form: SEMINAR_TAG,
+      submittedAt: now,
+      ...v.value,
+      landingPage,
+      utmSource: clean(src.utm_source, 150),
+      utmMedium: clean(src.utm_medium, 150),
+      utmCampaign: clean(src.utm_campaign, 150),
+      utmContent: clean(src.utm_content, 150),
+      referrer: clean(src.referrer, 300),
+      consent: `${CONSENT_VERSION} | ${now}`,
+      note: buildNote(v.value, now, landingPage),
     });
-  } catch {
-    // GHL did not confirm: never report success (the visitor sees "not sent" + email/Messenger fallback).
-    return { status: 502, body: { ok: false, error: 'crm_failed' } };
+  } catch (err) {
+    // The sheet did not confirm: never report success (the visitor sees "not sent" + email/Messenger fallback).
+    // Logged without personal data: only the script's status and error text.
+    console.error(`[seminar] save failed: ${String(err instanceof Error ? err.message : err).slice(0, 200)}`);
+    return { status: 502, body: { ok: false, error: 'save_failed' } };
   }
   return { status: 200, body: { ok: true } };
 }

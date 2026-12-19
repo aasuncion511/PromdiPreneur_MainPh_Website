@@ -7,8 +7,8 @@
 
 [build.environment]
   NODE_VERSION = "22"
-  # The GHL sub-account id lives in server/ghl.ts (DEFAULT_GHL_LOCATION_ID): build-time values here never reach
-  # Functions at runtime. The GHL token stays a Netlify secret (UI only).
+  # Runtime secrets (SEMINAR_SHEET_URL, SHEET_SHARED_TOKEN, RESEND_API_KEY, IP_HASH_SALT) live in the Netlify UI
+  # only: build-time values here never reach Functions. See docs/GOOGLE_SETUP.md.
 
 [build.processing.html]
   pretty_urls = false

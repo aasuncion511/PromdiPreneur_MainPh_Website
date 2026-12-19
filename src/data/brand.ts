@@ -28,8 +28,8 @@ export const BRAND = {
 
 /**
  * Website v2 decision 3 (Allan, 2026-12-05): every "Book a free call" button reads this ONE value.
- * v2.1: it goes to /diagnostic, the page with the live free GHL booking calendar (Allan confirmed 'calendar live'
- * 2026-11-03). Change only this line to move every Book button.
+ * v2.1: it goes to /diagnostic, the free check-up booking page (Google Calendar appointment schedule since
+ * 2026-12-19; GoHighLevel removed). Change only this line to move every Book button.
  */
 export const BOOKING_URL = '/diagnostic';
 
@@ -75,7 +75,7 @@ export const EBOOK = {
   /** Owner-controlled stable URL (Astro public/). The file must exist before FEATURES.ebookLive can be true. */
   pdfPath: '/resources/promdipreneur-business-opening-checklist-ph.pdf',
   leadMagnetName: 'The Business Opening Checklist PH',
-  ghlTag: 'LM | Ebook',
+  leadTag: 'LM | Ebook',
   stages: [
     'Before You Register',
     'Navigate Business Registration',
@@ -113,7 +113,7 @@ export interface Destination {
   goId?: string;
   label: string;
   event: string;
-  kind: 'ghl-store' | 'ghl-funnel' | 'site' | 'social' | 'mailto' | 'ghl-calendar';
+  kind: 'ghl-store' | 'ghl-funnel' | 'site' | 'social' | 'mailto' | 'google-calendar';
   forwardUtm: boolean;
   status: 'verified' | 'unverified' | 'pending';
   verifiedAt?: string;
@@ -213,16 +213,16 @@ export const DESTINATIONS: Record<DestinationId, Destination> = {
   },
   discoveryBooking: {
     goId: 'dst_diagnostic_booking', // same id as on the Discovery site
-    // Allan, 2026-12-05: the site books into "Project Introduction Call | Allan Asuncion" (calendar ireOpOYGzupk7E9wo3zy)
-    // in sub-account akeolhL64roRrrtTqMje. Permanent link (survives slug changes). The old short-slug Diagnostic
-    // calendar lives in another account and is no longer used.
-    url: 'https://api.leadconnectorhq.com/widget/booking/ireOpOYGzupk7E9wo3zy',
+    // Allan, 2026-12-19: GoHighLevel removed from the website. Bookings move to a Google Calendar appointment
+    // schedule ("Free 30-min Business Check-up", weekdays 1:30–3:30 PM PH). Paste its booking-page link here
+    // (https://calendar.app.google/... or https://calendar.google.com/calendar/appointments/schedules/...) and set
+    // FEATURES.bookingLive = true. Until then /diagnostic shows the email request form instead of a calendar.
+    url: null,
     label: 'Book a free Business Check-up',
     event: 'diagnostic_booking_click',
-    kind: 'ghl-calendar',
-    forwardUtm: true,
-    status: 'verified',
-    verifiedAt: '2026-12-05',
+    kind: 'google-calendar',
+    forwardUtm: false,
+    status: 'pending',
   },
   discovery: {
     // Addendum 1 §2 (Allan, 2026-11-01): the free ~5-minute online Business Discovery lives on the Discovery site.
@@ -265,9 +265,9 @@ export const FEATURES = {
   /**
    * Free ebook capture + delivery. Keep false until ALL are done (docs/EBOOK.md → Activation):
    * PDF placed at public + EBOOK.pdfPath (the build fails if this is true and the file is missing),
-   * GHL delivery workflow tested, source-verification publishing review approved by Allan (Addendum §6).
+   * a delivery system wired (none since GoHighLevel was removed), source-verification review approved by Allan.
    */
   ebookLive: false,
-  /** Discovery calendar verified and its URL set in DESTINATIONS.discoveryBooking. */
-  bookingLive: true,
+  /** Google Calendar booking page verified and its URL set in DESTINATIONS.discoveryBooking. */
+  bookingLive: false,
 } as const;

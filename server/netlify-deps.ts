@@ -4,7 +4,6 @@
  */
 import { getStore } from '@netlify/blobs';
 import type { Deps, InquiryRecord, Mail } from './inquiry-core.ts';
-import { ghlConfigFromEnv, upsertGhlContact } from './ghl.ts';
 
 const env = (k: string) => (typeof process !== 'undefined' ? process.env[k] : undefined) || '';
 
@@ -17,32 +16,8 @@ export function netlifyDeps(): Deps {
   const inquiries = getStore({ name: INQUIRY_STORE, consistency: 'strong' });
   const limits = getStore({ name: 'inquiry-ratelimit', consistency: 'strong' });
 
-  const ghl = ghlConfigFromEnv(process.env);
-
   return {
     configured: Boolean(apiKey && from),
-    crm: ghl
-      ? {
-          async sync(r: InquiryRecord) {
-            await upsertGhlContact(
-              {
-                firstName: r.name.split(' ')[0],
-                email: r.email,
-                companyName: r.businessName,
-                tags: ['website-inquiry'],
-                source: 'promdipreneur.com contact form',
-                fields: {
-                  utm_source: r.source.utm_source,
-                  utm_medium: r.source.utm_medium,
-                  utm_campaign: r.source.utm_campaign,
-                  landing_page: r.source.landingPage,
-                },
-              },
-              ghl
-            );
-          },
-        }
-      : null,
     notifyTo: to,
     store: {
       async put(record: InquiryRecord) {

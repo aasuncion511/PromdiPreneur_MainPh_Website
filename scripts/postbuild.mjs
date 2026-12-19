@@ -41,7 +41,7 @@ const csp = [
   "img-src 'self' data: https://*.google-analytics.com https://www.googletagmanager.com",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
-  'frame-src https://api.leadconnectorhq.com https://link.msgsndr.com',
+  'frame-src https://calendar.google.com',
   "frame-ancestors 'none'",
   "base-uri 'self'",
   "form-action 'self'",

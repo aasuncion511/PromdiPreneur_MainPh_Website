@@ -2,15 +2,22 @@
  * Free ebook request pipeline — "The Business Opening Checklist PH". INACTIVE by default.
  *
  * Accepts a request only when ALL are true (docs/EBOOK.md):
- *   EBOOK_ACTIVE === 'true'  (PDF hosted, GHL delivery workflow tested, source-verification review approved)
- *   GHL is configured        (GHL_PRIVATE_TOKEN + GHL_LOCATION_ID)
+ *   EBOOK_ACTIVE === 'true'  (PDF hosted, delivery tested, source-verification review approved)
+ *   a delivery system is wired (`upsert` below). Since 2026-12-19 (Allan: GoHighLevel removed from the website)
+ *   none is wired, so the endpoint answers 503 "inactive" and the legacy ebook form shows its email fallback.
  *
- * Flow (v3 §8, Addendum §4): validate → spam/rate checks → GHL contact upsert (dedupe by email, one tag
- * "LM | Ebook") → { ok: true } ONLY if GHL confirmed the upsert. The GHL workflow then sends ONE transactional
- * delivery email with the PDF link. No sales opportunity is created for a download. Marketing follow-up only
- * if marketing_consent = yes. This endpoint never returns a download link and never claims delivery itself.
+ * Flow: validate → spam/rate checks → save the lead (one tag "LM | Ebook") → { ok: true } ONLY if the delivery
+ * system confirmed. Marketing follow-up only if marketing_consent = yes. Never returns a download link.
  */
-import type { GhlContact } from './ghl.ts';
+
+/** A lead handed to whatever delivery system is wired (none today). */
+export type LeadContact = {
+  firstName: string;
+  email: string;
+  tags: string[];
+  source: string;
+  fields?: Record<string, string | undefined>;
+};
 
 /** Addendum §5: micro-to-small brick-and-mortar owners, including people still planning to open. */
 export const BUSINESS_TYPES = [
@@ -71,7 +78,7 @@ export function validateGuide(
 
 export type GuideDeps = {
   active: boolean;
-  upsert: ((c: GhlContact) => Promise<string>) | null;
+  upsert: ((c: LeadContact) => Promise<string>) | null;
   rateLimit: { hit(key: string): Promise<number> };
   hashIp(ip: string): Promise<string>;
   now?: () => Date;
@@ -82,7 +89,7 @@ export type GuideResult = { status: number; body: { ok: true } | { ok: false; er
 export async function handleGuideRequest(raw: unknown, ip: string, deps: GuideDeps): Promise<GuideResult> {
   if (!deps.active || !deps.upsert) return { status: 503, body: { ok: false, error: 'inactive' } };
   const r = (raw && typeof raw === 'object' ? raw : {}) as Record<string, unknown>;
-  // Honeypot filled: bot. Answer like success so it doesn't retry; nothing reaches GHL.
+  // Honeypot filled: bot. Answer like success so it doesn't retry; nothing is saved.
   if (typeof r.pp_extra_info === 'string' && r.pp_extra_info.trim()) return { status: 200, body: { ok: true } };
   const v = validateGuide(raw);
   if (!v.ok) return { status: 400, body: { ok: false, error: 'validation', fields: v.errors } };
@@ -112,8 +119,8 @@ export async function handleGuideRequest(raw: unknown, ip: string, deps: GuideDe
       },
     });
   } catch {
-    // GHL did not confirm: never report success (the visitor sees "not sent" + email fallback).
-    return { status: 502, body: { ok: false, error: 'crm_failed' } };
+    // Not confirmed: never report success (the visitor sees "not sent" + email fallback).
+    return { status: 502, body: { ok: false, error: 'save_failed' } };
   }
   return { status: 200, body: { ok: true } };
 }

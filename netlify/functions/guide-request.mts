@@ -1,8 +1,8 @@
-// Free guide request -> GHL. Inactive (503) until EBOOK_ACTIVE=true and GHL credentials exist. See docs/EBOOK.md.
+// Free guide request (legacy). Parked: no delivery system since GoHighLevel was removed (Allan, 2026-12-19),
+// so it always answers 503 "inactive" and the old ebook form shows its email fallback. See server/guide.ts.
 import type { Config, Context } from '@netlify/functions';
 import { getStore } from '@netlify/blobs';
 import { handleGuideRequest } from '../../server/guide.ts';
-import { ghlConfigFromEnv, upsertGhlContact } from '../../server/ghl.ts';
 
 const json = (status: number, body: unknown) =>
   new Response(JSON.stringify(body), {
@@ -23,11 +23,10 @@ export default async (req: Request, context: Context) => {
   } catch {
     return json(400, { ok: false, error: 'bad_json' });
   }
-  const ghl = ghlConfigFromEnv(process.env);
   const limits = getStore({ name: 'guide-ratelimit', consistency: 'strong' });
   const r = await handleGuideRequest(body, context.ip, {
     active: process.env.EBOOK_ACTIVE === 'true',
-    upsert: ghl ? (c) => upsertGhlContact(c, ghl) : null,
+    upsert: null,
     rateLimit: {
       async hit(key) {
         const bucket = `${key}:${new Date().toISOString().slice(0, 13)}`;
