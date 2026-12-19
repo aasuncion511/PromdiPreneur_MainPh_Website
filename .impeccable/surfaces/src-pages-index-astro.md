@@ -17,7 +17,7 @@ OWN-WORLD: White and warm light-grey (#F4F4F0) bands, near-black ink, dark green
 
 STORY: Visitor sees Allan leading a room, reads that we fix the process before adding AI, checks hard proof, sees the four steps and what each delivers, then books the free seminar.
 
-FIRST VIEWPORT: Full-bleed photo of Allan presenting, dark-green gradient from the left over 60% of the width, white H1 with the second sentence in bright green, one-line subhead, bright pill "Book a free Beyond ChatGPT seminar" plus an outline pill for the check-up, audience line beneath. A white proof strip with three facts sits right under the hero.
+FIRST VIEWPORT: Photo of Allan presenting fills the left ~60% and fades into solid #0B3D2E under the copy on the right (a full-bleed photo put the H1 on the projected slide); on mobile the photo stacks above the copy. Attendee shirt logo removed from the asset. Copy: white H1 with the second sentence in bright green, one-line subhead, bright pill "Book a free Beyond ChatGPT seminar" plus an outline pill for the check-up, audience line beneath. A white proof strip with three facts sits right under the hero.
 
 FORM: seed: none (pinned) "I want that kind of design. Professionally done, not the parang AI slap ang design" (tellix.ai reference, Allan, 2026-12-19): full-width hero photo, proof-led sections, calm white/gray bands, the green brand. Hero photo confirmed: "You presenting (classroom)". Founder portrait from Allan's Drive studio set.
 
