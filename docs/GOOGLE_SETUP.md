@@ -41,8 +41,9 @@ The website already allows Google Calendar inside its security settings (`frame-
 
 ### B1. Make the sheet
 
-1. Go to sheets.new. Name it **PromdiPreneur – Website Requests**.
-2. Keep it private (do not share it with "Anyone with the link").
+Done on 2026-12-19: **PromdiPreneur – Seminar Requests (website)** is in Drive folder 1ySgLHuDJGs9vSJHy7fdtFHBCu3JOWeJK,
+with the **Seminar Requests** tab, all headers and a Status dropdown. A copy of the script and a short guide
+(**Seminar form – 10-minute setup**) sit next to it. Keep the sheet private.
 
 ### B2. Add the script
 
@@ -69,10 +70,11 @@ The website already allows Google Calendar inside its security settings (`frame-
 
 Netlify → project **promdipreneur-ph** → **Site configuration → Environment variables → Add a variable**:
 
-| Key                  | Value                                     | Scopes    |
-| -------------------- | ----------------------------------------- | --------- |
-| `SEMINAR_SHEET_URL`  | the Web app URL from B3 (ends in `/exec`) | Functions |
-| `SHEET_SHARED_TOKEN` | the token from B2 step 4                  | Functions |
+| Key                        | Value                                                 | Scopes    |
+| -------------------------- | ----------------------------------------------------- | --------- |
+| `SEMINAR_SHEET_URL`        | the Web app URL from B3 (ends in `/exec`)             | Functions |
+| `SHEET_SHARED_TOKEN`       | the token from B2 step 4                              | Functions |
+| `PUBLIC_SEMINAR_FORM_LIVE` | `1` (shows the online form instead of the email card) | Builds    |
 
 Mark `SHEET_SHARED_TOKEN` as a secret. Never paste the token into chat or email.
 
