@@ -1,0 +1,157 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/PageLayout.astro';
+import JourneyDiagram from '~/components/m2a/JourneyDiagram.astro';
+import StepCards from '~/components/m2a/StepCards.astro';
+import StageSelfCheck from '~/components/m2a/StageSelfCheck.astro';
+import TwoWaysCompare from '~/components/m2a/TwoWaysCompare.astro';
+import CtaBand from '~/components/m2a/CtaBand.astro';
+import {
+  CHECKUP_URL,
+  CTA_M2A,
+  LEAP_BAR,
+  LEAP_RESULT,
+  LEAP_STAGES,
+  LEAP_START,
+  NO_PRICE,
+  SAFE_AI,
+  SEMINAR_URL,
+} from '~/data/offers';
+
+// Rebuild v1 §5.4. AI LEAP names and wording are PromdiPreneur's own (guardrail 7).
+const metadata = {
+  title: 'AI LEAP | Put AI to Work Across Your Organization, One Stage at a Time',
+  ignoreTitleTemplate: true,
+  description:
+    'Learn, Equip, Automate, Partner. A step-by-step AI program for cooperatives and corporations. Start at any stage, stop at any stage.',
+  openGraph: { images: [{ url: '~/assets/images/og/ai-leap.png', width: 1200, height: 630 }] },
+};
+const services = [
+  {
+    name: 'AI LEAP',
+    description:
+      'Learn, Equip, Automate, Partner: a step-by-step AI program for cooperatives and corporations. Start at any stage, stop at any stage.',
+    url: '/ai-leap',
+  },
+];
+const START = [
+  { k: '1', title: 'Beyond ChatGPT', line: 'A free seminar for your board and leaders.' },
+  { k: '2', title: 'Pick your stage', line: 'Each stage is a fixed package with a clear result.' },
+  { k: '3', title: 'Leap up', line: 'Move to the next stage when you’re ready.' },
+];
+const wrap = 'max-w-7xl mx-auto px-4 sm:px-6';
+const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
+---
+
+<Layout metadata={metadata} services={services}>
+  <section class="bg-[#0B3D2E] text-[#BFD8CC]" aria-labelledby="leap-title">
+    <div class={`${wrap} py-14 md:py-24`}>
+      <p class="pp-eyebrow-dark">AI-only program</p>
+      <h1 id="leap-title" class="!text-white text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight">
+        AI LEAP
+      </h1>
+      <p class="mt-6 text-xl md:text-2xl text-[#e4efe9] max-w-2xl">
+        Four stages to put AI to work across your organization, safely and step by step.
+      </p>
+      <p class="mt-5 font-heading text-2xl md:text-3xl font-extrabold text-[#6CC24A]">
+        Learn → Equip → Automate → Partner
+      </p>
+      <div class="mt-9 flex flex-col sm:flex-row gap-3">
+        <a
+          href={SEMINAR_URL}
+          data-event="cta_beyond_chatgpt_click"
+          data-placement="leap_hero"
+          class="btn-bright text-lg !px-7">{CTA_M2A.long}</a
+        >
+        <a href={CHECKUP_URL} data-event="checkup_click" data-placement="leap_hero" class="btn-ghost-dark text-lg !px-7"
+          >{CTA_M2A.checkup}</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24" aria-labelledby="journey-title">
+    <div class={wrap}>
+      <p class="pp-eyebrow">The journey</p>
+      <h2 id="journey-title" class={h2}>From scattered to AI-powered</h2>
+      <JourneyDiagram
+        class="mt-10"
+        title="AI LEAP journey"
+        start={LEAP_START}
+        steps={LEAP_STAGES}
+        result={LEAP_RESULT}
+        bar={LEAP_BAR}
+      />
+      <p class="mt-5 text-lg">Each stage is a fixed package with a clear result.</p>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-24 border-y border-[#e7eae4]" aria-labelledby="stages-title">
+    <div class={wrap}>
+      <p class="pp-eyebrow">The four stages</p>
+      <h2 id="stages-title" class={`${h2} mb-10`}>What each stage delivers</h2>
+      <StepCards steps={LEAP_STAGES} variant="leap" />
+      <p class="mt-6 text-[15px] text-muted">Price: {NO_PRICE}, per stage.</p>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24" aria-labelledby="check-title">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <p class="pp-eyebrow">Quick self-check</p>
+      <h2 id="check-title" class={h2}>Which stage are you at?</h2>
+      <p class="mt-4 text-lg">Four yes-or-no questions. Your answers stay on this page; nothing is saved or sent.</p>
+      <div class="mt-8">
+        <StageSelfCheck />
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-24 border-y border-[#e7eae4]" aria-labelledby="ways-title">
+    <div class={wrap}>
+      <p class="pp-eyebrow">Our programs</p>
+      <h2 id="ways-title" class={`${h2} mb-10`}>Two ways to work with us</h2>
+      <TwoWaysCompare placement="leap_ways" current="leap" />
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24" aria-labelledby="safe-title">
+    <div class={`${wrap} grid lg:grid-cols-[.8fr_1.2fr] gap-10 items-start`}>
+      <div>
+        <p class="pp-eyebrow">Safe AI by design</p>
+        <h2 id="safe-title" class={h2}>Clear rules from day one</h2>
+      </div>
+      <ul class="grid sm:grid-cols-2 gap-3 m-0 p-0 list-none">
+        {
+          SAFE_AI.map((s) => (
+            <li class="flex items-start gap-3 rounded-2xl bg-white border border-[#dfe3dc] p-5">
+              <Icon name="tabler:shield-check" class="w-6 h-6 shrink-0 text-[#3d8a2a]" aria-hidden="true" />
+              <span class="font-semibold text-[#0B3D2E]">{s}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="pb-16 md:pb-24" aria-labelledby="start-title">
+    <div class={wrap}>
+      <p class="pp-eyebrow">How to start</p>
+      <h2 id="start-title" class={h2}>Beyond ChatGPT → Pick your stage → Leap up</h2>
+      <ol class="mt-10 grid md:grid-cols-3 gap-4 m-0 p-0 list-none">
+        {
+          START.map((s) => (
+            <li class="rounded-2xl bg-white border border-[#dfe3dc] p-6">
+              <span class="inline-grid place-items-center w-9 h-9 rounded-full bg-[#0B3D2E] text-white font-heading font-extrabold">
+                {s.k}
+              </span>
+              <h3 class="mt-3 text-xl font-extrabold">{s.title}</h3>
+              <p class="mt-2">{s.line}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand placement="leap_final" />
+</Layout>

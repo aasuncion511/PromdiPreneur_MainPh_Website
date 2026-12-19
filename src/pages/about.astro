@@ -2,48 +2,96 @@
 import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
-import CtaBand from '~/components/promdi/CtaBand.astro';
+import CtaBand from '~/components/m2a/CtaBand.astro';
 import TrackedLink from '~/components/promdi/TrackedLink.astro';
 import headshot from '~/assets/images/profile/allan-minbizcon-800.webp';
 import careerTalk from '~/assets/images/profile/journey-career-talk-800.webp';
 import { BRAND } from '~/data/brand';
+import { FOUNDER } from '~/data/offers';
 
-// Website v2: About from Website Copy v1.1 (Allan, 2026-12-05). Current headshot (not the 2017 photo).
-// The gallery caption below is required on any historical photo.
+// Rebuild v1 §5.6. Guardrail 2: 2017 is when the COACHING practice began. Never say the ISO or business
+// transformation consultancy has operated since then. The ISO partner is never named (guardrail 3).
 const metadata = {
-  title: 'About PromdiPreneur | Established 2017',
+  title: 'About PromdiPreneur | 20+ Years of Operations, Focused on AI That Works',
   ignoreTitleTemplate: true,
   description:
-    'From coaching practice to business systems and AI automation consultancy. 20+ years of corporate and entrepreneurial experience.',
+    'PromdiPreneur helps cooperatives and corporations fix how they work, then put AI to work. Founded by Allan Asuncion, based in Cagayan de Oro.',
+  openGraph: { images: [{ url: '~/assets/images/og/about.png', width: 1200, height: 630 }] },
 };
 
+const ROLES = [
+  { role: 'Operations & Product Manager', org: '5LINX Mabuhay (US)', note: 'First Asian operation' },
+  { role: 'Director of Operations', org: 'Javita Philippines (US)' },
+  { role: 'President & Co-Founder', org: 'MCM Global Solutions' },
+  { role: 'Business Development Consultant', org: 'BEPIC Philippines (US)' },
+  {
+    role: 'President',
+    org: 'AJDA Industrial Supply',
+    note: 'PPE and industrial supply, with distribution access for Delta Plus and Kimberly-Clark Professional',
+  },
+  { role: 'National Sales Manager', org: 'Victory Global', note: '+33% sales' },
+];
+const CREDENTIALS = [
+  'BA Philosophy (Seminario de San Jose)',
+  'NLP Practitioner and Master Practitioner',
+  'Authorized Managing Officer (AMO)',
+  'Loss Control Management (LCM)',
+  'Construction Occupational Safety and Health (COSH)',
+];
 const JOURNEY = [
-  'PromdiPreneur launch, 2017',
+  'PromdiPreneur launch as a coaching practice, 2017',
   'AES coal power plant: career advancement coaching for electrical engineers',
   'Royal Caribbean Cruises: corporate professional development talk',
   'Messy Bessy Foundation: life and career coaching session',
   'Home Bakers Fair, Ayala Malls Cloverleaf: entrepreneurship talk',
   'Radio Veritas: radio guest appearance',
   'The Bottomline with Boy Abunda: television guest appearance',
-  '35th Mindanao Business Conference: digital registration and check-in',
+  '35th Mindanao Business Conference: Official Digital Check-In Partner',
 ];
-
-const wrap = 'max-w-[1200px] mx-auto px-4 sm:px-6';
-const h2 = '!text-[#004C25] font-heading text-3xl md:text-[2.25rem] font-extrabold leading-tight';
+const wrap = 'max-w-7xl mx-auto px-4 sm:px-6';
+const h2 = 'text-3xl md:text-[2.4rem] leading-tight font-extrabold';
 ---
 
 <Layout metadata={metadata}>
-  <section class="bg-[#F7F7F3]">
-    <div class={`${wrap} pt-12 pb-14 md:pt-16`}>
-      <p class="font-heading text-[13px] font-semibold uppercase tracking-[0.08em] text-[#754000]">About</p>
-      <h1 class="mt-2 max-w-4xl !text-[#004C25] text-[2.4rem] sm:text-5xl font-extrabold leading-[1.1]">
-        Established in 2017. Built on experience. Evolving with technology.
+  <section class="bg-[#0B3D2E] text-[#BFD8CC]" aria-labelledby="about-title">
+    <div class={`${wrap} py-14 md:py-20`}>
+      <p class="pp-eyebrow-dark">About</p>
+      <h1 id="about-title" class="!text-white text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight max-w-4xl">
+        Built on 20+ years of operations. Focused on AI that works.
       </h1>
     </div>
   </section>
 
-  <section class="bg-white border-y border-[#E3E6DF]">
-    <div class={`${wrap} py-14 md:py-16 grid md:grid-cols-[260px_1fr] gap-8 md:gap-12 items-start`}>
+  <section class="py-16 md:py-20" aria-labelledby="story-title">
+    <div class={`${wrap} grid md:grid-cols-[1fr_1.4fr] gap-10 md:gap-16 items-start`}>
+      <div>
+        <p class="pp-eyebrow">Our story</p>
+        <h2 id="story-title" class={h2}>From coaching practice to business and AI solutions</h2>
+      </div>
+      <div class="space-y-5 text-lg">
+        <p>
+          PromdiPreneur began in 2017 in Metro Manila as a coaching practice for corporate teams, engineers and
+          entrepreneurs.
+        </p>
+        <p>
+          It has since grown into a business and AI solutions consultancy that helps cooperatives and corporations fix
+          how they work, then put AI to work.
+        </p>
+        <p>
+          We are based in Cagayan de Oro, serving Mindanao and the rest of the Philippines. {BRAND.fullName} is operated
+          by {BRAND.legalName}
+        </p>
+        <p class="rounded-2xl bg-white border border-[#dfe3dc] p-5 text-[16px]">
+          <Icon name="tabler:certificate" class="inline w-5 h-5 mr-1 -mt-1 text-[#3d8a2a]" aria-hidden="true" />
+          Our ISO 9001 readiness work is reviewed by a licensed Lead Auditor with 15 years in the field. We do not issue
+          certification; only an accredited certification body can.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20 border-y border-[#e7eae4]" aria-labelledby="founder-title">
+    <div class={`${wrap} grid md:grid-cols-[260px_1fr] gap-10 md:gap-14 items-start`}>
       <figure class="m-0 max-w-[260px]">
         <Image
           src={headshot}
@@ -53,66 +101,64 @@ const h2 = '!text-[#004C25] font-heading text-3xl md:text-[2.25rem] font-extrabo
           class="w-full aspect-square object-cover rounded-2xl"
           loading="eager"
         />
-        <figcaption class="mt-3 text-sm text-[#4f5f55]">
-          <strong class="block font-heading text-base text-[#14231a]">Allan Asuncion</strong>
-          Founder, {BRAND.fullName} · Certified NLP Practitioner
-          <span class="mt-3 flex flex-wrap gap-x-4 gap-y-1">
-            <TrackedLink dest="linkedin" placement="about_photo" class="pp-text-link font-bold inline-flex items-center"
-              ><Icon name="tabler:brand-linkedin" class="w-4 h-4 mr-1" />LinkedIn</TrackedLink
+        <figcaption class="mt-3 text-sm">
+          <strong class="block font-heading text-base text-[#0B3D2E]">{FOUNDER.name}</strong>
+          Founder | Business &amp; AI Solutions Implementer
+          <span class="mt-2 flex flex-wrap gap-x-4">
+            <TrackedLink dest="linkedin" placement="about_photo" class="pp-text-link"
+              ><Icon name="tabler:brand-linkedin" class="w-4 h-4" />LinkedIn</TrackedLink
             >
-            <TrackedLink dest="portfolio" placement="about_photo" class="pp-text-link font-bold"
-              >Portfolio →</TrackedLink
-            >
+            <TrackedLink dest="portfolio" placement="about_photo" class="pp-text-link">Portfolio →</TrackedLink>
           </span>
         </figcaption>
       </figure>
-      <div class="flex flex-col gap-5 text-lg leading-relaxed text-[#14231a]">
-        <p class="font-heading text-[13px] font-semibold uppercase tracking-[0.08em] text-[#754000]">Our story</p>
-        <p>
-          Allan Asuncion founded PromdiPreneur in 2017 in Metro Manila as a life and business coaching practice for
-          corporate clients, entrepreneurs and individuals. Neuro-Linguistic Programming (NLP) was the foundation of the
-          coaching approach, with a focus on personal development, career growth and entrepreneurship.
-        </p>
-        <p>
-          Backed by more than 20 years of combined corporate and entrepreneurial experience, PromdiPreneur has grown
-          into a business improvement, systems and AI automation consultancy. Today we help organizations build
-          operations that are more efficient, structured, accountable and scalable.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="bg-[#F7F7F3]">
-    <div class={`${wrap} py-14 md:py-16`}>
-      <h2 class={h2}>What we bring</h2>
-      <div class="mt-7 grid md:grid-cols-2 gap-5">
-        <div class="rounded-[14px] border border-[#E3E6DF] bg-white p-6">
-          <h3 class="!text-[#14231a] font-heading text-xl font-bold">Business management and operational excellence</h3>
-          <p class="mt-2 text-[#3f5047]">
-            Hands-on corporate and entrepreneurial experience in strategy, operational improvement, process design and
-            getting staff to execute.
-          </p>
-        </div>
-        <div class="rounded-[14px] border border-[#E3E6DF] bg-white p-6">
-          <h3 class="!text-[#14231a] font-heading text-xl font-bold">Business systems and AI automation</h3>
-          <p class="mt-2 text-[#3f5047]">
-            Practical digital systems and automation that support customer satisfaction, operational controls and
-            continual improvement, guided by ISO 9001 quality management principles.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="bg-white border-y border-[#E3E6DF]">
-    <div class={`${wrap} py-14 md:py-16 grid lg:grid-cols-[1fr_.8fr] gap-10 items-start`}>
       <div>
-        <h2 class={h2}>Our journey</h2>
+        <h2 id="founder-title" class={h2}>Allan Asuncion</h2>
+        <p class="mt-2 text-lg">{FOUNDER.years}.</p>
+        <h3 class="mt-8 text-xl font-extrabold">Highlights</h3>
+        <ul class="mt-4 grid sm:grid-cols-2 gap-3 m-0 p-0 list-none">
+          {
+            ROLES.map((r) => (
+              <li class="rounded-xl bg-[#F7F6F0] p-4">
+                <p class="font-heading font-bold text-[#0B3D2E]">{r.role}</p>
+                <p class="text-[15px]">{r.org}</p>
+                {r.note && <p class="mt-1 text-sm text-muted">{r.note}</p>}
+              </li>
+            ))
+          }
+        </ul>
+        <h3 class="mt-8 text-xl font-extrabold">Credentials</h3>
+        <ul class="mt-3 space-y-1.5">
+          {
+            CREDENTIALS.map((c) => (
+              <li class="flex gap-2">
+                <Icon name="tabler:check" class="w-5 h-5 mt-0.5 shrink-0 text-[#3d8a2a]" aria-hidden="true" />
+                {c}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-20" aria-labelledby="philosophy-title">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 text-center">
+      <p class="pp-eyebrow">Our philosophy</p>
+      <h2 id="philosophy-title" class="text-4xl md:text-5xl font-extrabold">People first. Then systems. Then AI.</h2>
+      <p class="mt-5 text-xl">“The owner and the people in the business are the soul of the company.”</p>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20 border-y border-[#e7eae4]" aria-labelledby="journey-title">
+    <div class={`${wrap} grid lg:grid-cols-[1fr_.8fr] gap-10 items-start`}>
+      <div>
+        <h2 id="journey-title" class={h2}>Our journey</h2>
         <ol class="mt-6 flex flex-col gap-3">
           {
             JOURNEY.map((j) => (
-              <li class="flex gap-3 text-[16px] text-[#14231a]">
-                <span class="mt-2 w-2.5 h-2.5 shrink-0 rounded-full bg-[#18B957]" aria-hidden="true" />
+              <li class="flex gap-3 text-[16px]">
+                <span class="mt-2 w-2.5 h-2.5 shrink-0 rounded-full bg-[#6CC24A]" aria-hidden="true" />
                 {j}
               </li>
             ))
@@ -128,40 +174,14 @@ const h2 = '!text-[#004C25] font-heading text-3xl md:text-[2.25rem] font-extrabo
           class="w-full aspect-[4/3] object-cover rounded-2xl"
           loading="lazy"
         />
-        <figcaption class="mt-2 text-sm text-[#4f5f55]">Career guidance talk</figcaption>
+        <figcaption class="mt-2 text-sm text-muted">Career guidance talk</figcaption>
       </figure>
-      <p class="lg:col-span-2 border-t border-[#E3E6DF] pt-4 text-[15px] italic text-[#4f5f55]">
+      <p class="lg:col-span-2 border-t border-[#e7eae4] pt-4 text-[15px] italic text-muted">
         Historical photographs show the founder's experience and selected engagements. They do not imply current client
         relationships or endorsements.
       </p>
     </div>
   </section>
 
-  <section class="bg-[#F7F7F3]">
-    <div class={`${wrap} py-14 md:py-16`}>
-      <div
-        class="rounded-[20px] border border-[#E3E6DF] bg-white p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6"
-      >
-        <div class="max-w-2xl">
-          <p class="font-heading text-[13px] font-semibold uppercase tracking-[0.08em] text-[#754000]">
-            Allan's portfolio
-          </p>
-          <h2 class="mt-1 !text-[#004C25] font-heading text-2xl md:text-3xl font-extrabold">See the work in detail</h2>
-          <p class="mt-2 text-[16px] text-[#3f5047]">
-            Case studies of the systems Allan has built, the tools he works in, and his career history. Written in
-            English for agencies and international clients.
-          </p>
-        </div>
-        <div class="flex flex-wrap gap-3 shrink-0">
-          <TrackedLink dest="portfolio" placement="about_page" class="btn btn-primary !px-6"
-            >View the portfolio →</TrackedLink
-          >
-          <TrackedLink dest="linkedin" placement="about_page" class="btn bg-white !px-6"
-            ><Icon name="tabler:brand-linkedin" class="w-5 h-5 mr-1.5" />LinkedIn</TrackedLink
-          >
-        </div>
-      </div>
-    </div>
-  </section>
   <CtaBand placement="about_final" />
 </Layout>

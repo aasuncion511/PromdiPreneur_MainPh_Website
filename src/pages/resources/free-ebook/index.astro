@@ -9,6 +9,8 @@ import { getPermalink } from '~/utils/permalinks';
 
 // Copy: Final Ebook Addendum §3 (verbatim where specified). Content facts: Addendum §2.
 const metadata = {
+  // Rebuild v1 §4: legacy page. Live at its URL for existing links, unlinked, noindex, out of sitemap.xml.
+  robots: { index: false, follow: true },
   title: `Free Guide: ${EBOOK.title}`,
   description:
     'Opening a business in the Philippines? Get The Business Opening Checklist PH: 109 practical checks to help you plan, open and run your business with confidence. Free PDF.',

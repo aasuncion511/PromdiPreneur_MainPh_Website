@@ -11,6 +11,7 @@ const isActive = (href?: string) =>
 ---
 
 <header id="site-header" class="sticky top-0 z-40 bg-white border-b border-[#E3E6DF]">
+  <!-- Rebuild v1 §4: nav + small "Free 30-min check-up" link + Messenger icon + primary Beyond ChatGPT button. -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 lg:h-[72px] flex items-center gap-2 sm:gap-3">
     <a href={getPermalink('/')} class="flex items-center min-h-[48px] shrink-0">
       <Logo height={40} />
@@ -68,10 +69,25 @@ const isActive = (href?: string) =>
     </nav>
 
     <a
-      href={headerData.cta.href}
-      data-event="book_call_click"
+      href={headerData.checkup.href}
+      data-event="checkup_click"
       data-placement="header"
-      class="btn-bright ml-auto xl:ml-3 !py-2.5 !px-3.5 sm:!px-5 text-[0.8rem] sm:text-sm whitespace-nowrap"
+      class="hidden xl:inline-flex items-center min-h-[44px] ml-2 px-2 text-sm font-semibold text-[#0B3D2E] underline underline-offset-4 decoration-[#8B5E34]/60 hover:decoration-[#0B3D2E] whitespace-nowrap"
+      >{headerData.checkup.text}</a
+    >
+    <TrackedLink
+      dest="messenger"
+      placement="header"
+      class="hidden sm:inline-grid place-items-center w-11 h-11 ml-auto xl:ml-1 rounded-full text-[#0B3D2E] hover:bg-black/5"
+      ariaLabel="Message us on Messenger"
+    >
+      <Icon name="tabler:brand-messenger" class="w-6 h-6" aria-hidden="true" />
+    </TrackedLink>
+    <a
+      href={headerData.cta.href}
+      data-event="cta_beyond_chatgpt_click"
+      data-placement="header"
+      class="btn-bright ml-auto sm:ml-1 !py-2.5 !px-3.5 sm:!px-5 text-[0.8rem] sm:text-sm whitespace-nowrap"
     >
       <span class="sm:hidden">{headerData.cta.short}</span><span class="hidden sm:inline">{headerData.cta.text}</span>
     </a>
@@ -114,9 +130,15 @@ const isActive = (href?: string) =>
       </ul>
       <a
         href={headerData.cta.href}
-        data-event="book_call_click"
+        data-event="cta_beyond_chatgpt_click"
         data-placement="mobile_nav"
         class="btn-bright w-full mt-5">{headerData.cta.text}</a
+      >
+      <a
+        href={headerData.checkup.href}
+        data-event="checkup_click"
+        data-placement="mobile_nav"
+        class="btn w-full mt-3 bg-white">{headerData.checkup.text}</a
       >
       <TrackedLink dest="messenger" placement="mobile_nav" class="btn w-full mt-3">Message us on Messenger</TrackedLink>
     </nav>

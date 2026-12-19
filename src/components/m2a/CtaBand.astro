@@ -1,0 +1,27 @@
+---
+/** Dark final call to action (Rebuild v1 §5.1 section 9). Primary: Beyond ChatGPT. Secondary: free check-up. */
+import { CHECKUP_URL, CORE_LINE, CTA_M2A, SEMINAR_URL } from '~/data/offers';
+const {
+  title = CORE_LINE,
+  body = 'From manual to AI-powered, in steps your team will understand.',
+  placement = 'final_cta',
+} = Astro.props as { title?: string; body?: string; placement?: string };
+---
+
+<section class="bg-[#072A20] text-[#BFD8CC] py-16 md:py-20 text-center" aria-labelledby={`cta-${placement}`}>
+  <div class="max-w-3xl mx-auto px-4 sm:px-6">
+    <h2 id={`cta-${placement}`} class="!text-white font-heading text-3xl md:text-[2.6rem] font-extrabold">{title}</h2>
+    <p class="mt-4 text-lg">{body}</p>
+    <div class="mt-8 flex flex-col sm:flex-row flex-wrap gap-3 justify-center">
+      <a
+        href={SEMINAR_URL}
+        data-event="cta_beyond_chatgpt_click"
+        data-placement={placement}
+        class="btn-bright text-lg !px-7">{CTA_M2A.long}</a
+      >
+      <a href={CHECKUP_URL} data-event="checkup_click" data-placement={placement} class="btn-ghost-dark text-lg !px-7"
+        >{CTA_M2A.checkup}</a
+      >
+    </div>
+  </div>
+</section>

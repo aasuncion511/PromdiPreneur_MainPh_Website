@@ -28,7 +28,11 @@ export default defineConfig({
     tailwind({
       applyBaseStyles: false,
     }),
-    sitemap(),
+    // Rebuild v1 §4/§7: legacy pages, the check-up page and thank-you pages are noindex and stay out of sitemap.xml.
+    sitemap({
+      filter: (page) =>
+        !/\/(salesassist|products|resources|contact|diagnostic|thank-you)(\/|$)/.test(new URL(page).pathname),
+    }),
     mdx(),
     icon({
       include: {

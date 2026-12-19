@@ -9,6 +9,8 @@ import { PRODUCTS, type ProductCategory } from '~/data/catalog';
 import { CTA } from '~/data/brand';
 
 const metadata = {
+  // Rebuild v1 §4: legacy page. Live at its URL for existing links, unlinked, noindex, out of sitemap.xml.
+  robots: { index: false, follow: true },
   title: 'Digital Store: Ready-Made Business Tools',
   description:
     'Ready-to-use business tools for Filipino SMEs: PromdiPreneur Payroll, Cleaning Business Kits and more. Buy and use today.',

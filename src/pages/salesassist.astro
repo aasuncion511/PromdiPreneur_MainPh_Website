@@ -11,6 +11,8 @@ import { SERVICE_MENU } from '~/data/serviceMenu';
 // Website v2.1 (Allan, 2026-12-05): SalesAssist + its add-ons on one page;
 // /growth-services 301s to /salesassist#services (scripts/postbuild.mjs). Prices come only from src/data/pricing.ts.
 const metadata = {
+  // Rebuild v1 §4: legacy page. Live at its URL for existing links, unlinked, noindex, out of sitemap.xml.
+  robots: { index: false, follow: true },
   title: 'SalesAssist | Get Customers | PromdiPreneur',
   ignoreTitleTemplate: true,
   description:

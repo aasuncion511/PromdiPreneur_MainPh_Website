@@ -1,0 +1,45 @@
+---
+import { BEFORE_AFTER } from '~/data/offers';
+---
+
+<div class="rounded-2xl overflow-hidden border border-[#dfe3dc] bg-white">
+  <table class="ba w-full text-left text-[15px] border-collapse">
+    <caption class="sr-only"
+      >Before and after: today’s manual way of working compared with AI-powered operations</caption
+    >
+    <thead class="hidden md:table-header-group">
+      <tr>
+        <th scope="col" class="p-4 w-[22%]"><span class="sr-only">Area</span></th>
+        <th scope="col" class="p-4 bg-[#EDE6D8] font-heading text-[#8B5E34] uppercase text-xs tracking-[0.14em]"
+          >Today: Manual</th
+        >
+        <th scope="col" class="p-4 bg-[#0B3D2E] font-heading text-[#6CC24A] uppercase text-xs tracking-[0.14em]"
+          >After: AI-Powered</th
+        >
+      </tr>
+    </thead>
+    <tbody>
+      {
+        BEFORE_AFTER.map((r) => (
+          <tr class="border-t border-[#e7eae4] block md:table-row p-4 md:p-0">
+            <th scope="row" class="block md:table-cell md:p-4 font-heading font-bold text-[#0B3D2E]">
+              {r.row}
+            </th>
+            <td class="block md:table-cell mt-2 md:mt-0 rounded-lg md:rounded-none p-3 md:p-4 bg-[#f6f2e9] text-[#3E4A44]">
+              <span class="md:hidden block font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-[#8B5E34]">
+                Today
+              </span>
+              {r.before}
+            </td>
+            <td class="block md:table-cell mt-2 md:mt-0 rounded-lg md:rounded-none p-3 md:p-4 bg-[#eaf3e4] text-[#0B3D2E] font-semibold">
+              <span class="md:hidden block font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-[#3d6b2a]">
+                After
+              </span>
+              {r.after}
+            </td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>

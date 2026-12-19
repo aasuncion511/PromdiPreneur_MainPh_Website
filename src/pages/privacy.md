@@ -3,13 +3,13 @@ title: 'Privacy Policy'
 layout: '~/layouts/MarkdownLayout.astro'
 ---
 
-_Last updated: 6 December 2026_
+_Last updated: 19 December 2026_
 
 This notice explains, in plain English, what the PromdiPreneur website collects and why. It was written with the Philippine Data Privacy Act of 2012 (RA 10173) in mind. For any privacy question or request, email **admin@promdipreneur.com**.
 
 ## Who we are
 
-This website is run by **PromdiPreneur Business & AI Solutions**, a business improvement, systems and AI automation practice in Cagayan de Oro, Philippines. The business is operated by **AJDA Enterprises, Inc.** AJDA Enterprises, Inc. is responsible for the personal information collected through this site. Contact: **admin@promdipreneur.com**.
+This website is run by **PromdiPreneur Business & AI Solutions**, a business and AI solutions consultancy in Cagayan de Oro, Philippines. The business is operated by **AJDA Enterprises, Inc.** AJDA Enterprises, Inc. is responsible for the personal information collected through this site. Contact: **admin@promdipreneur.com**.
 
 ## What we collect when you send a question
 
@@ -17,13 +17,17 @@ When you use the "Ask a question" form we collect your name, email, optional bus
 
 Please don't send sensitive information such as government ID numbers, health details or bank details.
 
+<h2 id="beyond-chatgpt">Beyond ChatGPT seminar requests</h2>
+
+When you request a free Beyond ChatGPT seminar, the form collects your full name, job title, organization name and type, work email and mobile number, plus optional details: number of branches or sites, number of employees, preferred format and month, expected attendees, and what you want your leaders to learn. We also record your agreement to be contacted about the request, the page you came from and any campaign tags. We use this only to confirm fit, date and format, and to follow up on that request. It is saved in our customer management system (GoHighLevel). We don't add you to newsletters or other lists from this form. **Online requests open only after the form is switched on; until then nothing is collected from it.**
+
 ## The free business guide
 
 When requests for the free guide are open, the form collects your first name, email, type of business and optional business name, plus your agreement to receive the guide and a few follow-up tips by email. You can unsubscribe from those emails at any time. **The guide form is not active yet; nothing is collected from it until it opens.**
 
 ## How we use it
 
-Only to answer your inquiry or send the guide you asked for, to follow up on that same conversation, and to understand which channels bring people to us. We don't sell your information. We never treat permission for email as permission for SMS, calls or WhatsApp.
+Only to answer your inquiry or seminar request, or send the guide you asked for, to follow up on that same conversation, and to understand which channels bring people to us. We don't sell your information. We never treat permission for email as permission for SMS, calls or WhatsApp.
 
 ## Where it is kept and who can see it
 

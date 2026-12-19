@@ -20,6 +20,9 @@ if (!ebookLive && pdfPath && existsSync(new URL(`../dist${pdfPath}`, import.meta
 }
 
 const site = 'https://promdipreneur.com';
+// Rebuild v1 §4: legacy pages stay live at their URLs (unlinked, noindex, out of sitemap.xml). Keep in sync with
+// astro.config.ts (sitemap filter) and scripts/check-brand.mjs.
+const LEGACY = ['/salesassist', '/products', '/resources', '/resources/free-ebook', '/contact', '/diagnostic'];
 const preview = process.env.PUBLIC_PREVIEW === '1';
 const dist = new URL('../dist/', import.meta.url);
 
@@ -59,8 +62,10 @@ ${preview ? '  X-Robots-Tag: noindex, nofollow\n' : ''}
 
 /thank-you
   X-Robots-Tag: noindex
+${LEGACY.map((p) => `${p}\n  X-Robots-Tag: noindex`).join('\n')}
 /resources/free-ebook/thank-you
   X-Robots-Tag: noindex
+${LEGACY.map((p) => `${p}\n  X-Robots-Tag: noindex`).join('\n')}
 
 /resources/*.pdf
   X-Robots-Tag: noindex
@@ -87,6 +92,9 @@ writeFileSync(
     '/free-guide/thank-you  /resources/free-ebook/thank-you  301',
     // Addendum 1: "Discovery" is now the online questionnaire; the 30-min session with Allan is the Diagnostic.
     '/discovery  /diagnostic  301',
+    // Rebuild v1 §4 (Allan, 2026-12-19): the flagship page moved; a short link for the seminar in emails and posts.
+    '/business-improvement  /manual-to-ai  301',
+    '/go/dst_beyond_chatgpt  /beyond-chatgpt  302',
     // Addendum 1 §3: outbound /go/<destination_id> links (302 so a destination can change without cache problems).
     ...goRedirects,
     '',

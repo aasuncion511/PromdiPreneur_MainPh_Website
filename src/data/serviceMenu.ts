@@ -52,8 +52,8 @@ export const SERVICE_MENU: ServicePillar[] = [
   {
     id: 'operations',
     title: 'Improve operations',
-    href: '/business-improvement#paths',
-    link: { text: 'How it works →', href: '/business-improvement#method' },
+    href: '/manual-to-ai',
+    link: { text: 'How it works →', href: '/manual-to-ai' },
     groups: [
       { id: 'assess', title: 'Assess', items: ['Operations diagnostic', 'Business improvement blueprint'] },
       {

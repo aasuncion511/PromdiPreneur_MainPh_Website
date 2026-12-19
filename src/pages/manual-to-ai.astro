@@ -1,0 +1,239 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/PageLayout.astro';
+import JourneyDiagram from '~/components/m2a/JourneyDiagram.astro';
+import StepCards from '~/components/m2a/StepCards.astro';
+import BeforeAfterTable from '~/components/m2a/BeforeAfterTable.astro';
+import CtaBand from '~/components/m2a/CtaBand.astro';
+import {
+  AUDITOR_LINE,
+  CHECKUP_URL,
+  CORE_LINE,
+  CTA_M2A,
+  ISO_FOUNDATION,
+  M2A_RESULT,
+  M2A_START,
+  M2A_STEPS,
+  NO_PRICE,
+  PROBLEM_CARDS,
+  SEMINAR_URL,
+  STAY_WITH_YOU,
+  WHY_ISO,
+} from '~/data/offers';
+
+// Rebuild v1 §5.3. Replaces /business-improvement (301 in scripts/postbuild.mjs).
+const metadata = {
+  title: 'Manual → AI | Business Transformation and AI Solutions, Built on ISO 9001',
+  ignoreTitleTemplate: true,
+  description:
+    'Review, Fix, Plan, Automate. We fix your processes, then add AI that pays off, on an ISO 9001 foundation. For cooperatives and corporations.',
+  openGraph: { images: [{ url: '~/assets/images/og/manual-to-ai.png', width: 1200, height: 630 }] },
+};
+const services = [
+  {
+    name: 'Manual → AI',
+    description:
+      'Business transformation and AI solutions: Review, Fix, Plan, Automate, built on ISO 9001. For cooperatives and corporations.',
+    url: '/manual-to-ai',
+  },
+];
+const EXAMPLE = [
+  { step: 'Review', text: 'Measure today’s loan turnaround, incomplete applications and repeated encoding.' },
+  { step: 'Fix', text: 'Simplify requirements, assign owners and document the controls.' },
+  {
+    step: 'Plan',
+    text: 'Choose where automation helps, such as completeness checks, routing, notifications and a dashboard.',
+  },
+  {
+    step: 'Automate',
+    text: 'Build it with secure access and a manual fallback. Staff keep credit evaluation and approval. Train the team.',
+  },
+];
+const START = [
+  { k: 'Free', title: 'Beyond ChatGPT', line: 'A free seminar for your board and leaders.' },
+  { k: 'Step 1', title: 'Review', line: 'See how the business really runs, with your starting numbers.' },
+  { k: 'Steps 2–4', title: 'Fix, Plan, Automate', line: 'You choose how far to go.' },
+];
+const wrap = 'max-w-7xl mx-auto px-4 sm:px-6';
+const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
+---
+
+<Layout metadata={metadata} services={services}>
+  <section class="bg-[#0B3D2E] text-[#BFD8CC]" aria-labelledby="m2a-title">
+    <div class={`${wrap} py-14 md:py-24`}>
+      <p class="pp-eyebrow-dark">Flagship program</p>
+      <h1 id="m2a-title" class="!text-white text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight">
+        Manual <span class="text-[#6CC24A]" aria-hidden="true">→</span><span class="sr-only">to</span> AI
+      </h1>
+      <p class="mt-6 text-xl md:text-2xl text-[#e4efe9]">
+        Business Transformation &amp; AI Solutions, built on ISO 9001.
+      </p>
+      <p class="mt-3 font-heading text-2xl font-extrabold text-[#6CC24A]">{CORE_LINE}</p>
+      <div class="mt-9 flex flex-col sm:flex-row gap-3">
+        <a
+          href={SEMINAR_URL}
+          data-event="cta_beyond_chatgpt_click"
+          data-placement="m2a_hero"
+          class="btn-bright text-lg !px-7">{CTA_M2A.long}</a
+        >
+        <a href={CHECKUP_URL} data-event="checkup_click" data-placement="m2a_hero" class="btn-ghost-dark text-lg !px-7"
+          >{CTA_M2A.checkup}</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24" aria-labelledby="problem-title">
+    <div class={wrap}>
+      <h2 id="problem-title" class={`${h2} max-w-3xl`}>Every leader wants AI. Most processes aren’t ready for it.</h2>
+      <div class="mt-10 grid md:grid-cols-2 gap-4">
+        <div class="rounded-2xl bg-white border border-[#dfe3dc] border-l-[6px] border-l-[#6CC24A] p-6 md:p-8">
+          <h3 class="text-2xl font-extrabold">{PROBLEM_CARDS.good.title}</h3>
+          <p class="mt-2 text-lg">{PROBLEM_CARDS.good.line}</p>
+        </div>
+        <div class="rounded-2xl bg-[#EDE6D8] border border-[#d9cfbb] border-l-[6px] border-l-[#8B5E34] p-6 md:p-8">
+          <h3 class="text-2xl font-extrabold">{PROBLEM_CARDS.bad.title}</h3>
+          <p class="mt-2 text-lg">{PROBLEM_CARDS.bad.line}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-24 border-y border-[#e7eae4]" aria-labelledby="journey-title">
+    <div class={wrap}>
+      <p class="pp-eyebrow">The journey</p>
+      <h2 id="journey-title" class={h2}>Review → Fix → Plan → Automate</h2>
+      <JourneyDiagram
+        class="mt-10"
+        title="Manual → AI journey"
+        start={M2A_START}
+        steps={M2A_STEPS}
+        result={M2A_RESULT}
+        bar={ISO_FOUNDATION}
+      />
+      <h3 class="mt-16 text-2xl md:text-3xl font-extrabold">What each step means</h3>
+      <div class="mt-6">
+        <StepCards steps={M2A_STEPS} />
+      </div>
+      <p class="mt-6 text-[15px] text-muted">Price: {NO_PRICE}, after the Review step.</p>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24" aria-labelledby="ba-title">
+    <div class={wrap}>
+      <p class="pp-eyebrow">Before and after</p>
+      <h2 id="ba-title" class={`${h2} mb-10`}>From manual to AI-powered</h2>
+      <BeforeAfterTable />
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-24 border-y border-[#e7eae4]" aria-labelledby="iso-title">
+    <div class={wrap}>
+      <p class="pp-eyebrow">The foundation</p>
+      <h2 id="iso-title" class={h2}>Why ISO 9001</h2>
+      <div class="mt-10 grid md:grid-cols-3 gap-4">
+        {
+          WHY_ISO.map((w) => (
+            <div class="rounded-2xl bg-[#F7F6F0] p-6">
+              <Icon name={w.icon} class="w-8 h-8 text-[#0B3D2E]" aria-hidden="true" />
+              <h3 class="mt-3 text-xl font-extrabold">{w.title}</h3>
+              <p class="mt-2">{w.line}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="mt-6 rounded-2xl bg-[#0B3D2E] text-[#BFD8CC] p-6 md:p-7 flex gap-4 items-start">
+        <Icon name="tabler:certificate" class="w-8 h-8 shrink-0 text-[#6CC24A]" aria-hidden="true" />
+        <p class="text-lg">
+          <strong class="text-white">{AUDITOR_LINE}</strong>
+          <span class="block mt-1">
+            Certification is your choice; an independent certification body decides. We do not issue certification; only
+            an accredited certification body can.
+          </span>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24" aria-labelledby="stay-title">
+    <div class={wrap}>
+      <p class="pp-eyebrow">After the program</p>
+      <h2 id="stay-title" class={h2}>And we stay with you</h2>
+      <div class="mt-10 grid md:grid-cols-3 gap-4">
+        {
+          STAY_WITH_YOU.map((s) => (
+            <div class="rounded-2xl bg-white border border-[#dfe3dc] p-6">
+              <Icon name={s.icon} class="w-8 h-8 text-[#0B3D2E]" aria-hidden="true" />
+              <h3 class="mt-3 text-xl font-extrabold">{s.title}</h3>
+              <p class="mt-2">{s.line}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-24 border-y border-[#e7eae4]" aria-labelledby="example-title">
+    <div class={wrap}>
+      <p
+        class="inline-flex rounded-full bg-[#EDE6D8] px-3 py-1 font-heading text-xs font-bold uppercase tracking-[0.12em] text-[#8B5E34]"
+      >
+        Illustrative example
+      </p>
+      <h2 id="example-title" class={`${h2} mt-4`}>A cooperative loan process</h2>
+      <ol class="mt-10 grid md:grid-cols-4 gap-4 m-0 p-0 list-none">
+        {
+          EXAMPLE.map((e, i) => (
+            <li class="rounded-2xl bg-[#F7F6F0] border-t-[5px] border-[#6CC24A] p-5">
+              <p class="font-heading text-lg font-extrabold text-[#0B3D2E]">
+                {i + 1}. {e.step}
+              </p>
+              <p class="mt-2 text-[15.5px]">{e.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="mt-6 text-[15px] italic text-muted">
+        Illustrative example. Targets are agreed after we measure your baseline. Results are never guaranteed.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-12" aria-labelledby="leap-band">
+    <div class={wrap}>
+      <div
+        class="rounded-2xl bg-[#eaf3e4] border border-[#6CC24A]/40 p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-5"
+      >
+        <div>
+          <h2 id="leap-band" class="text-2xl md:text-3xl font-extrabold">Want AI only?</h2>
+          <p class="mt-2 text-lg">
+            AI LEAP puts AI to work across your organization, one stage at a time, on a fixed budget.
+          </p>
+        </div>
+        <a href="/ai-leap" data-event="program_click" data-placement="m2a_leap_band" class="btn-primary shrink-0"
+          >See AI LEAP</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <section class="pb-16 md:pb-24" aria-labelledby="start-title">
+    <div class={wrap}>
+      <p class="pp-eyebrow">How to start</p>
+      <h2 id="start-title" class={h2}>Three simple steps</h2>
+      <ol class="mt-10 grid md:grid-cols-3 gap-4 m-0 p-0 list-none">
+        {
+          START.map((s) => (
+            <li class="rounded-2xl bg-white border border-[#dfe3dc] p-6">
+              <p class="font-heading text-sm font-bold uppercase tracking-[0.12em] text-[#8B5E34]">{s.k}</p>
+              <h3 class="mt-1 text-xl font-extrabold">{s.title}</h3>
+              <p class="mt-2">{s.line}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <CtaBand placement="m2a_final" />
+</Layout>

@@ -1,0 +1,46 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import TrackedLink from '~/components/promdi/TrackedLink.astro';
+import type { DestinationId } from '~/data/brand';
+export interface Props {
+  title: string;
+  badge: string;
+  body: string;
+  img?: { src: ImageMetadata; alt: string };
+  link?: { dest: DestinationId; text: string };
+  placement: string;
+}
+const { title, badge, body, img, link, placement } = Astro.props;
+---
+
+<article class="rounded-2xl bg-white border border-[#dfe3dc] overflow-hidden flex flex-col">
+  {
+    img && (
+      <Image
+        src={img.src}
+        alt={img.alt}
+        widths={[400, 800]}
+        sizes="(min-width: 1024px) 380px, 100vw"
+        class="w-full aspect-[16/10] object-cover object-top"
+        loading="lazy"
+      />
+    )
+  }
+  <div class="p-5 md:p-6 flex flex-col flex-1">
+    <p
+      class="inline-flex self-start rounded-full bg-[#eaf3e4] text-[#0B3D2E] px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-[0.08em]"
+    >
+      {badge}
+    </p>
+    <h3 class="mt-3 text-xl font-extrabold">{title}</h3>
+    <p class="mt-2 text-[15.5px] text-[#3E4A44]">{body}</p>
+    {
+      link && (
+        <TrackedLink dest={link.dest} placement={placement} class="pp-text-link mt-auto pt-3">
+          {link.text} →
+        </TrackedLink>
+      )
+    }
+  </div>
+</article>

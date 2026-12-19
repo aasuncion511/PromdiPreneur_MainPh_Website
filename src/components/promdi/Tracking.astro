@@ -44,7 +44,7 @@ const anyAnalytics = Boolean(config.ga4 || config.umamiSrc);
 <script is:inline define:vars={{ config }}>
   (() => {
     const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
-    const ALLOWED = ['placement', 'link_destination', 'form', 'error_type'];
+    const ALLOWED = ['placement', 'link_destination', 'form', 'error_type', 'suggested_stage'];
     const safely = (fn, fallback = null) => {
       try {
         return fn();

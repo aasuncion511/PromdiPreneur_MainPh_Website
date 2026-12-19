@@ -1,472 +1,267 @@
 ---
-import { Image } from 'astro:assets';
 import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
-import TrackedLink from '~/components/promdi/TrackedLink.astro';
-import IsoBadge from '~/components/promdi/IsoBadge.astro';
-import headshot from '~/assets/images/profile/allan-minbizcon-800.webp';
-import heroPhoto from '~/assets/images/ai/owner-home-by-six.webp';
-import talkPhoto from '~/assets/images/ai/free-check-up-conversation.webp';
-import steamClean from '~/assets/images/hub/fresh-start-steam-clean.webp';
+import JourneyDiagram from '~/components/m2a/JourneyDiagram.astro';
+import TwoWaysCompare from '~/components/m2a/TwoWaysCompare.astro';
+import ProofCard from '~/components/m2a/ProofCard.astro';
+import FounderBlock from '~/components/m2a/FounderBlock.astro';
+import CtaBand from '~/components/m2a/CtaBand.astro';
 import minbizDesk from '~/assets/images/hub/minbizcon-desk-blurred-1100.webp';
 import socriSite from '~/assets/images/hub/socri-site-hero-1200.webp';
-import { BOOKING_URL, CTA_V2, EBOOK, FREE_STEP } from '~/data/brand';
-import { SALESASSIST } from '~/data/pricing';
-import { TOOL_GROUPS } from '~/data/toolStack';
-import { getPermalink } from '~/utils/permalinks';
+import freshCrew from '~/assets/images/hub/fresh-start-steam-clean.webp';
+import {
+  CHECKUP_URL,
+  CTA_M2A,
+  ISO_FOUNDATION,
+  M2A_RESULT,
+  M2A_START,
+  M2A_STEPS,
+  PAIN_SIGNS,
+  POSITIONING,
+  PROBLEM_CARDS,
+  SEMINAR_SEES,
+  SEMINAR_URL,
+} from '~/data/offers';
 
-// Website v2.1 (Allan, 2026-12-05): flagship-first and simple. Three services only: Business Systems Improvement
-// (ISO 9001-aligned, with AI automation), SalesAssist (+ add-ons) and the Digital Store. Layout follows the
-// LeewayHertz pattern Allan liked: short hero + tool hub, services grid, approach, tool stack, proof, CTA.
+// Rebuild v1 §5.1 (Allan, 2026-12-19): one buyer (cooperatives and corporations), one offer (Manual → AI).
 const metadata = {
-  title: 'PromdiPreneur | Business Systems Improvement, ISO 9001-aligned',
+  title: 'PromdiPreneur | From Manual to AI-Powered Operations, Built on ISO 9001',
   ignoreTitleTemplate: true,
   description:
-    'Business systems improvement for Philippine businesses: fix the process, document it, and automate what repeats. ISO 9001-aligned. Free 30-min check-up.',
+    'We help cooperatives and corporations fix their processes, then add AI that pays off. Start with Beyond ChatGPT, a free executive seminar for your leadership team.',
+  openGraph: { images: [{ url: '~/assets/images/og/home.png', width: 1200, height: 630 }] },
 };
-
-const SERVICES = [
+const services = [
   {
-    id: 'improvement',
-    eyebrow: 'Our main service',
-    title: 'Business Systems Improvement',
-    line: 'A calmer business and a stronger team: clear roles, fewer mistakes and the same quality every time, even when you are not there.',
-    items: [
-      'Operations diagnostic and blueprint',
-      'SOPs, roles and controls',
-      'Systems, automation and AI where they help',
-    ],
-    note: 'Scoped and quoted in writing',
-    href: '/business-improvement',
-    iso: true,
+    name: 'Manual → AI',
+    description:
+      'Review, Fix, Plan, Automate: fix the process first, then add AI that pays off, on an ISO 9001 foundation.',
+    url: '/manual-to-ai',
   },
   {
-    id: 'salesassist',
-    eyebrow: 'For Messenger sellers',
-    title: 'SalesAssist',
-    line: 'More from every customer conversation: fast replies, timely follow-up and every lead tracked.',
-    items: ['Messenger replies and lead tracker', 'Google Maps and Facebook setup', 'Follow-ups, bookings and reviews'],
-    note: `From ${SALESASSIST.lite.monthly}/month`,
-    href: '/salesassist',
-    iso: false,
-  },
-  {
-    id: 'store',
-    eyebrow: 'Do it yourself',
-    title: 'Digital Store',
-    line: 'Ready-made tools you can use today, built from the systems we run in our own businesses.',
-    items: ['PromdiPreneur Payroll', 'Cleaning Business Kits', 'Free Business Opening Checklist'],
-    note: 'See prices in the store',
-    href: '/products',
-    iso: false,
+    name: 'AI LEAP',
+    description: 'Learn, Equip, Automate, Partner: put AI to work across your organization, one stage at a time.',
+    url: '/ai-leap',
   },
 ];
-
-// Company Profile v2.4 (2026-12-08): pains, the five-step method and the three working principles.
-const PAINS = [
-  { t: 'Every decision waits for you.', d: 'Prices, approvals, problems: it all comes back to your desk.' },
-  { t: 'The same mistakes return.', d: 'Fixed today, back again next week.' },
-  { t: 'Everyone does it their own way.', d: 'Quality depends on who is on shift, or which branch.' },
-  { t: 'Growth outpaces your systems.', d: 'More orders, same notebook, same group chat.' },
-  { t: 'Customers slip away.', d: 'Inquiries and quotes go quiet before anyone follows up.' },
-  { t: 'There is no real day off.', d: 'Even on leave, your phone keeps the business running.' },
-];
-
-const STEPS = [
-  { n: '1', t: 'Talk', d: 'A free Business Check-up to name what is really holding you back.' },
-  { n: '2', t: 'See', d: 'We map how work actually flows, and where time, money and customers leak.' },
-  { n: '3', t: 'Plan', d: 'A practical plan with clear owners and priorities your team agrees on.' },
-  { n: '4', t: 'Build', d: 'Simple procedures, training and controls. Tools and AI only where they truly help.' },
-  { n: '5', t: 'Sustain', d: 'Your people run it, measure it and improve it. Follow-up support if you want it.' },
-];
-
-const PRINCIPLES = [
-  { t: 'People own the process', d: 'Built with your team, not handed to them.' },
-  { t: 'Clear accountability', d: 'Every step has a name beside it.' },
-  { t: 'Technology serves people', d: 'AI is a helper, never the starting point.' },
-];
-
-const PROOF = [
-  {
-    img: steamClean,
-    alt: 'Fresh Start technician steam-cleaning a sofa',
-    tag: 'Our own company',
-    t: 'Fresh Start Cleaning Services',
-    d: 'Inquiries, quotes, crews and follow-up on one system.',
-  },
-  {
-    img: socriSite,
-    alt: 'The live Socri Private Resort website',
-    tag: 'Client · Live',
-    t: 'Socri Private Resort',
-    d: 'Website, availability calendar and booking requests.',
-    site: true,
-  },
-  {
-    img: minbizDesk,
-    alt: 'Registration desk at the 35th Mindanao Business Conference; faces blurred',
-    tag: 'Official Digital Check-In Partner',
-    t: '35th Mindanao Business Conference',
-    d: 'Registration and three-day QR check-in.',
-  },
-];
-
-const wrap = 'max-w-[1200px] mx-auto px-4 sm:px-6';
-const h2 = '!text-[#004C25] font-heading text-3xl md:text-[2.25rem] font-extrabold leading-tight';
+const wrap = 'max-w-7xl mx-auto px-4 sm:px-6';
+const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
 ---
 
-<Layout metadata={metadata}>
-  <!-- 1. Hero: flagship first. Website v2.2 (2026-12-08): warm photo replaces the tool hub (tools stay in #tools). -->
-  <section id="top" class="bg-gradient-to-b from-white to-[#F3F8F4] border-b border-[#E3E6DF]">
-    <div class={`${wrap} pt-12 pb-14 md:pt-16 md:pb-20 grid lg:grid-cols-[1fr_1fr] gap-10 lg:gap-14 items-center`}>
-      <div class="flex flex-col gap-5">
-        <p class="font-heading text-[13px] font-semibold uppercase tracking-[0.08em] text-[#754000]">
-          Business Systems Improvement
-        </p>
-        <h1 class="!text-[#004C25] text-[2.4rem] sm:text-5xl lg:text-[3.25rem] font-extrabold leading-[1.08]">
-          Hindi ka kulang sa sipag. <span class="text-[#14231a]">Kulang ka sa sistema.</span>
+<Layout metadata={metadata} services={services}>
+  <!-- 1. Hero -->
+  <section class="bg-[#0B3D2E] text-[#BFD8CC] overflow-hidden" aria-labelledby="hero-title">
+    <div class={`${wrap} py-14 md:py-24 grid lg:grid-cols-[1.05fr_.95fr] gap-12 items-center`}>
+      <div>
+        <p class="pp-eyebrow-dark">PromdiPreneur Business &amp; AI Solutions</p>
+        <h1 id="hero-title" class="!text-white text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight">
+          Manual <span class="text-[#6CC24A]" aria-hidden="true">→</span><span class="sr-only">to</span> AI
         </h1>
-        <p class="text-lg md:text-xl leading-relaxed text-[#3f5047] max-w-xl">
-          We help owners and their teams build a business that works the same way every day, so you can lead it instead
-          of holding it together.
+        <p class="mt-6 text-xl md:text-[1.4rem] leading-relaxed text-[#e4efe9] max-w-xl">{POSITIONING}</p>
+        <p class="mt-4 font-heading text-sm font-bold tracking-wide text-[#E2C29B]">
+          For cooperatives and corporations · Built on ISO 9001
         </p>
-        <IsoBadge class="self-start" />
-        <div class="flex flex-col sm:flex-row flex-wrap gap-3 pt-1">
-          <a href={BOOKING_URL} data-event="book_call_click" data-placement="hero" class="btn-bright text-lg !px-6"
-            >{CTA_V2.bookLong}</a
+        <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
+          <a
+            href={SEMINAR_URL}
+            data-event="cta_beyond_chatgpt_click"
+            data-placement="home_hero"
+            class="btn-bright text-lg !px-7">{CTA_M2A.long}</a
           >
-          <TrackedLink dest="messenger" placement="hero" class="btn text-lg !px-6 gap-2.5 bg-white">
-            <Icon name="tabler:brand-messenger" class="w-5 h-5" aria-hidden="true" />
-            {CTA_V2.messengerShort}
-          </TrackedLink>
+          <a
+            href={CHECKUP_URL}
+            data-event="checkup_click"
+            data-placement="home_hero"
+            class="inline-flex items-center min-h-[48px] font-heading font-semibold text-white underline underline-offset-4 decoration-[#6CC24A]"
+            >Or book a free 30-minute check-up</a
+          >
         </div>
-        <p class="text-sm text-[#4f5f55]">{FREE_STEP} · No obligation, no hard sell</p>
       </div>
-
-      <figure class="m-0 relative">
-        <Image
-          src={heroPhoto}
-          alt="A small business owner waves goodbye at 6 PM while his team calmly closes the shop"
-          widths={[560, 900, 1280]}
-          sizes="(min-width: 1024px) 560px, 100vw"
-          class="w-full aspect-[4/3] object-cover rounded-[24px] shadow-[0_20px_50px_-20px_rgba(0,76,37,0.35)]"
-          loading="eager"
-          fetchpriority="high"
-        />
-        <div
-          class="absolute left-3 right-3 sm:left-auto sm:right-[-12px] bottom-[-18px] sm:w-[290px] rounded-2xl border border-[#E3E6DF] bg-white/95 px-4 py-3 shadow-lg"
-        >
-          <p class="font-heading text-[13px] font-bold text-[#754000]">6:00 PM</p>
-          <p class="font-heading font-bold text-[#14231a]">You're already home.</p>
-          <p class="text-[14px] text-[#3f5047]">Your team knows the next step. Customers get a clear answer.</p>
+      <!-- Hero visual: the journey at a glance (HTML/CSS, not an image). [TODO: Allan] optional boardroom photo. -->
+      <div class="rounded-3xl bg-[#072A20] border border-white/10 p-6 md:p-8 shadow-2xl" aria-hidden="true">
+        <div class="rounded-2xl bg-[#EDE6D8] px-5 py-4">
+          <p class="font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-[#8B5E34]">Today</p>
+          <p class="font-heading text-xl font-extrabold text-[#0B3D2E]">Manual</p>
         </div>
-      </figure>
-    </div>
-  </section>
-
-  <!-- Second door -->
-  <section class="bg-[#F7F7F3] border-b border-[#E3E6DF]">
-    <div class={`${wrap} py-4 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center`}>
-      <span class="text-[15px] text-[#14231a]" data-price-ok
-        >Selling through Facebook and Messenger? <strong>SalesAssist from {SALESASSIST.lite.monthly}/month.</strong
-        ></span
-      >
-      <a href={getPermalink('/salesassist')} class="pp-text-link font-bold inline-flex min-h-[44px] items-center"
-        >See SalesAssist →</a
-      >
-    </div>
-  </section>
-
-  <!-- Sound familiar? (Company Profile v2.4) -->
-  <section aria-labelledby="pains" class="bg-[#F7F7F3]">
-    <div class={`${wrap} pt-16 md:pt-20`}>
-      <p class="font-heading text-[13px] font-semibold uppercase tracking-[0.08em] text-[#754000]">Sound familiar?</p>
-      <h2 id="pains" class={`${h2} mt-2`}>You built the business. Is it still running you?</h2>
-      <ul class="mt-8 grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {
-          PAINS.map((p) => (
-            <li class="rounded-2xl border border-[#E3E6DF] bg-white p-5">
-              <p class="font-heading font-bold text-[#14231a]">{p.t}</p>
-              <p class="mt-1 text-[15px] text-[#4f5f55]">{p.d}</p>
-            </li>
-          ))
-        }
-      </ul>
-      <p class="mt-6 text-lg text-[#14231a]">
-        <strong class="text-[#004C25]">Two or more feel familiar?</strong> You are not alone, and it can be fixed.
-      </p>
-    </div>
-  </section>
-
-  <!-- 2. What we do: three services -->
-  <section id="services" aria-labelledby="svc" class="scroll-mt-24 bg-[#F7F7F3]">
-    <div class={`${wrap} py-16 md:py-20`}>
-      <h2 id="svc" class={h2}>What we do</h2>
-      <ul class="mt-8 grid lg:grid-cols-[1.25fr_1fr_1fr] gap-5">
-        {
-          SERVICES.map((s, i) => (
-            <li
-              class:list={[
-                'flex flex-col gap-3.5 rounded-2xl p-6 md:p-7',
-                i === 0 ? 'border-2 border-[#004C25]/20 bg-[#EAF4ED]' : 'border border-[#E3E6DF] bg-white',
-              ]}
-            >
-              <span
-                class:list={['font-heading text-[12px] font-semibold uppercase tracking-[0.08em]', 'text-[#754000]']}
-              >
-                {s.eyebrow}
-              </span>
-              <h3 class:list={['font-heading text-2xl font-bold', i === 0 ? '!text-[#004C25]' : '!text-[#14231a]']}>
-                {s.title}
-              </h3>
-              {s.iso && <IsoBadge class="self-start bg-white" />}
-              <p class="text-[#3f5047]">{s.line}</p>
-              <ul class="flex flex-col gap-2 text-[15px]">
-                {s.items.map((it) => (
-                  <li class="flex gap-2">
-                    <Icon name="tabler:check" class:list={['w-5 h-5 shrink-0', 'text-[#0B7339]']} aria-hidden="true" />
-                    {it}
-                  </li>
-                ))}
-              </ul>
-              <p class="font-heading font-bold text-[#004C25]" data-price-ok={s.id === 'salesassist' ? '' : undefined}>
-                {s.note}
-              </p>
-              <div class="mt-auto flex flex-wrap items-center gap-3 pt-1">
-                {i === 0 && (
-                  <a
-                    href={BOOKING_URL}
-                    data-event="book_call_click"
-                    data-placement="home_service_improvement"
-                    class="btn-bright !px-5"
-                  >
-                    {CTA_V2.bookLong}
-                  </a>
-                )}
-                <a
-                  href={getPermalink(s.href)}
-                  class:list={[
-                    'inline-flex min-h-[44px] items-center font-heading font-bold underline-offset-4 hover:underline',
-                    'text-[#0B7339]',
-                  ]}
-                >
-                  {s.id === 'store' ? 'See the tools →' : 'Learn more →'}
-                </a>
-              </div>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <!-- 3. How we work (Company Profile v2.4: Talk · See · Plan · Build · Sustain) -->
-  <section class="bg-white border-y border-[#E3E6DF]">
-    <div class={`${wrap} py-16 md:py-20`}>
-      <p class="font-heading text-[13px] font-semibold uppercase tracking-[0.08em] text-[#754000]">How we work</p>
-      <h2 class={`${h2} mt-2`}>Fix the process. Then use the right technology.</h2>
-      <p class="mt-3 max-w-2xl text-lg text-[#3f5047]">
-        We don't hand you a manual and leave. We build it with your team, so they own it.
-      </p>
-      <ol class="mt-9 grid sm:grid-cols-2 lg:grid-cols-5 gap-5">
-        {
-          STEPS.map((s) => (
-            <li class="flex flex-col gap-2 rounded-2xl bg-[#F7F7F3] p-5">
-              <span class="grid place-items-center w-9 h-9 rounded-full bg-[#004C25] font-heading text-[15px] font-bold text-white">
-                {s.n}
-              </span>
-              <span class="font-heading text-lg font-bold text-[#14231a]">{s.t}</span>
-              <span class="text-[15px] text-[#4f5f55]">{s.d}</span>
-            </li>
-          ))
-        }
-      </ol>
-      <div class="mt-8 rounded-2xl border border-[#004C25]/15 bg-[#EAF4ED] p-6 md:p-7">
-        <p class="font-heading text-xl md:text-2xl font-extrabold text-[#004C25]">
-          People first. Then systems. Then AI.
-        </p>
-        <ul class="mt-4 grid md:grid-cols-3 gap-4">
+        <div class="text-center my-1">
+          <svg class="w-6 h-6 inline rotate-90" viewBox="0 0 24 24" fill="none" stroke="#c99a68" stroke-width="2.5"
+            ><path d="M5 12h14M13 6l6 6-6 6"></path></svg
+          >
+        </div>
+        <div class="grid grid-cols-4 gap-2">
           {
-            PRINCIPLES.map((p) => (
-              <li class="flex gap-2.5">
-                <Icon name="tabler:circle-check" class="w-6 h-6 shrink-0 text-[#0B7339]" aria-hidden="true" />
-                <span>
-                  <strong class="block font-heading text-[#14231a]">{p.t}</strong>
-                  <span class="text-[15px] text-[#3f5047]">{p.d}</span>
-                </span>
+            M2A_STEPS.map((s) => (
+              <div class="rounded-xl bg-white border-t-4 border-[#6CC24A] px-1 py-3 text-center">
+                <span class="font-heading text-xs font-extrabold text-[#8B5E34]">{s.key}</span>
+                <p class="font-heading text-[12px] sm:text-sm font-extrabold text-[#0B3D2E]">{s.title}</p>
+              </div>
+            ))
+          }
+        </div>
+        <p class="mt-2 rounded-lg bg-[#0B3D2E] text-white text-center font-heading text-xs font-bold py-2">
+          Built on ISO 9001
+        </p>
+        <div class="text-center my-1">
+          <svg class="w-6 h-6 inline rotate-90" viewBox="0 0 24 24" fill="none" stroke="#c99a68" stroke-width="2.5"
+            ><path d="M5 12h14M13 6l6 6-6 6"></path></svg
+          >
+        </div>
+        <div class="rounded-2xl bg-[#0B3D2E] border border-[#6CC24A]/40 px-5 py-4">
+          <p class="font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-[#BFD8CC]">Result</p>
+          <p class="font-heading text-xl font-extrabold text-[#6CC24A]">AI-Powered</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. The problem -->
+  <section class="py-16 md:py-24" aria-labelledby="problem-title">
+    <div class={wrap}>
+      <h2 id="problem-title" class={`${h2} max-w-3xl`}>Every leader wants AI. Most processes aren’t ready for it.</h2>
+      <div class="mt-10 grid md:grid-cols-2 gap-4">
+        <div class="rounded-2xl bg-white border border-[#dfe3dc] border-l-[6px] border-l-[#6CC24A] p-6 md:p-8">
+          <Icon name="tabler:circle-check" class="w-9 h-9 text-[#3d8a2a]" aria-hidden="true" />
+          <h3 class="mt-3 text-2xl font-extrabold">{PROBLEM_CARDS.good.title}</h3>
+          <p class="mt-2 text-lg">{PROBLEM_CARDS.good.line}</p>
+        </div>
+        <div class="rounded-2xl bg-[#EDE6D8] border border-[#d9cfbb] border-l-[6px] border-l-[#8B5E34] p-6 md:p-8">
+          <Icon name="tabler:alert-triangle" class="w-9 h-9 text-[#8B5E34]" aria-hidden="true" />
+          <h3 class="mt-3 text-2xl font-extrabold">{PROBLEM_CARDS.bad.title}</h3>
+          <p class="mt-2 text-lg">{PROBLEM_CARDS.bad.line}</p>
+        </div>
+      </div>
+      <p class="mt-8 font-heading text-2xl md:text-3xl font-extrabold text-[#0B3D2E]">
+        So we fix the process first. Then we add the AI.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3. Sound familiar? -->
+  <section class="bg-white py-16 md:py-24 border-y border-[#e7eae4]" aria-labelledby="pains-title">
+    <div class={wrap}>
+      <p class="pp-eyebrow">Sound familiar?</p>
+      <h2 id="pains-title" class={h2}>Signs your processes need fixing first</h2>
+      <ul class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-4 m-0 p-0 list-none">
+        {
+          PAIN_SIGNS.map((p) => (
+            <li class="flex items-start gap-3 rounded-2xl bg-[#F7F6F0] p-5">
+              <Icon name={p.icon} class="w-7 h-7 shrink-0 text-[#8B5E34]" aria-hidden="true" />
+              <span class="text-lg font-semibold text-[#0B3D2E]">{p.text}</span>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-8 text-lg">
+        <strong class="text-[#0B3D2E]">Two or more sound familiar?</strong> It can be fixed, step by step.
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. Two ways to work with us -->
+  <section class="py-16 md:py-24" aria-labelledby="ways-title">
+    <div class={wrap}>
+      <p class="pp-eyebrow">Our programs</p>
+      <h2 id="ways-title" class={`${h2} mb-10`}>Two ways to work with us</h2>
+      <TwoWaysCompare placement="home_ways" />
+    </div>
+  </section>
+
+  <!-- 5. The journey -->
+  <section class="bg-white py-16 md:py-24 border-y border-[#e7eae4]" aria-labelledby="journey-title">
+    <div class={wrap}>
+      <p class="pp-eyebrow">The Manual → AI journey</p>
+      <h2 id="journey-title" class={`${h2} max-w-3xl`}>Four steps from manual work to AI-powered operations</h2>
+      <JourneyDiagram
+        class="mt-10"
+        title="Manual → AI journey"
+        start={M2A_START}
+        steps={M2A_STEPS}
+        result={M2A_RESULT}
+        bar={ISO_FOUNDATION}
+      />
+      <a href="/manual-to-ai" data-event="program_click" data-placement="home_journey" class="pp-text-link mt-6"
+        >See what each step delivers →</a
+      >
+    </div>
+  </section>
+
+  <!-- 6. Beyond ChatGPT band -->
+  <section class="py-16 md:py-24" aria-labelledby="seminar-title">
+    <div class={wrap}>
+      <div class="rounded-3xl bg-[#eaf3e4] border border-[#6CC24A]/40 p-6 md:p-12 grid lg:grid-cols-2 gap-10">
+        <div>
+          <p class="pp-eyebrow">Free executive seminar</p>
+          <h2 id="seminar-title" class={h2}>Start with Beyond ChatGPT</h2>
+          <p class="mt-4 text-lg">
+            A free 60–90 minute seminar for your board and leadership team. See what AI can really do for your
+            organization, live, and where your processes stand today.
+          </p>
+          <a
+            href={SEMINAR_URL}
+            data-event="cta_beyond_chatgpt_click"
+            data-placement="home_seminar"
+            class="btn-primary mt-7 text-lg !px-7">Book your free seminar</a
+          >
+        </div>
+        <ul class="grid sm:grid-cols-2 gap-3 m-0 p-0 list-none">
+          {
+            SEMINAR_SEES.map((s) => (
+              <li class="rounded-2xl bg-white p-5">
+                <Icon name={s.icon} class="w-7 h-7 text-[#0B3D2E]" aria-hidden="true" />
+                <p class="mt-2 font-heading font-extrabold text-[#0B3D2E]">{s.title}</p>
+                <p class="mt-1 text-[15px]">{s.line}</p>
               </li>
             ))
           }
         </ul>
       </div>
-      <p class="mt-6 text-[14px] text-[#4f5f55]">
-        Scope, timeline and any follow-up support are agreed in writing before we start. Guided by ISO 9001 quality
-        principles. We do not issue certification; only an accredited certification body can.
-      </p>
     </div>
   </section>
 
-  <!-- 4. Tool stack -->
-  <section id="tools" class="bg-[#F7F7F3]">
-    <div class={`${wrap} py-16 md:py-20`}>
-      <h2 class={h2}>The tools we build with</h2>
-      <div class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {
-          TOOL_GROUPS.map((g) => (
-            <div class="rounded-2xl border border-[#E3E6DF] bg-white p-5">
-              <h3 class="!text-[#14231a] font-heading text-[15px] font-bold">{g.title}</h3>
-              <ul class="mt-4 flex flex-wrap gap-3">
-                {g.tools.map((tool) => (
-                  <li class="flex items-center gap-2 rounded-xl border border-[#E3E6DF] bg-[#F7F7F3] px-3 py-2 text-[13px] font-medium text-[#14231a]">
-                    <img src={tool.logo} alt="" width="20" height="20" class="w-5 h-5" loading="lazy" />
-                    {tool.name}
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))
-        }
-      </div>
-      <p class="mt-5 text-[13px] text-[#4f5f55]">
-        Logos name tools we work in. They do not imply a partnership or certification.
-      </p>
-    </div>
-  </section>
-
-  <!-- 5. Proof -->
-  <section id="work" class="scroll-mt-24 bg-white border-y border-[#E3E6DF]">
-    <div class={`${wrap} py-16 md:py-20`}>
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <h2 class={h2}>Systems we've built and run</h2>
-        <a href={getPermalink('/our-work')} class="pp-text-link font-bold inline-flex min-h-[44px] items-center"
-          >See all our work →</a
-        >
-      </div>
-      <ul class="mt-8 grid md:grid-cols-3 gap-5">
-        {
-          PROOF.map((p) => (
-            <li class="flex flex-col overflow-hidden rounded-[14px] border border-[#E3E6DF] bg-white">
-              {p.site && (
-                <div
-                  class="border-b border-[#E3E6DF] bg-[#eef0ea] px-3 py-2 flex items-center gap-2"
-                  aria-hidden="true"
-                >
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#c9d0c6]" />
-                  <span class="w-2.5 h-2.5 rounded-full bg-[#c9d0c6]" />
-                  <span class="ml-1 rounded-md bg-white px-2.5 py-0.5 text-xs text-[#4f5f55]">socriresort.com</span>
-                </div>
-              )}
-              <Image
-                src={p.img}
-                alt={p.alt}
-                widths={[480, 760]}
-                sizes="(min-width: 768px) 380px, 100vw"
-                class={`w-full ${p.site ? 'h-[176px] object-top' : 'h-52'} object-cover`}
-                loading="lazy"
-              />
-              <div class="flex flex-col gap-1.5 p-5">
-                <span class="font-heading text-[12px] font-bold uppercase tracking-[0.06em] text-[#754000]">
-                  {p.tag}
-                </span>
-                <span class="font-heading text-lg font-bold text-[#14231a]">{p.t}</span>
-                <span class="text-[15px] text-[#3f5047]">{p.d}</span>
-              </div>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
-  </section>
-
-  <!-- 6. Founder -->
-  <section id="about" class="bg-[#EAF4ED] border-y border-[#004C25]/10">
-    <div class={`${wrap} py-14 flex flex-col md:flex-row items-center gap-8 md:gap-12`}>
-      <Image
-        src={headshot}
-        alt="Allan Asuncion, founder of PromdiPreneur"
-        widths={[200, 400]}
-        sizes="200px"
-        class="w-36 h-36 md:w-44 md:h-44 rounded-full object-cover border-4 border-white shadow-md shrink-0"
-        loading="lazy"
-      />
-      <div class="flex flex-col gap-3">
-        <blockquote class="font-heading text-2xl md:text-[26px] font-bold leading-snug text-[#004C25]">
-          “Hindi ako nagbebenta ng software. Inaayos ko ang negosyo, gamit ang sistemang tumatakbo sa sarili kong mga
-          negosyo.”
-        </blockquote>
-        <p class="font-heading font-semibold text-[#3f5047]">
-          Allan Asuncion · Founder · 20+ years in business operations
-        </p>
-        <p class="flex flex-wrap gap-x-5 gap-y-1 text-[15px]">
-          <TrackedLink
-            dest="linkedin"
-            placement="home_founder"
-            class="inline-flex min-h-[44px] items-center font-bold text-[#0B7339] underline underline-offset-4"
-            ><Icon name="tabler:brand-linkedin" class="w-5 h-5 mr-1.5" aria-hidden="true" />LinkedIn</TrackedLink
-          >
-          <TrackedLink
-            dest="portfolio"
-            placement="home_founder"
-            class="inline-flex min-h-[44px] items-center font-bold text-[#0B7339] underline underline-offset-4"
-            >Allan's portfolio: case studies and career history →</TrackedLink
-          >
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. Final CTA (Company Profile v2.4 close) -->
-  <section id="start" class="bg-[#F7F7F3]">
-    <div class={`${wrap} py-16 md:py-20 grid lg:grid-cols-[1fr_1fr] gap-10 lg:gap-14 items-center`}>
-      <figure class="m-0 order-last lg:order-first">
-        <Image
-          src={talkPhoto}
-          alt="A business owner and an advisor talk over coffee while he sketches a simple process"
-          widths={[560, 900]}
-          sizes="(min-width: 1024px) 560px, 100vw"
-          class="w-full aspect-[4/3] object-cover rounded-[24px]"
-          loading="lazy"
+  <!-- 7. Proof -->
+  <section class="bg-white py-16 md:py-24 border-y border-[#e7eae4]" aria-labelledby="proof-title">
+    <div class={wrap}>
+      <p class="pp-eyebrow">Proof</p>
+      <h2 id="proof-title" class={h2}>Systems we’ve built and run</h2>
+      <div class="mt-10 grid md:grid-cols-3 gap-5">
+        <ProofCard
+          title="35th Mindanao Business Conference"
+          badge="Official Digital Check-In Partner"
+          body="Spotted the risk in a manual registration plan, then designed and ran QR registration, daily check-in scans, and attendance and payment reconciliation for 800–900 expected participants."
+          img={{ src: minbizDesk, alt: 'Registration desk at the 35th Mindanao Business Conference; faces blurred' }}
+          placement="home_proof"
         />
-      </figure>
-      <div class="flex flex-col gap-5">
-        <p class="font-heading text-[13px] font-semibold uppercase tracking-[0.08em] text-[#754000]">Start here</p>
-        <h2 class={h2}>What would make your business better right now?</h2>
-        <p class="text-lg text-[#3f5047]">Let's find out together. One conversation, one clear next step.</p>
-        <ul class="flex flex-col gap-2.5 text-[16px] text-[#14231a]">
-          <li class="flex gap-2.5">
-            <Icon name="tabler:circle-check" class="w-6 h-6 shrink-0 text-[#0B7339]" aria-hidden="true" />Tell us what
-            slows your business down
-          </li>
-          <li class="flex gap-2.5">
-            <Icon name="tabler:circle-check" class="w-6 h-6 shrink-0 text-[#0B7339]" aria-hidden="true" />We find the
-            real problem with you
-          </li>
-          <li class="flex gap-2.5">
-            <Icon name="tabler:circle-check" class="w-6 h-6 shrink-0 text-[#0B7339]" aria-hidden="true" />We agree one
-            practical next step
-          </li>
-        </ul>
-        <div class="flex flex-col sm:flex-row flex-wrap gap-3 pt-1">
-          <a
-            href={BOOKING_URL}
-            data-event="book_call_click"
-            data-placement="home_final"
-            class="btn-bright text-lg !px-6">{CTA_V2.bookLong}</a
-          >
-          <TrackedLink dest="messenger" placement="home_final" class="btn text-lg !px-6 gap-2.5 bg-white">
-            <Icon name="tabler:brand-messenger" class="w-5 h-5" aria-hidden="true" />
-            {CTA_V2.messenger}
-          </TrackedLink>
-        </div>
-        <p class="text-sm text-[#4f5f55]">{FREE_STEP} · No obligation, no hard sell</p>
-        <a
-          href={getPermalink(EBOOK.route)}
-          data-track="ebook_cta_click"
-          data-placement="home_final"
-          class="pp-text-link inline-flex min-h-[44px] items-center self-start"
-          >Not ready? Get the free Business Opening Checklist →</a
-        >
+        <ProofCard
+          title="Socri Private Resort"
+          badge="Client · Live"
+          body="Website, availability calendar and booking requests."
+          img={{ src: socriSite, alt: 'The live Socri Private Resort website' }}
+          link={{ dest: 'socri', text: 'socriresort.com' }}
+          placement="home_proof"
+        />
+        <ProofCard
+          title="Fresh Start Cleaning Services"
+          badge="Our own company · Live"
+          body="Inquiries, quotes, crews and follow-up on one system."
+          img={{ src: freshCrew, alt: 'Fresh Start technician steam-cleaning a sofa' }}
+          placement="home_proof"
+        />
       </div>
+      <p class="mt-8 text-lg">
+        <strong class="text-[#0B3D2E]">Founder track record:</strong> built Philippine operations from scratch for US companies
+        (5LINX, Javita, BEPIC).
+      </p>
+      <a href="/our-work" class="pp-text-link mt-2">See all our work →</a>
     </div>
   </section>
+
+  <!-- 8. Founder -->
+  <section id="about" class="py-16 md:py-24" aria-label="Founder">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6">
+      <FounderBlock placement="home_founder" />
+    </div>
+  </section>
+
+  <!-- 9. Final CTA -->
+  <CtaBand placement="home_final" />
 </Layout>

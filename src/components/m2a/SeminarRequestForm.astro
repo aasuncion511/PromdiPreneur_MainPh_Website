@@ -1,0 +1,322 @@
+---
+/**
+ * Beyond ChatGPT request form (Rebuild v1 §5.2.6) → POST /api/seminar-request (server/seminar.ts) → GoHighLevel
+ * contact tagged "beyond-chatgpt-request" + "org: <type>". The endpoint stays OFF (503) until SEMINAR_ACTIVE=true
+ * is set in Netlify. Success shows ONLY when the server confirms GHL saved the contact. No fake success, ever.
+ */
+import TrackedLink from '~/components/promdi/TrackedLink.astro';
+import { BRAND } from '~/data/brand';
+import { CHECKUP_URL } from '~/data/offers';
+import { CONSENT_TEXT, EMPLOYEE_RANGES, FORMATS, ORG_TYPES } from '../../../server/seminar';
+const preview = import.meta.env.PUBLIC_PREVIEW === '1';
+
+const req = (
+  id: string,
+  label: string,
+  type: 'text' | 'email' | 'tel' = 'text',
+  extra: Record<string, string> = {}
+) => ({
+  id,
+  label,
+  type,
+  extra,
+});
+const ROW1 = [
+  req('fullName', 'Full name', 'text', { autocomplete: 'name', maxlength: '100' }),
+  req('jobTitle', 'Job title', 'text', { autocomplete: 'organization-title', maxlength: '100' }),
+];
+const ROW3 = [
+  req('email', 'Work email', 'email', { autocomplete: 'email', inputmode: 'email', maxlength: '254' }),
+  req('mobile', 'Mobile number', 'tel', { autocomplete: 'tel', inputmode: 'tel', maxlength: '20' }),
+];
+const opt = '<span class="font-normal text-muted">(optional)</span>';
+---
+
+<form id="pp-seminar" class="grid gap-5" novalidate>
+  {
+    preview && (
+      <p class="rounded-xl border border-[#e3cfae] bg-[#fbf3e5] text-[#4d3300] text-sm p-3" role="note">
+        <strong>Preview build:</strong> this form is not switched on yet, so nothing is sent. Submitting shows the “not
+        sent” message with email and Messenger options.
+      </p>
+    )
+  }
+  <div
+    id="pp-seminar-summary"
+    class="hidden rounded-xl border-2 border-[#a3261b] bg-[#fdf0ee] p-3 text-sm text-[#5a1710]"
+    tabindex="-1"
+    role="alert"
+  >
+  </div>
+  <p class="text-sm text-muted">Fields marked * are required.</p>
+
+  <div class="grid sm:grid-cols-2 gap-5">
+    {
+      ROW1.map((f) => (
+        <div>
+          <label for={`s-${f.id}`} class="pp-label">
+            {f.label} *
+          </label>
+          <input
+            id={`s-${f.id}`}
+            name={f.id}
+            type={f.type}
+            class="pp-field"
+            required
+            aria-describedby={`s-${f.id}-err`}
+            {...f.extra}
+          />
+          <p id={`s-${f.id}-err`} class="pp-err hidden text-sm text-[#a3261b] mt-1 font-medium" />
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="grid sm:grid-cols-2 gap-5">
+    <div>
+      <label for="s-organization" class="pp-label">Organization name *</label>
+      <input
+        id="s-organization"
+        name="organization"
+        class="pp-field"
+        autocomplete="organization"
+        maxlength="150"
+        required
+        aria-describedby="s-organization-err"
+      />
+      <p id="s-organization-err" class="pp-err hidden text-sm text-[#a3261b] mt-1 font-medium"></p>
+    </div>
+    <div>
+      <label for="s-orgType" class="pp-label">Organization type *</label>
+      <select id="s-orgType" name="orgType" class="pp-field" required aria-describedby="s-orgType-err">
+        <option value="">Choose one</option>
+        {ORG_TYPES.map((o) => <option>{o}</option>)}
+      </select>
+      <p id="s-orgType-err" class="pp-err hidden text-sm text-[#a3261b] mt-1 font-medium"></p>
+    </div>
+  </div>
+
+  <div class="grid sm:grid-cols-2 gap-5">
+    <div>
+      <label for="s-sites" class="pp-label">Number of branches or sites <Fragment set:html={opt} /></label>
+      <input id="s-sites" name="sites" type="number" min="1" max="9999" inputmode="numeric" class="pp-field" />
+    </div>
+    <div>
+      <label for="s-employees" class="pp-label">Number of employees <Fragment set:html={opt} /></label>
+      <select id="s-employees" name="employees" class="pp-field">
+        <option value="">Choose a range</option>
+        {EMPLOYEE_RANGES.map((o) => <option>{o}</option>)}
+      </select>
+    </div>
+  </div>
+
+  <div class="grid sm:grid-cols-2 gap-5">
+    {
+      ROW3.map((f) => (
+        <div>
+          <label for={`s-${f.id}`} class="pp-label">
+            {f.label} *
+          </label>
+          <input
+            id={`s-${f.id}`}
+            name={f.id}
+            type={f.type}
+            class="pp-field"
+            required
+            aria-describedby={`s-${f.id}-err`}
+            {...f.extra}
+          />
+          <p id={`s-${f.id}-err`} class="pp-err hidden text-sm text-[#a3261b] mt-1 font-medium" />
+        </div>
+      ))
+    }
+  </div>
+
+  <div class="grid sm:grid-cols-3 gap-5">
+    <fieldset class="m-0 p-0 border-0">
+      <legend class="pp-label">Preferred format <Fragment set:html={opt} /></legend>
+      <div class="flex gap-4">
+        {
+          FORMATS.map((f) => (
+            <label class="inline-flex items-center gap-2 min-h-[44px]">
+              <input type="radio" name="format" value={f} class="w-5 h-5 accent-[#0B3D2E]" />
+              {f}
+            </label>
+          ))
+        }
+      </div>
+    </fieldset>
+    <div>
+      <label for="s-month" class="pp-label">Preferred month <Fragment set:html={opt} /></label>
+      <input id="s-month" name="month" type="month" class="pp-field" />
+    </div>
+    <div>
+      <label for="s-attendees" class="pp-label">Expected attendees <Fragment set:html={opt} /></label>
+      <input id="s-attendees" name="attendees" type="number" min="1" max="999" inputmode="numeric" class="pp-field" />
+    </div>
+  </div>
+
+  <div>
+    <label for="s-goal" class="pp-label">What do you most want your leaders to learn? <Fragment set:html={opt} /></label
+    >
+    <textarea id="s-goal" name="goal" rows="4" maxlength="1000" class="pp-field"></textarea>
+  </div>
+
+  <div>
+    <label class="flex items-start gap-3 min-h-[44px] text-[15px] text-[#3E4A44]">
+      <input
+        id="s-consent"
+        name="consent"
+        type="checkbox"
+        required
+        class="w-5 h-5 mt-0.5 accent-[#0B3D2E] shrink-0"
+        aria-describedby="s-consent-err"
+      />
+      <span
+        >{CONSENT_TEXT.replace(' Privacy Policy.', '')}
+        <a href="/privacy#beyond-chatgpt" class="underline text-[#0B3D2E]">Privacy Policy</a>. *</span
+      >
+    </label>
+    <p id="s-consent-err" class="pp-err hidden text-sm text-[#a3261b] mt-1 font-medium"></p>
+  </div>
+  <div class="absolute -left-[10000px] w-px h-px overflow-hidden" aria-hidden="true">
+    <label>Leave this empty <input type="text" name="pp_extra_info" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <button type="submit" class="btn-bright w-full text-lg">Request my free seminar</button>
+
+  <div id="pp-seminar-status" tabindex="-1" role="status" aria-live="polite" class="outline-none">
+    <div
+      id="pp-seminar-error"
+      class="hidden rounded-xl border border-[#efc2bd] bg-[#fdf0ee] text-[#5a1710] p-4 text-sm"
+    >
+      <p><strong>Your request was not sent.</strong> <span data-msg></span></p>
+      <div class="flex flex-wrap gap-2 mt-3">
+        <TrackedLink dest="email" placement="seminar_form_error" class="btn !py-2 !px-4 text-sm bg-white"
+          >{BRAND.email}</TrackedLink
+        >
+        <TrackedLink dest="messenger" placement="seminar_form_error" class="btn !py-2 !px-4 text-sm bg-white"
+          >Messenger</TrackedLink
+        >
+      </div>
+    </div>
+  </div>
+</form>
+
+<div id="pp-seminar-thanks" class="hidden rounded-2xl bg-[#0B3D2E] text-[#BFD8CC] p-6 md:p-8" tabindex="-1">
+  <h3 class="!text-white text-2xl font-extrabold">Thank you.</h3>
+  <p class="mt-3 text-lg">We’ll reply within one business day to confirm fit, date and format.</p>
+  <p class="mt-4">
+    Prefer to talk first?
+    <a
+      href={CHECKUP_URL}
+      data-event="checkup_click"
+      data-placement="seminar_thanks"
+      class="font-semibold text-[#6CC24A] underline underline-offset-4">Book a free 30-minute check-up</a
+    >.
+  </p>
+</div>
+
+<script>
+  const form = document.getElementById('pp-seminar') as HTMLFormElement | null;
+  if (form) {
+    const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+    const COPY: Record<string, string> = {
+      inactive: 'Online requests are not switched on yet. Please email or message us and we’ll set it up with you.',
+      rate_limited: 'We’ve received several requests from your connection in the last hour. Please try again later.',
+      network: 'We couldn’t reach our server. Please check your connection and try again.',
+      default: 'Sorry, something went wrong. Please try again, or reach us directly.',
+    };
+    const MSG: Record<string, string> = {
+      fullName: 'Please enter your full name.',
+      jobTitle: 'Please enter your job title.',
+      organization: 'Please enter your organization’s name.',
+      orgType: 'Please choose your organization type.',
+      email: 'Please enter a valid work email.',
+      mobile: 'Please enter a mobile number we can call.',
+      consent: 'Please tick the box so we can contact you about this request.',
+    };
+    let sending = false;
+    const val = (n: string) => String(new FormData(form).get(n) ?? '').trim();
+    const showErrors = (errs: Record<string, string>) => {
+      form.querySelectorAll<HTMLElement>('.pp-err').forEach((p) => {
+        p.textContent = '';
+        p.classList.add('hidden');
+      });
+      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+      const keys = Object.keys(errs);
+      const summary = document.getElementById('pp-seminar-summary')!;
+      if (!keys.length) return summary.classList.add('hidden');
+      keys.forEach((k) => {
+        document.getElementById(`s-${k}`)?.setAttribute('aria-invalid', 'true');
+        const p = document.getElementById(`s-${k}-err`);
+        if (p) {
+          p.textContent = errs[k];
+          p.classList.remove('hidden');
+        }
+      });
+      summary.innerHTML = `<strong>Please fix ${keys.length === 1 ? 'one field' : `${keys.length} fields`}:</strong> ${keys
+        .map((k) => `<a class="underline" href="#s-${k}">${errs[k]}</a>`)
+        .join(' ')}`;
+      summary.classList.remove('hidden');
+      summary.focus();
+    };
+    const fail = (code: string) => {
+      const box = document.getElementById('pp-seminar-error')!;
+      box.querySelector('[data-msg]')!.textContent = COPY[code] ?? COPY.default;
+      box.classList.remove('hidden');
+      document.getElementById('pp-seminar-status')!.focus();
+      window.ppTrack?.('seminar_form_error', { form: 'seminar', error_type: code });
+    };
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (sending) return;
+      document.getElementById('pp-seminar-error')!.classList.add('hidden');
+      const errs: Record<string, string> = {};
+      ['fullName', 'jobTitle', 'organization', 'orgType', 'mobile'].forEach((k) => !val(k) && (errs[k] = MSG[k]));
+      if (!EMAIL_RE.test(val('email'))) errs.email = MSG.email;
+      if (val('mobile') && val('mobile').replace(/\D/g, '').length < 8) errs.mobile = MSG.mobile;
+      const consent = (form.elements.namedItem('consent') as HTMLInputElement).checked;
+      if (!consent) errs.consent = MSG.consent;
+      showErrors(errs);
+      if (Object.keys(errs).length) return;
+      sending = true;
+      const btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+      const fields = ['fullName', 'jobTitle', 'organization', 'orgType', 'sites', 'employees', 'email', 'mobile'];
+      const body: Record<string, unknown> = Object.fromEntries(
+        [...fields, 'format', 'month', 'attendees', 'goal', 'pp_extra_info'].map((k) => [k, val(k)])
+      );
+      body.consent = consent;
+      try {
+        body.source = JSON.parse(sessionStorage.getItem('pp-first-touch') || '{}');
+      } catch {
+        body.source = {};
+      }
+      try {
+        const res = await fetch('/api/seminar-request', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        const data = await res.json().catch(() => ({}));
+        if (res.ok && data.ok) {
+          window.ppTrack?.('seminar_form_submit', { form: 'seminar', placement: 'beyond_chatgpt' });
+          form.classList.add('hidden');
+          const t = document.getElementById('pp-seminar-thanks')!;
+          t.classList.remove('hidden');
+          t.focus();
+          return;
+        }
+        if (data.error === 'validation' && data.fields) showErrors(data.fields);
+        else fail(data.error || 'default');
+      } catch {
+        fail('network');
+      } finally {
+        sending = false;
+        btn.disabled = false;
+        btn.textContent = 'Request my free seminar';
+      }
+    });
+  }
+</script>

@@ -1,0 +1,133 @@
+---
+/**
+ * Journey diagram (Rebuild v1 §6): sand "Today" card → white step cards with a green top border → dark green
+ * "Result" card, brown arrows between, and a dark green foundation bar under the steps. Pure HTML/CSS, so the text
+ * is crisp and read by screen readers in order. Desktop: one row. Mobile: stacked with down arrows.
+ */
+import type { JourneyCard, JourneyStep } from '~/data/offers';
+
+export interface Props {
+  title: string;
+  start: JourneyCard;
+  steps: JourneyStep[];
+  result: JourneyCard;
+  bar: string;
+  /** Show each step's one-line caption (off in the compact home/seminar variants). */
+  captions?: boolean;
+  compact?: boolean;
+  class?: string;
+}
+const { title, start, steps, result, bar, captions = true, compact = false, class: className = '' } = Astro.props;
+const summary = `${title}: ${start.label}, ${start.title}. Then ${steps
+  .map((s) => `${s.key} ${s.title}`)
+  .join(', ')}. ${result.label}: ${result.title}. ${bar}.`;
+const arrow = 'jd-arrow shrink-0 self-center text-[#8B5E34]';
+---
+
+<figure class:list={['jd m-0', className]} data-journey>
+  <figcaption class="sr-only">{summary}</figcaption>
+  <div class="flex flex-col lg:flex-row lg:items-stretch gap-2 lg:gap-1.5" aria-hidden="true">
+    <div
+      class:list={[
+        'jd-card rounded-2xl bg-[#EDE6D8] border border-[#d9cfbb] p-4 lg:w-[15%] flex flex-col',
+        compact ? 'lg:p-3.5' : 'lg:p-4',
+      ]}
+      style="--i:0"
+    >
+      <p class="font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-[#8B5E34]">{start.label}</p>
+      <p class="mt-1 font-heading text-lg font-extrabold text-[#0B3D2E]">{start.title}</p>
+      {captions && <p class="mt-1.5 text-[13.5px] leading-snug text-[#3E4A44]">{start.line}</p>}
+    </div>
+
+    <span class={arrow}>
+      <svg
+        class="w-6 h-6 rotate-90 lg:rotate-0"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg
+      >
+    </span>
+
+    <div class="lg:flex-1 flex flex-col gap-2">
+      <ol class="flex flex-col lg:flex-row gap-2 lg:gap-1.5 flex-1 m-0 p-0 list-none">
+        {
+          steps.map((s, i) => (
+            <>
+              {i > 0 && (
+                <li class={arrow} role="presentation">
+                  <svg
+                    class="w-5 h-5 rotate-90 lg:rotate-0"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2.5"
+                  >
+                    <path d="M5 12h14M13 6l6 6-6 6" />
+                  </svg>
+                </li>
+              )}
+              <li
+                class="jd-card flex-1 rounded-2xl bg-white border border-[#dfe3dc] border-t-[5px] border-t-[#6CC24A] p-4 shadow-sm"
+                style={`--i:${i + 1}`}
+              >
+                <p class="flex items-center gap-2">
+                  <span class="inline-grid place-items-center w-7 h-7 rounded-full bg-[#0B3D2E] text-white font-heading text-sm font-extrabold">
+                    {s.key}
+                  </span>
+                  <span class="font-heading text-lg font-extrabold text-[#0B3D2E]">{s.title}</span>
+                </p>
+                {captions && <p class="mt-2 text-[13.5px] leading-snug text-[#3E4A44]">{s.line}</p>}
+              </li>
+            </>
+          ))
+        }
+      </ol>
+      <p
+        class="jd-card rounded-xl bg-[#0B3D2E] text-white text-center font-heading text-[13px] sm:text-sm font-bold tracking-wide px-4 py-2.5"
+        style={`--i:${steps.length + 1}`}
+      >
+        {bar}
+      </p>
+    </div>
+
+    <span class={arrow}>
+      <svg
+        class="w-6 h-6 rotate-90 lg:rotate-0"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"></path></svg
+      >
+    </span>
+
+    <div class="jd-card rounded-2xl bg-[#0B3D2E] p-4 lg:w-[15%] flex flex-col" style={`--i:${steps.length + 2}`}>
+      <p class="font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-[#BFD8CC]">{result.label}</p>
+      <p class="mt-1 font-heading text-lg font-extrabold text-[#6CC24A]">{result.title}</p>
+      {captions && <p class="mt-1.5 text-[13.5px] leading-snug text-[#BFD8CC]">{result.line}</p>}
+    </div>
+  </div>
+</figure>
+
+<script>
+  // Step-in on scroll. Without JS, or with reduced motion, the cards are simply visible (see tailwind.css).
+  const els = document.querySelectorAll<HTMLElement>('[data-journey]');
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const io = new IntersectionObserver(
+      (entries) =>
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add('jd-in');
+            io.unobserve(e.target);
+          }
+        }),
+      { threshold: 0, rootMargin: '0px 0px -10% 0px' }
+    );
+    els.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.top < innerHeight) return; // already on screen: no animation, no flash
+      el.classList.add('jd-anim');
+      io.observe(el);
+    });
+  }
+</script>

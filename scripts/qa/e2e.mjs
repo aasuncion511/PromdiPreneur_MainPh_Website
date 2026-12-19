@@ -27,8 +27,10 @@ const clear = () =>
 const read = (d) => readdirSync(join(data, d)).map((f) => JSON.parse(readFileSync(join(data, d, f), 'utf8')));
 const PAGES = [
   '/',
+  '/beyond-chatgpt',
+  '/manual-to-ai',
+  '/ai-leap',
   '/salesassist',
-  '/business-improvement',
   '/our-work',
   '/products',
   '/about',
@@ -138,78 +140,116 @@ const consent = (page, v) => page.evaluate((v) => localStorage.setItem('pp-analy
     }
     check('redirect: /go/ ids (Addendum 1 §3) → the right destinations (302)', bad.length === 0, bad.join(' '));
   }
-  // Navigation
+  // Rebuild v1 §4: redirects
+  {
+    const r = await fetch(BASE + '/business-improvement', { redirect: 'manual' });
+    check(
+      'redirect: /business-improvement → /manual-to-ai (301)',
+      r.status === 301 && r.headers.get('location') === '/manual-to-ai'
+    );
+    const g = await fetch(BASE + '/go/dst_beyond_chatgpt', { redirect: 'manual' });
+    check(
+      'redirect: /go/dst_beyond_chatgpt → /beyond-chatgpt',
+      g.status === 302 && g.headers.get('location') === '/beyond-chatgpt'
+    );
+  }
+  // Navigation (Rebuild v1 §4)
   await page.goto(BASE + '/');
   const navLinks = await page
     .locator('nav[aria-label=Main] a')
     .evaluateAll((as) => as.map((a) => `${a.textContent.trim()}=${a.getAttribute('href')}`));
   check(
-    'nav (Website v2.1): Business Improvement, SalesAssist, Digital Store, Our Work, About',
+    'nav (Rebuild v1): Manual → AI, AI LEAP, Our Work, About',
     JSON.stringify(navLinks) ===
-      JSON.stringify([
-        'Business Improvement=/business-improvement',
-        'SalesAssist=/salesassist',
-        'Digital Store=/products',
-        'Our Work=/our-work',
-        'About=/about',
-      ]),
+      JSON.stringify(['Manual → AI=/manual-to-ai', 'AI LEAP=/ai-leap', 'Our Work=/our-work', 'About=/about']),
     JSON.stringify(navLinks)
   );
   check(
-    'nav: header CTA "Book a Free Call" → BOOKING_URL (/diagnostic, the live calendar), same tab',
-    (await page.locator('header a[data-placement=header]').getAttribute('href')) === '/diagnostic' &&
-      (await page.locator('header a[data-placement=header]').getAttribute('target')) === null &&
-      (await page.locator('header a[data-placement=header]').innerText()).includes('Book a')
+    'nav: primary "Book Beyond ChatGPT" → /beyond-chatgpt; small check-up link → /diagnostic; Messenger icon',
+    (await page.locator('header a.btn-bright[data-placement=header]').getAttribute('href')) === '/beyond-chatgpt' &&
+      (await page.locator('header a.btn-bright[data-placement=header]').innerText()).includes('Beyond ChatGPT') &&
+      (await page.locator('header a[data-event=checkup_click][data-placement=header]').getAttribute('href')) ===
+        '/diagnostic' &&
+      (await page.locator('header a[data-dest=messenger][data-placement=header]').getAttribute('href')) ===
+        '/go/dst_messenger'
   );
 
   // Brand + content rules on the rendered homepage
   const body = await page.locator('body').innerText();
+  const html = await page.content();
   check(
     'brand: "Business & AI Solutions" shown next to the logo, no retired terms',
-    (await page.content()).includes('Business &amp; AI Solutions') &&
-      !/\bBASA\b|Solutions Architect|Automation Implementer/i.test(body)
+    html.includes('Business &amp; AI Solutions') && !/\bBASA\b|Solutions Architect|Automation Implementer/i.test(body)
   );
   check(
-    'home (v2.1): flagship hero (H1 + ISO 9001-aligned badge), Book → /diagnostic, Messenger → m.me',
-    (await page.locator('h1').innerText()).includes('Kulang ka sa sistema.') &&
-      (await page.locator('#top').innerText()).includes('ISO 9001-aligned') &&
-      (await page.locator('a[data-placement=hero][href="/diagnostic"]').count()) === 1 &&
-      (await page.locator('a[data-dest=messenger][data-placement=hero]').getAttribute('href')) === '/go/dst_messenger'
+    'home (Rebuild v1): H1 "Manual → AI", hero CTA → /beyond-chatgpt, secondary → /diagnostic',
+    (await page.locator('h1').innerText()).replace(/\s+/g, ' ').includes('Manual') &&
+      (await page.locator('a[data-placement=home_hero][href="/beyond-chatgpt"]').count()) === 1 &&
+      (await page.locator('a[data-placement=home_hero][href="/diagnostic"]').count()) === 1
   );
   check(
-    'home: 3 services (Business Systems Improvement first), no PSGS pricing/FAQ/Business Check link, only ₱1,950 shown',
-    (await page.locator('#services > div > ul > li').count()) === 3 &&
-      (await page.locator('#services h3').first().innerText()) === 'Business Systems Improvement' &&
-      (await page.locator('#pricing').count()) === 0 &&
-      (await page.locator('#faq').count()) === 0 &&
-      !/₱(?!1,950)\d/.test(body) &&
-      !(await page.content()).includes('/go/dst_discovery')
+    'linked site: no SalesAssist, Digital Store, ebook popup, Tagalog hero or ₱ anywhere on Home',
+    !/SalesAssist|Digital Store|Kulang ka|₱/.test(body) &&
+      !html.includes('href="/salesassist"') &&
+      !html.includes('href="/products"') &&
+      !html.includes('/resources/free-ebook') &&
+      (await page.locator('#pp-ebook-popup, [data-ebook-popup]').count()) === 0
   );
   check(
-    'home: tool stack shows local logos; proof cards; final CTA → /diagnostic + m.me + free ebook',
-    (await page.locator('#tools img').count()) >= 10 &&
-      (await page.locator('#work ul > li').count()) === 3 &&
-      (await page.locator('#start a[data-placement=home_final][href="/diagnostic"]').count()) === 1 &&
-      (await page.locator('#start a[data-dest=messenger]').getAttribute('href')) === '/go/dst_messenger' &&
-      (await page.locator('#start a[data-track=ebook_cta_click]').getAttribute('href')) === '/resources/free-ebook'
+    'home: journey diagram (HTML, with a text equivalent), two ways, 3 proof cards, final CTA',
+    (await page.locator('[data-journey]').count()) === 1 &&
+      (await page.locator('[data-journey] figcaption').innerText()).includes('Review') &&
+      (await page.locator('a[data-placement=home_ways]').count()) === 2 &&
+      (await page.locator('#proof-title + div > article').count()) === 3 &&
+      (await page.locator('a[data-placement=home_final][href="/beyond-chatgpt"]').count()) === 1
   );
   check(
-    'footer (Website v2): full company name + slogan, admin@ only, service links, Privacy + Terms',
+    'footer (Rebuild v1): name, slogan, program links, contact, operator line, OpenAI note, no store/SalesAssist',
     await page
       .locator('footer')
       .evaluate(
         (f) =>
-          !f.innerText.includes('Cagayan de Oro') &&
           f.innerText.includes('PromdiPreneur Business & AI Solutions') &&
           f.innerText.includes('Smarter Systems. Better Business.') &&
-          !f.innerText.includes('allan@') &&
-          !!f.querySelector('a[href="/privacy"]') &&
-          !!f.querySelector('a[href="/terms"]') &&
-          !!f.querySelector('a[href="/salesassist"]') &&
-          !!f.querySelector('a[href="/business-improvement"]') &&
-          !!f.querySelector('a[href="/products"]')
+          f.innerText.includes('Operated by AJDA Enterprises, Inc.') &&
+          f.innerText.includes('ChatGPT is a trademark of OpenAI') &&
+          ['/manual-to-ai', '/ai-leap', '/beyond-chatgpt', '/our-work', '/about', '/diagnostic', '/privacy', '/terms']
+            .map((h) => !!f.querySelector(`a[href="${h}"]`))
+            .every(Boolean) &&
+          !f.querySelector('a[href="/salesassist"], a[href="/products"], a[data-dest=shop]')
       )
   );
+  check(
+    'SEO: Organization + Service JSON-LD (valid JSON), OG image, no rating schema',
+    await page.evaluate(() => {
+      const j = JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent);
+      const types = j['@graph'].map((x) => x['@type']);
+      return (
+        types.includes('Organization') &&
+        types.filter((t) => t === 'Service').length === 2 &&
+        !JSON.stringify(j).includes('Rating') &&
+        !!document.querySelector('meta[property="og:image"]')?.content
+      );
+    })
+  );
+  // Legacy pages: live, noindex, out of the sitemap
+  {
+    const bad = [];
+    for (const p of ['/salesassist', '/products', '/resources/free-ebook', '/diagnostic']) {
+      await page.goto(BASE + p);
+      const robots = (await page.locator('meta[name=robots]').getAttribute('content')) || '';
+      if (!robots.includes('noindex')) bad.push(p);
+    }
+    const sm = await (await fetch(BASE + '/sitemap-0.xml')).text();
+    const inMap = ['salesassist', 'products', 'resources', 'diagnostic', 'contact'].filter((x) => sm.includes(`/${x}`));
+    const want = ['/beyond-chatgpt', '/manual-to-ai', '/ai-leap', '/our-work', '/about'].filter((x) => !sm.includes(x));
+    check(
+      'legacy pages live + noindex; sitemap has the new pages and none of the legacy ones',
+      bad.length === 0 && inMap.length === 0 && want.length === 0,
+      `noindex missing: ${bad} | in sitemap: ${inMap} | missing: ${want}`
+    );
+  }
+  await page.goto(BASE + '/');
   check(
     'logo: keeps its 480:214 aspect ratio',
     await page
@@ -282,18 +322,28 @@ const consent = (page, v) => page.evaluate((v) => localStorage.setItem('pp-analy
   }
   await page.goto(BASE + '/our-work');
   check(
-    'our-work: 12 projects with status badges; portfolio button tracked via /go/',
-    (await page.locator('main ul > li h2').count()) === 12 &&
+    'our-work (Rebuild v1 §5.5): verified cases only (MinBizCon, Socri, Fresh Start), founder-reported label',
+    (await page.locator('main h2').allInnerTexts()).join('|').includes('35th Mindanao Business Conference') &&
+      !(await page.locator('main').innerText()).includes('K-Egg') &&
+      (await page.locator('main').innerText()).includes('Founder-reported gross sales, not profit') &&
       (await page.locator('main a[data-dest=portfolio]').getAttribute('href')) === '/go/dst_portfolio'
   );
   // Website v2: Messenger clicks and Book-a-call clicks are separate events (navigation blocked so the log survives).
   await page.goto(BASE + '/');
   await page.evaluate(() => window.addEventListener('click', (e) => e.preventDefault()));
-  await page.locator('a[data-dest=messenger][data-placement=hero]').click();
+  await page.locator('a[data-placement=home_hero][href="/beyond-chatgpt"]').click();
+  await page.locator('a[data-placement=home_hero][href="/diagnostic"]').click();
+  await page.locator('footer a[data-dest=messenger]').click();
   {
     const ev = await events(page);
-    const m = ev.filter((x) => x[0] === 'contact_messenger_click').map((x) => x[1].placement);
-    check('analytics: contact_messenger_click (hero) fires once', JSON.stringify(m) === '["hero"]', JSON.stringify(ev));
+    const pick = (n) => ev.filter((x) => x[0] === n).map((x) => x[1].placement);
+    check(
+      'analytics: cta_beyond_chatgpt_click, checkup_click and contact_messenger_click fire once with location',
+      JSON.stringify(pick('cta_beyond_chatgpt_click')) === '["home_hero"]' &&
+        JSON.stringify(pick('checkup_click')) === '["home_hero"]' &&
+        JSON.stringify(pick('contact_messenger_click')) === '["footer"]',
+      JSON.stringify(ev)
+    );
   }
   check(
     'links: legacy flyer and international booking widget not linked anywhere',
@@ -411,6 +461,86 @@ for (const [label, q, txt] of [
   const s = [];
   for (let i = 0; i < 6; i++) s.push((await post(body, '198.51.100.9')).status);
   check('rate limit: 6th submission in an hour → 429', s.join() === '200,200,200,200,200,429', s.join());
+}
+
+// ---------------------------------------------------------------- Beyond ChatGPT form + AI LEAP self-check (Rebuild v1)
+{
+  const { ctx, page } = await open();
+  await mode('seminar=inactive&reset=1');
+  clear();
+  await page.goto(BASE + '/beyond-chatgpt');
+  await page.locator('#pp-seminar button[type=submit]').click();
+  check(
+    'seminar form: empty submit → error summary + 7 field errors, nothing sent',
+    (await page.locator('#pp-seminar-summary').isVisible()) &&
+      (await page.locator('#pp-seminar [aria-invalid=true]').count()) === 7 &&
+      read('ghl').length === 0
+  );
+  const fill = async () => {
+    await page.fill('#s-fullName', 'Ana QA Cruz');
+    await page.fill('#s-jobTitle', 'General Manager');
+    await page.fill('#s-organization', 'QA Multi-Purpose Cooperative');
+    await page.selectOption('#s-orgType', 'Cooperative');
+    await page.fill('#s-sites', '12');
+    await page.fill('#s-email', 'ana.qa@example.coop');
+    await page.fill('#s-mobile', '0917 123 4567');
+    await page.check('#s-consent');
+  };
+  await fill();
+  await page.locator('#pp-seminar button[type=submit]').click();
+  await page.locator('#pp-seminar-error').waitFor({ state: 'visible' });
+  check(
+    'seminar form: switched OFF (default) → honest "not sent" + email/Messenger, nothing reaches GHL',
+    (await page.locator('#pp-seminar-error').innerText()).includes('not sent') &&
+      (await page.locator('#pp-seminar-thanks').isHidden()) &&
+      read('ghl').length === 0
+  );
+  await mode('seminar=active&reset=1');
+  await page.locator('#pp-seminar button[type=submit]').click();
+  await page.locator('#pp-seminar-thanks').waitFor({ state: 'visible' });
+  const sent = read('ghl');
+  check(
+    'seminar form: switched ON → thank-you state; one GHL contact tagged beyond-chatgpt-request + org type',
+    (await page.locator('#pp-seminar-thanks').innerText()).includes('within one business day') &&
+      sent.length === 1 &&
+      sent[0].tags.join() === 'beyond-chatgpt-request,org: cooperative' &&
+      sent[0].note.includes('Branches or sites: 12'),
+    JSON.stringify(sent[0]?.tags)
+  );
+  const hp = await fetch(BASE + '/api/seminar-request', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ pp_extra_info: 'bot', fullName: 'x' }),
+  });
+  check('seminar form: honeypot answers ok but sends nothing', hp.status === 200 && read('ghl').length === 1);
+  await mode('seminar=inactive&reset=1');
+
+  await page.goto(BASE + '/ai-leap');
+  await page.locator('#pp-selfcheck button[type=submit]').click();
+  const hint = await page.locator('#pp-selfcheck-hint').isVisible();
+  for (const [i, a] of ['yes', 'yes', 'no', 'no'].entries()) await page.check(`input[name=q${i}][value=${a}]`);
+  await page.locator('#pp-selfcheck button[type=submit]').click();
+  check(
+    'AI LEAP self-check: asks for all answers; first "No" (question 3) → Automate; client-side only',
+    hint && (await page.locator('#pp-selfcheck-result [data-stage]').innerText()) === 'Automate'
+  );
+  check(
+    'journey diagrams: 1 on /ai-leap with a text equivalent; stacked on phones',
+    (await page.locator('[data-journey]').count()) === 1 &&
+      (await page.locator('[data-journey] figcaption').innerText()).includes('Start at any stage')
+  );
+  await ctx.close();
+  const m = await open({ width: 390, height: 844 });
+  await m.page.goto(BASE + '/manual-to-ai');
+  const boxes = await m.page
+    .locator('[data-journey] .jd-card')
+    .evaluateAll((els) => els.slice(0, 3).map((e) => Math.round(e.getBoundingClientRect().top)));
+  check(
+    'journey diagram: stacked vertically on a 390px phone',
+    boxes[0] < boxes[1] && boxes[1] < boxes[2],
+    boxes.join()
+  );
+  await m.ctx.close();
 }
 
 // ---------------------------------------------------------------- free ebook: real asset, inactive, honest
@@ -540,10 +670,10 @@ for (const [label, q, txt] of [
   await page.reload();
   await page.screenshot({ path: join(out, 'mobile-home-hero.png') });
   check(
-    'mobile: H1 and an "Ask a Question" CTA visible on the first screen',
+    'mobile: H1 and the Beyond ChatGPT CTA visible on the first screen',
     await page.evaluate(() => {
       const h = document.querySelector('h1').getBoundingClientRect();
-      const c = document.querySelector('header a[data-placement=header]').getBoundingClientRect();
+      const c = document.querySelector('header a.btn-bright[data-placement=header]').getBoundingClientRect();
       return h.bottom <= innerHeight && c.width > 0 && c.bottom <= innerHeight;
     })
   );
@@ -554,17 +684,18 @@ for (const [label, q, txt] of [
   );
   await page.locator('#pp-menu-toggle').click();
   check(
-    'mobile menu: opens with aria-expanded, lists v2 links + Book a call CTA',
+    'mobile menu: opens with aria-expanded, lists the program links + Beyond ChatGPT + check-up',
     (await page.locator('#pp-menu-toggle').getAttribute('aria-expanded')) === 'true' &&
-      (await page.locator('#pp-mobile-nav a', { hasText: 'Business Improvement' }).isVisible()) &&
+      (await page.locator('#pp-mobile-nav a', { hasText: 'AI LEAP' }).isVisible()) &&
+      (await page.locator('#pp-mobile-nav a[data-placement=mobile_nav][href="/beyond-chatgpt"]').count()) === 1 &&
       (await page.locator('#pp-mobile-nav a[data-placement=mobile_nav][href="/diagnostic"]').count()) === 1
   );
   check(
-    'mobile: sticky bar on phones: Message us → m.me + Book a call → /diagnostic',
+    'mobile: sticky bar on phones: Message us → m.me + Book Beyond ChatGPT → /beyond-chatgpt',
     (await page.locator('a[data-dest=messenger][data-placement=sticky_mobile]').isVisible()) &&
       (await page.locator('a[data-dest=messenger][data-placement=sticky_mobile]').getAttribute('href')) ===
         '/go/dst_messenger' &&
-      (await page.locator('a[data-placement=sticky_mobile][href="/diagnostic"]').isVisible())
+      (await page.locator('a[data-placement=sticky_mobile][href="/beyond-chatgpt"]').isVisible())
   );
   await page.screenshot({ path: join(out, 'mobile-menu-open.png') });
   await page.keyboard.press('Escape');

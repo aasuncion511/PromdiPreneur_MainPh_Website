@@ -6,6 +6,8 @@ import TrackedLink from '~/components/promdi/TrackedLink.astro';
 import { BRAND } from '~/data/brand';
 
 const metadata = {
+  // Rebuild v1 §4: legacy page. Live at its URL for existing links, unlinked, noindex, out of sitemap.xml.
+  robots: { index: false, follow: true },
   title: 'Ask Us About Your Business',
   description:
     'Tell PromdiPreneur what’s slowing your business down. Free, no obligation. Send a question, message us on Facebook, or email admin@promdipreneur.com.',

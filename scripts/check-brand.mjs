@@ -16,6 +16,8 @@ const RULES = [
     ],
   ],
   ['prices outside the Pricing section', [/₱\s?\d/, /\bPHP\s?\d/]],
+  // Rebuild v1 §9/§10 guardrails: old seminar name, promised results, "since 2017" for the consultancy.
+  ['rebuild guardrail terms', [/Executive AI Briefing/i, /\bguarantee(?!d\.)/i, /\bcertified\b/i, /since 2017/i]],
   [
     'AstroWind demo content',
     [/AstroWind/, /onwidget/i, /8D46E7/i, /Lorem ipsum/i, /pixabay/i, /Tailwind CSS template/i],
@@ -39,12 +41,16 @@ const walk = (d) =>
     return statSync(p).isDirectory() ? walk(p) : TEXT.has(extname(p)) ? [p] : [];
   });
 
+const LEGACY_RE = /^dist\/(salesassist|products|resources|contact)\//;
 let failed = false;
 for (const dir of ['dist', 'src']) {
   const files = walk(join(root, dir));
   for (const [label, res] of RULES) {
     const hits = [];
+    // Rebuild guardrails apply to the linked, built site; legacy pages (unlinked, noindex) are out of scope.
+    if (label === 'rebuild guardrail terms' && dir !== 'dist') continue;
     for (const f of files) {
+      if (label === 'rebuild guardrail terms' && LEGACY_RE.test(relative(root, f))) continue;
       if (label === 'prices outside the Pricing section' && relative(root, f) === PRICE_SOURCE) continue;
       const text = readFileSync(f, 'utf8');
       (label === 'prices outside the Pricing section' ? stripPricing(f, text) : text)
@@ -100,7 +106,8 @@ if (preview) {
   );
   failed ||= !ok;
 } else {
-  const shouldNoindex = (f) => /thank-you|404/.test(f);
+  // Rebuild v1: legacy pages and /diagnostic are noindex too.
+  const shouldNoindex = (f) => /thank-you|404|salesassist|products|resources|contact|diagnostic/.test(f);
   const bad = pages.filter((f) => noindex(f) !== shouldNoindex(f)).map((f) => relative(root, f));
   console.log(
     `${bad.length ? 'FAIL' : 'PASS'}  production: content pages indexable, thank-you/404 noindex ${bad.join(' ')}`

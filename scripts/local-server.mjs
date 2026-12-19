@@ -2,6 +2,7 @@
 //   /api/inquiry        server/inquiry-core.ts  (file storage in .local-data/, captured emails, fake CRM sync)
 //   /api/guide-request  server/guide.ts         (inactive unless GUIDE_MODE=active; GHL upsert captured to .local-data/ghl/)
 //   MAIL_MODE=capture|fail|unconfigured   GUIDE_MODE=inactive|active   (switch at runtime via /__qa/mode?mail=..&guide=..&reset=1)
+//   SEMINAR_MODE=inactive|active  (/api/seminar-request, server/seminar.ts; switch via /__qa/mode?seminar=..)
 // Usage: PORT=4321 node scripts/local-server.mjs
 import { createServer } from 'node:http';
 import { gzipSync } from 'node:zlib';
@@ -10,6 +11,7 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'no
 import { extname, join, normalize } from 'node:path';
 import { handleInquiry } from '../server/inquiry-core.ts';
 import { handleGuideRequest } from '../server/guide.ts';
+import { handleSeminarRequest } from '../server/seminar.ts';
 
 const root = new URL('..', import.meta.url).pathname;
 const dist = join(root, 'dist');
@@ -17,6 +19,7 @@ const data = join(root, '.local-data');
 const port = Number(process.env.PORT || 4321);
 let mailMode = process.env.MAIL_MODE || 'capture';
 let guideMode = process.env.GUIDE_MODE || 'inactive';
+let seminarMode = process.env.SEMINAR_MODE || 'inactive';
 for (const d of ['inquiries', 'outbox', 'ghl']) mkdirSync(join(data, d), { recursive: true });
 const hits = new Map();
 const hit = async (k) => {
@@ -48,10 +51,11 @@ createServer(async (req, res) => {
   if (url.pathname === '/__qa/mode') {
     mailMode = url.searchParams.get('mail') || mailMode;
     guideMode = url.searchParams.get('guide') || guideMode;
+    seminarMode = url.searchParams.get('seminar') || seminarMode;
     if (url.searchParams.has('reset')) hits.clear();
-    return send(res, 200, { mailMode, guideMode });
+    return send(res, 200, { mailMode, guideMode, seminarMode });
   }
-  if (url.pathname === '/api/inquiry' || url.pathname === '/api/guide-request') {
+  if (['/api/inquiry', '/api/guide-request', '/api/seminar-request'].includes(url.pathname)) {
     if (req.method !== 'POST') return send(res, 405, { ok: false, error: 'method_not_allowed' });
     let raw = '';
     for await (const c of req) raw += c;
@@ -62,6 +66,15 @@ createServer(async (req, res) => {
       return send(res, 400, { ok: false, error: 'bad_json' });
     }
     const ip = String(req.headers['x-test-ip'] || req.socket.remoteAddress || '');
+    if (url.pathname === '/api/seminar-request') {
+      const r = await handleSeminarRequest(body, ip, {
+        active: seminarMode === 'active',
+        upsert: ghlCapture,
+        rateLimit: { hit },
+        hashIp,
+      });
+      return send(res, r.status, r.body);
+    }
     if (url.pathname === '/api/guide-request') {
       const r = await handleGuideRequest(body, ip, {
         active: guideMode === 'active',

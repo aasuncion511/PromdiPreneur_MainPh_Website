@@ -4,16 +4,23 @@ import { Image } from 'astro:assets';
 import logoWhite from '~/assets/images/brand/promdipreneur-logo-white-1200.webp';
 import TrackedLink from './TrackedLink.astro';
 import { BRAND } from '~/data/brand';
+import { CHECKUP_URL, POSITIONING, SEMINAR_URL } from '~/data/offers';
 import { getPermalink } from '~/utils/permalinks';
 
 const year = new Date().getFullYear();
 const linkClass = 'pp-footer-link';
+const LINKS = [
+  { text: 'Manual → AI', href: '/manual-to-ai' },
+  { text: 'AI LEAP', href: '/ai-leap' },
+  { text: 'Beyond ChatGPT', href: SEMINAR_URL },
+  { text: 'Our Work', href: '/our-work' },
+  { text: 'About', href: '/about' },
+  { text: 'Free check-up', href: CHECKUP_URL },
+];
 ---
 
-<!-- Website v2 §4 (Allan, 2026-12-05): deep footer green #00260A. Left: full company name, slogan, admin@ only.
-     Links: SalesAssist · Growth Services · Business Improvement · All Services · Store · Portfolio · Facebook ·
-     Privacy · Terms. The white logo is the reversed version of the official logo (Allan OK 2026-11-01). -->
-<footer class="bg-[#00260a] text-[#c9dccf] text-[0.95rem]">
+<!-- Rebuild v1 §4: white logo, tagline, positioning, program links, contact. No SalesAssist or store links. -->
+<footer class="bg-[#072A20] text-[#BFD8CC] text-[0.95rem]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16 grid gap-10 md:grid-cols-12">
     <div class="md:col-span-5">
       <Image
@@ -25,27 +32,36 @@ const linkClass = 'pp-footer-link';
         loading="lazy"
       />
       <p class="mt-4 font-heading font-bold text-white">{BRAND.fullName}</p>
-      <p class="mt-1 font-heading text-sm font-bold tracking-wide text-[#5fd68f]">{BRAND.slogan}</p>
-      <p class="mt-4">
-        <TrackedLink dest="email" placement="footer" class={linkClass}
-          ><Icon name="tabler:mail" class="w-4 h-4 mr-1.5 shrink-0" />{BRAND.email}</TrackedLink
-        >
-      </p>
-    </div>
-    <div class="md:col-span-4">
-      <h2 class="pp-footer-h">Services</h2>
-      <ul>
-        <li><a href={getPermalink('/business-improvement')} class={linkClass}>Business Improvement</a></li>
-        <li><a href={getPermalink('/salesassist')} class={linkClass}>SalesAssist</a></li>
-        <li><a href={getPermalink('/products')} class={linkClass}>Digital Store</a></li>
-        <li><a href={getPermalink('/our-work')} class={linkClass}>Our Work</a></li>
-      </ul>
+      <p class="mt-1 font-heading text-sm font-bold tracking-wide text-[#6CC24A]">{BRAND.slogan}</p>
+      <p class="mt-4 max-w-md">{POSITIONING}</p>
     </div>
     <div class="md:col-span-3">
-      <h2 class="pp-footer-h">More</h2>
+      <h2 class="pp-footer-h">Explore</h2>
       <ul>
-        <li><TrackedLink dest="shop" placement="footer" class={linkClass}>Store</TrackedLink></li>
-        <li><TrackedLink dest="portfolio" placement="footer" class={linkClass}>Allan's portfolio</TrackedLink></li>
+        {
+          LINKS.map((l) => (
+            <li>
+              <a href={getPermalink(l.href)} class={linkClass}>
+                {l.text}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+    <div class="md:col-span-4">
+      <h2 class="pp-footer-h">Contact</h2>
+      <ul>
+        <li>
+          <TrackedLink dest="email" placement="footer" class={linkClass}
+            ><Icon name="tabler:mail" class="w-4 h-4 mr-1.5 shrink-0" />{BRAND.email}</TrackedLink
+          >
+        </li>
+        <li>
+          <TrackedLink dest="messenger" placement="footer" class={linkClass}
+            ><Icon name="tabler:brand-messenger" class="w-4 h-4 mr-1.5" />Messenger</TrackedLink
+          >
+        </li>
         <li>
           <TrackedLink dest="linkedin" placement="footer" class={linkClass}
             ><Icon name="tabler:brand-linkedin" class="w-4 h-4 mr-1.5" />LinkedIn</TrackedLink
@@ -56,7 +72,13 @@ const linkClass = 'pp-footer-link';
             ><Icon name="tabler:brand-facebook" class="w-4 h-4 mr-1.5" />Facebook</TrackedLink
           >
         </li>
+        <li>
+          <TrackedLink dest="portfolio" placement="footer" class={linkClass}
+            ><Icon name="tabler:briefcase" class="w-4 h-4 mr-1.5" />Allan's portfolio</TrackedLink
+          >
+        </li>
       </ul>
+      <p class="mt-3 text-sm">Cagayan de Oro, serving Mindanao and the rest of the Philippines.</p>
     </div>
   </div>
   <div
@@ -77,4 +99,7 @@ const linkClass = 'pp-footer-link';
       >
     </p>
   </div>
+  <p class="max-w-7xl mx-auto px-4 sm:px-6 pb-5 text-xs text-[#9fbcae]">
+    ChatGPT is a trademark of OpenAI. PromdiPreneur is not affiliated with OpenAI.
+  </p>
 </footer>

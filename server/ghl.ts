@@ -12,8 +12,12 @@
 
 export type GhlContact = {
   firstName: string;
+  lastName?: string;
   email: string;
+  phone?: string;
   companyName?: string;
+  /** Free-text note added to the contact after the upsert (seminar requests: every form answer, for the team). */
+  note?: string;
   tags: string[];
   source: string;
   /** Logical fields; sent only if mapped in GHL_CUSTOM_FIELDS. */
@@ -49,7 +53,9 @@ export function buildUpsertBody(c: GhlContact, cfg: GhlConfig) {
   return {
     locationId: cfg.locationId,
     firstName: c.firstName,
+    ...(c.lastName ? { lastName: c.lastName } : {}),
     email: c.email,
+    ...(c.phone ? { phone: c.phone } : {}),
     ...(c.companyName ? { companyName: c.companyName } : {}),
     tags: c.tags,
     source: c.source,
@@ -128,5 +134,25 @@ export async function upsertGhlContact(
   });
   if (!res.ok) throw new Error(`GHL ${res.status}: ${(await res.text()).slice(0, 200)}`);
   const data = (await res.json().catch(() => ({}))) as { contact?: { id?: string } };
-  return data.contact?.id ?? 'unknown';
+  const id = data.contact?.id ?? 'unknown';
+  if (c.note && id !== 'unknown') {
+    // Best effort: the contact and its tags are already saved (the follow-up workflow runs on the tag).
+    try {
+      const n = await fetchImpl(`https://services.leadconnectorhq.com/contacts/${encodeURIComponent(id)}/notes`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${cfg.token}`,
+          Version: '2021-07-28',
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({ body: c.note }),
+        signal: AbortSignal.timeout(8000),
+      });
+      if (!n.ok) console.warn(`GHL note ${n.status}`);
+    } catch (err) {
+      console.warn('GHL note failed', err);
+    }
+  }
+  return id;
 }

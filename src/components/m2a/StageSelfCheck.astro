@@ -1,0 +1,71 @@
+---
+/** "Which stage are you at?" (Rebuild v1 §5.4). Client-side only: nothing is stored or sent, except one
+ * consent-gated analytics event with the suggested stage. The first "No" is the starting stage. */
+import { SELF_CHECK, SEMINAR_URL, CTA_M2A } from '~/data/offers';
+---
+
+<form id="pp-selfcheck" class="rounded-2xl bg-white border border-[#dfe3dc] p-5 md:p-8" novalidate>
+  <ol class="grid gap-5 m-0 p-0 list-none">
+    {
+      SELF_CHECK.map((q, i) => (
+        <li>
+          <fieldset class="m-0 p-0 border-0">
+            <legend class="font-semibold text-[#0B3D2E]">
+              <span class="font-heading text-[#8B5E34] mr-1">{i + 1}.</span>
+              {q.q}
+            </legend>
+            <div class="mt-2 flex gap-3">
+              {['Yes', 'No'].map((a) => (
+                <label class="inline-flex items-center gap-2 min-h-[44px] rounded-full border border-[#cdd4cb] px-4 cursor-pointer has-[:checked]:border-[#0B3D2E] has-[:checked]:bg-[#eaf3e4]">
+                  <input type="radio" name={`q${i}`} value={a.toLowerCase()} class="w-5 h-5 accent-[#0B3D2E]" />
+                  {a}
+                </label>
+              ))}
+            </div>
+          </fieldset>
+        </li>
+      ))
+    }
+  </ol>
+  <button type="submit" class="btn-primary mt-6">Show my starting stage</button>
+  <p id="pp-selfcheck-hint" class="hidden mt-3 text-sm font-medium text-[#8a2a1d]" role="alert">
+    Please answer all four questions.
+  </p>
+  <div id="pp-selfcheck-result" role="status" aria-live="polite" class="mt-5" tabindex="-1">
+    <div class="hidden rounded-xl bg-[#0B3D2E] text-[#BFD8CC] p-5 md:p-6" data-result>
+      <p class="text-lg">
+        Your best starting point is <strong class="text-[#6CC24A]" data-stage></strong>. Let’s confirm it at a free
+        Beyond ChatGPT seminar.
+      </p>
+      <a
+        href={SEMINAR_URL}
+        data-event="cta_beyond_chatgpt_click"
+        data-placement="leap_selfcheck"
+        class="btn-bright mt-4">{CTA_M2A.long}</a
+      >
+    </div>
+  </div>
+</form>
+
+<script>
+  import { SELF_CHECK } from '~/data/offers';
+  const form = document.getElementById('pp-selfcheck') as HTMLFormElement | null;
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const answers = SELF_CHECK.map((_, i) => (form.elements.namedItem(`q${i}`) as RadioNodeList).value);
+    const hint = document.getElementById('pp-selfcheck-hint')!;
+    if (answers.some((a) => !a)) {
+      hint.classList.remove('hidden');
+      return;
+    }
+    hint.classList.add('hidden');
+    const firstNo = answers.indexOf('no');
+    // All "Yes": already at Partner level, so the next step is to grow it there.
+    const stage = SELF_CHECK[firstNo === -1 ? SELF_CHECK.length - 1 : firstNo].stage;
+    const box = document.getElementById('pp-selfcheck-result')!;
+    box.querySelector('[data-stage]')!.textContent = stage;
+    box.querySelector('[data-result]')!.classList.remove('hidden');
+    box.focus();
+    window.ppTrack?.('stage_selfcheck_complete', { suggested_stage: stage, placement: 'ai_leap' });
+  });
+</script>

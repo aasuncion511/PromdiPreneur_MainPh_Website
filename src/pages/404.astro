@@ -1,6 +1,6 @@
 ---
 import Layout from '~/layouts/PageLayout.astro';
-import { BOOKING_URL, CTA, CTA_V2 } from '~/data/brand';
+import { CHECKUP_URL, CTA_M2A, SEMINAR_URL } from '~/data/offers';
 import { getPermalink } from '~/utils/permalinks';
 const metadata = { title: 'Page not found', robots: { index: false, follow: false } };
 ---
@@ -12,8 +12,8 @@ const metadata = { title: 'Page not found', robots: { index: false, follow: fals
     <p class="mt-4 text-lg text-muted">It may have moved. Try one of these instead.</p>
     <div class="mt-8 flex flex-wrap gap-3 justify-center">
       <a href={getPermalink('/')} class="btn-primary">Homepage</a>
-      <a href={getPermalink('/products')} class="btn">{CTA.store}</a>
-      <a href={BOOKING_URL} data-event="book_call_click" data-placement="404" class="btn">{CTA_V2.bookLong}</a>
+      <a href={SEMINAR_URL} data-event="cta_beyond_chatgpt_click" data-placement="404" class="btn">{CTA_M2A.short}</a>
+      <a href={CHECKUP_URL} data-event="checkup_click" data-placement="404" class="btn">{CTA_M2A.checkup}</a>
     </div>
   </section>
 </Layout>

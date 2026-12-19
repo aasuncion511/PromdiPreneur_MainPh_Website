@@ -7,6 +7,8 @@ import { EBOOK } from '~/data/brand';
 import { getPermalink } from '~/utils/permalinks';
 
 const metadata = {
+  // Rebuild v1 §4: legacy page. Live at its URL for existing links, unlinked, noindex, out of sitemap.xml.
+  robots: { index: false, follow: true },
   title: 'Free Resources for Filipino Business Owners',
   description: 'Practical guides from PromdiPreneur, including the free ebook The Business Opening Checklist PH.',
 };

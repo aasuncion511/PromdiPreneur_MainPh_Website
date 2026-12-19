@@ -1,0 +1,175 @@
+---
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/PageLayout.astro';
+import JourneyDiagram from '~/components/m2a/JourneyDiagram.astro';
+import SeminarRequestForm from '~/components/m2a/SeminarRequestForm.astro';
+import {
+  ISO_FOUNDATION,
+  LEAP_BAR,
+  LEAP_RESULT,
+  LEAP_STAGES,
+  LEAP_START,
+  M2A_RESULT,
+  M2A_START,
+  M2A_STEPS,
+  SEMINAR_AGENDA,
+  SEMINAR_SEES,
+} from '~/data/offers';
+
+// Rebuild v1 §5.2: the most important page. "Beyond ChatGPT" replaces the old seminar name everywhere.
+const metadata = {
+  title: 'Beyond ChatGPT | Free Executive AI Seminar for Cooperatives and Corporations',
+  ignoreTitleTemplate: true,
+  description:
+    'A free 60–90 minute seminar for your board and leadership team: AI in plain language, a live demo, where AI pays off, and how to use it safely.',
+  openGraph: { images: [{ url: '~/assets/images/og/beyond-chatgpt.png', width: 1200, height: 630 }] },
+};
+const services = [
+  {
+    name: 'Beyond ChatGPT',
+    description:
+      'A complimentary 60–90 minute executive AI seminar for the board and leadership team of cooperatives and corporations.',
+    url: '/beyond-chatgpt',
+  },
+];
+const DETAILS = [
+  'For cooperatives and corporations',
+  '60–90 minutes',
+  'On-site or online for your board',
+  'Free for qualified organizations',
+];
+const total = SEMINAR_AGENDA.reduce((n, a) => n + a.min, 0);
+const wrap = 'max-w-7xl mx-auto px-4 sm:px-6';
+const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
+---
+
+<Layout metadata={metadata} services={services}>
+  <section class="bg-[#0B3D2E] text-[#BFD8CC]" aria-labelledby="bc-title">
+    <div class={`${wrap} py-14 md:py-24`}>
+      <p class="pp-eyebrow-dark">Complimentary executive seminar</p>
+      <h1 id="bc-title" class="!text-white text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight">
+        Beyond ChatGPT
+      </h1>
+      <p class="mt-6 text-xl md:text-2xl leading-relaxed text-[#e4efe9] max-w-2xl">
+        What AI can really do for your organization, and how to get it right the first time.
+      </p>
+      <ul class="mt-7 flex flex-wrap gap-2 m-0 p-0 list-none">
+        {
+          DETAILS.map((d) => (
+            <li class="rounded-full bg-white/10 border border-white/15 px-3.5 py-1.5 font-heading text-sm font-semibold text-white">
+              {d}
+            </li>
+          ))
+        }
+      </ul>
+      <a
+        href="#request"
+        data-event="cta_beyond_chatgpt_click"
+        data-placement="seminar_hero"
+        class="btn-bright mt-9 text-lg !px-7">Request your free seminar</a
+      >
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24" aria-labelledby="see-title">
+    <div class={wrap}>
+      <p class="pp-eyebrow">What your leaders will see</p>
+      <h2 id="see-title" class={h2}>A practical preview, in plain language</h2>
+      <ul class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 m-0 p-0 list-none">
+        {
+          SEMINAR_SEES.map((s, i) => (
+            <li class="rounded-2xl bg-white border border-[#dfe3dc] border-t-[5px] border-t-[#6CC24A] p-6">
+              <Icon name={s.icon} class="w-8 h-8 text-[#0B3D2E]" aria-hidden="true" />
+              <p class="mt-3 font-heading text-[13px] font-bold text-[#8B5E34]">{i + 1}</p>
+              <h3 class="text-xl font-extrabold">{s.title}</h3>
+              <p class="mt-2">{s.line}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-24 border-y border-[#e7eae4]" aria-labelledby="agenda-title">
+    <div class={`${wrap} grid lg:grid-cols-[.8fr_1.2fr] gap-10 lg:gap-16`}>
+      <div>
+        <p class="pp-eyebrow">Agenda</p>
+        <h2 id="agenda-title" class={h2}>{total} minutes, start to finish</h2>
+        <p class="mt-4 text-lg">We shorten it to 60 minutes when your board’s schedule is tight.</p>
+        <h3 class="mt-10 text-2xl font-extrabold">Who it’s for</h3>
+        <p class="mt-3 text-lg">
+          Boards, CEOs, general managers and department heads of cooperatives, manufacturers, distributors and
+          multi-site service companies.
+        </p>
+      </div>
+      <ol class="relative m-0 p-0 list-none border-l-[3px] border-[#6CC24A] ml-2">
+        {
+          SEMINAR_AGENDA.map((a, i) => (
+            <li class="relative pl-7 pb-6 last:pb-0">
+              <span
+                class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-[#0B3D2E] border-4 border-white"
+                aria-hidden="true"
+              />
+              <p class="flex flex-wrap items-baseline gap-x-3">
+                <span class="font-heading text-lg font-extrabold text-[#0B3D2E]">
+                  {i + 1}. {a.title}
+                </span>
+                <span class="font-heading text-sm font-bold text-[#8B5E34]">{a.min} min</span>
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="py-16 md:py-24" aria-labelledby="after-title">
+    <div class={wrap}>
+      <p class="pp-eyebrow">What happens after</p>
+      <h2 id="after-title" class={`${h2} max-w-3xl`}>Most organizations leave with a clear first step</h2>
+      <p class="mt-4 text-lg max-w-3xl">
+        If you want help, we’ll show you two ways forward: the full Manual → AI program, or AI LEAP, one stage at a
+        time. No obligation.
+      </p>
+      <h3 class="mt-10 text-xl font-extrabold">Full program: Manual → AI</h3>
+      <JourneyDiagram
+        class="mt-4"
+        title="Manual → AI journey"
+        start={M2A_START}
+        steps={M2A_STEPS}
+        result={M2A_RESULT}
+        bar={ISO_FOUNDATION}
+        captions={false}
+        compact
+      />
+      <h3 class="mt-10 text-xl font-extrabold">AI only: AI LEAP</h3>
+      <JourneyDiagram
+        class="mt-4"
+        title="AI LEAP journey"
+        start={LEAP_START}
+        steps={LEAP_STAGES}
+        result={LEAP_RESULT}
+        bar={LEAP_BAR}
+        captions={false}
+        compact
+      />
+    </div>
+  </section>
+
+  <section id="request" class="bg-white py-16 md:py-24 border-t border-[#e7eae4]" aria-labelledby="request-title">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6">
+      <p class="pp-eyebrow">Request form</p>
+      <h2 id="request-title" class={h2}>Request your free seminar</h2>
+      <p class="mt-4 text-lg">
+        Tell us about your organization. We confirm the date and format by email, usually within one business day.
+      </p>
+      <div class="mt-8">
+        <SeminarRequestForm />
+      </div>
+      <p class="mt-8 text-sm text-muted">
+        Free for qualified organizations, subject to schedule. This is a practical preview, not an audit or a commitment
+        to buy.
+      </p>
+    </div>
+  </section>
+</Layout>
