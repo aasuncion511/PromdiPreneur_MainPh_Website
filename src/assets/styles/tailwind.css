@@ -110,6 +110,13 @@ h3 {
   outline-offset: 2px;
   box-shadow: 0 0 0 5px #072a20;
 }
+/* Links and buttons: keep the dark inner ring even where a utility (focus:ring-0 on .btn) resets box-shadow,
+   so the ring reads on cream and white grounds too, not only on dark sections. */
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  box-shadow: 0 0 0 5px #072a20 !important;
+}
 @layer components {
   .btn {
     @apply min-h-[48px] font-heading font-semibold border-[#0B3D2E]/30 text-primary focus:ring-0;

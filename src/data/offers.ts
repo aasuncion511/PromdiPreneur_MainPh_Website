@@ -57,7 +57,7 @@ export const M2A_STEPS: JourneyStep[] = [
     key: '2',
     title: 'Fix',
     line: 'Make the work simple and the same everywhere.',
-    get: 'Cleaned-up processes, SOPs your people actually follow, and a clear owner for each task.',
+    get: 'Cleaned-up processes, SOPs your people follow, and a clear owner for each task.',
   },
   {
     key: '3',
