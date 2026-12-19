@@ -87,7 +87,7 @@ const isActive = (href?: string) =>
       href={headerData.cta.href}
       data-event="cta_beyond_chatgpt_click"
       data-placement="header"
-      class="btn-bright ml-auto sm:ml-1 !py-2.5 !px-3.5 sm:!px-5 text-[0.8rem] sm:text-sm whitespace-nowrap"
+      class="btn-bright hidden sm:inline-flex sm:ml-1 !py-2.5 !px-3.5 sm:!px-5 text-[0.8rem] sm:text-sm whitespace-nowrap"
     >
       <span class="sm:hidden">{headerData.cta.short}</span><span class="hidden sm:inline">{headerData.cta.text}</span>
     </a>
@@ -95,7 +95,7 @@ const isActive = (href?: string) =>
     <button
       type="button"
       id="pp-menu-toggle"
-      class="xl:hidden inline-grid place-items-center w-12 h-12 rounded-xl border border-black/10 bg-white text-primary"
+      class="xl:hidden inline-grid place-items-center w-12 h-12 ml-auto sm:ml-0 rounded-xl border border-black/10 bg-white text-primary"
       aria-expanded="false"
       aria-controls="pp-mobile-nav"
     >

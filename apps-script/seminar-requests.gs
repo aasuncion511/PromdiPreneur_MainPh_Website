@@ -66,6 +66,12 @@ function doPost(e) {
     } catch (mailErr) {
       console.error('Alert email failed: ' + mailErr);
     }
+    // Acknowledgement to the person who asked (Allan, 2026-12-19). Same rule: a failed email never fails the request.
+    try {
+      ack_(row);
+    } catch (ackErr) {
+      console.error('Acknowledgement email failed: ' + ackErr);
+    }
     return reply_({ ok: true });
   } catch (err) {
     console.error(err);
@@ -105,6 +111,38 @@ function alert_(row, to) {
     body: text,
     replyTo: String(row.email || to),
     name: 'PromdiPreneur website',
+  });
+}
+
+function ack_(row) {
+  var to = String(row.email || '').trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(to)) return;
+  var first =
+    clip_(
+      String(row.fullName || '')
+        .trim()
+        .split(/\s+/)[0],
+      40
+    ) || 'there';
+  var org = clip_(row.organization, 80);
+  var body =
+    'Hi ' +
+    first +
+    ',\n\n' +
+    'Thank you for requesting a Beyond ChatGPT seminar' +
+    (org ? ' for ' + org : '') +
+    '. ' +
+    'We\u2019ll confirm the date and format within one business day.\n\n' +
+    'If you need to reach us sooner, reply to this email or message us at m.me/Promdipreneur.\n\n' +
+    'Allan Asuncion\n' +
+    'PromdiPreneur Business & AI Solutions\n' +
+    'promdipreneur.com';
+  MailApp.sendEmail({
+    to: to,
+    subject: 'We received your Beyond ChatGPT request',
+    body: body,
+    replyTo: 'admin@promdipreneur.com',
+    name: 'Allan | PromdiPreneur',
   });
 }
 

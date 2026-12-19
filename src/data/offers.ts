@@ -223,10 +223,12 @@ export const FOUNDER = {
   role: 'Founder, Business & AI Solutions Implementer',
   years: '20+ years in corporate and business operations',
   // Sources: AUNLP certificate (Feb 2018) and Allan's Executive Case Studies (Dec 2026).
+  // Copy rewrite (Allan, 2026-12-19): lead with operations proof. NLP credential moves to /about.
   proof: [
-    'Certified NLP Practitioner (American Union of NLP)',
+    'Built 5LINX’s first Asian operation from scratch',
+    'Designed and ran digital check-in for the 35th Mindanao Business Conference',
+    '20+ years running operations, distribution and service businesses',
     'Facilitated sessions for Royal Caribbean crew and power-plant engineers',
-    'Built Philippine operations from scratch for US companies',
   ],
   quote:
     'I don’t sell software. I fix how organizations work, using systems I run in my own businesses, and then I add the AI.',

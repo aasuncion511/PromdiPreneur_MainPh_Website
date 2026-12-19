@@ -20,7 +20,7 @@ export interface Props {
 const { title, start, steps, result, bar, captions = true, compact = false, class: className = '' } = Astro.props;
 const summary = `${title}: ${start.label}, ${start.title}. Then ${steps
   .map((s) => `${s.key} ${s.title}`)
-  .join(', ')}. ${result.label}: ${result.title}. ${bar}.`;
+  .join(', ')}. ${result.label}: ${result.title}. ${bar.replace(/\.$/, '')}.`;
 const arrow = 'jd-arrow shrink-0 self-center text-[#8B5E34]';
 ---
 

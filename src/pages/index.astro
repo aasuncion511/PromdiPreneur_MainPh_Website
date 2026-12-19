@@ -1,7 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
-import TwoWaysCompare from '~/components/m2a/TwoWaysCompare.astro';
 import ProofCard from '~/components/m2a/ProofCard.astro';
 import FounderBlock from '~/components/m2a/FounderBlock.astro';
 import CtaBand from '~/components/m2a/CtaBand.astro';
@@ -13,10 +12,9 @@ import freshCrew from '~/assets/images/hub/fresh-start-steam-clean.webp';
 import {
   CHECKUP_URL,
   CTA_M2A,
-  ISO_FOUNDATION,
+  FIX_FIRST_RULE,
   M2A_STEPS,
   PAIN_SIGNS,
-  POSITIONING,
   PROBLEM_CARDS,
   SEMINAR_SEES,
   SEMINAR_URL,
@@ -52,12 +50,17 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
   <section class="bg-[#0B3D2E] text-[#BFD8CC] overflow-hidden" aria-labelledby="hero-title">
     <div class={`${wrap} py-14 md:py-24 grid lg:grid-cols-[1.05fr_.95fr] gap-12 items-center`}>
       <div>
-        <h1 id="hero-title" class="!text-white text-5xl sm:text-6xl md:text-7xl font-extrabold tracking-tight">
-          Manual <span class="text-[#6CC24A]" aria-hidden="true">→</span><span class="sr-only">to</span> AI
+        <p class="font-heading text-sm font-bold uppercase tracking-[0.14em] text-[#E2C29B]">
+          Manual <span aria-hidden="true">→</span><span class="sr-only">to</span> AI · For cooperatives and corporations
+        </p>
+        <h1
+          id="hero-title"
+          class="mt-4 !text-white text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.08]"
+        >
+          Every branch runs the same way. <span class="text-[#6CC24A]">Then AI makes it faster.</span>
         </h1>
-        <p class="mt-6 text-xl md:text-[1.4rem] leading-relaxed text-[#e4efe9] max-w-xl">{POSITIONING}</p>
-        <p class="mt-4 font-heading text-sm font-bold tracking-wide text-[#E2C29B]">
-          For cooperatives and corporations · Built on ISO 9001
+        <p class="mt-6 text-xl md:text-[1.4rem] leading-relaxed text-[#e4efe9] max-w-xl">
+          We fix how your organization works first, then add AI that pays off. Built on ISO 9001.
         </p>
         <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-3 sm:gap-5">
           <a
@@ -72,9 +75,12 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
             data-event="checkup_click"
             data-placement="home_hero"
             class="inline-flex items-center min-h-[48px] font-heading font-semibold text-white underline underline-offset-4 decoration-[#6CC24A]"
-            >Or book a free 30-minute check-up</a
+            >Or talk to us first: free 30-minute check-up</a
           >
         </div>
+        <p class="mt-4 text-[15px] text-[#BFD8CC]">
+          For boards and leadership teams. 60–90 minutes, on-site or online.
+        </p>
       </div>
       <!-- Hero visual: real photo of Allan at the 35th MinBizCon help desk (Allan's Drive, 2026-12-19). -->
       <figure class="relative m-0">
@@ -88,7 +94,7 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
           class="w-full h-auto rounded-3xl shadow-2xl ring-1 ring-white/10 object-cover aspect-[3/2]"
         />
         <figcaption
-          class="absolute -bottom-5 left-4 right-4 sm:left-auto sm:right-6 sm:max-w-xs rounded-2xl bg-white px-4 py-3 shadow-xl"
+          class="hidden sm:block absolute -bottom-5 sm:left-auto sm:right-6 sm:max-w-xs rounded-2xl bg-white px-4 py-3 shadow-xl"
         >
           <span class="block font-heading text-[11px] font-bold uppercase tracking-[0.14em] text-[#8B5E34]"
             >The journey</span
@@ -141,37 +147,49 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
     </div>
   </section>
 
-  <!-- 4. Two ways to work with us -->
-  <section class="py-16 md:py-24" aria-labelledby="ways-title">
+  <!-- 4. How we work: one program, four steps (copy rewrite, Allan 2026-12-19). AI LEAP is the training track inside it. -->
+  <section class="py-16 md:py-24" aria-labelledby="journey-title">
     <div class={wrap}>
-      <h2 id="ways-title" class={`${h2} mb-10`}>Two ways to work with us</h2>
-      <TwoWaysCompare placement="home_ways" />
-    </div>
-  </section>
-
-  <!-- 5. The journey -->
-  <section class="bg-white py-16 md:py-24 border-y border-[#e7eae4]" aria-labelledby="journey-title">
-    <div class={wrap}>
-      <h2 id="journey-title" class={`${h2} max-w-3xl`}>Four steps from manual work to AI-powered operations</h2>
-      <!-- Compact stepper (Impeccable review, 2026-12-19): the full journey diagram lives on /manual-to-ai only. -->
-      <ol class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8 m-0 p-0 list-none">
+      <h2 id="journey-title" class={`${h2} max-w-3xl`}>One program. Four steps.</h2>
+      <p class="mt-4 text-lg max-w-3xl">
+        Manual <span aria-hidden="true">→</span><span class="sr-only">to</span> AI takes your organization from manual work
+        to AI-powered operations, one step at a time. You choose how far to go.
+      </p>
+      <ol class="mt-10 grid grid-cols-2 lg:grid-cols-4 gap-x-5 sm:gap-x-8 gap-y-8 m-0 p-0 list-none">
         {
           M2A_STEPS.map((s, i) => (
             <li class="relative">
               <div class="flex items-center gap-3" aria-hidden="true">
-                <span class="font-heading text-5xl font-extrabold leading-none text-[#3d8a2a]">{s.key}</span>
+                <span class="font-heading text-4xl md:text-5xl font-extrabold leading-none text-[#3d8a2a]">
+                  {s.key}
+                </span>
                 {i < M2A_STEPS.length - 1 && <span class="hidden lg:block h-0.5 flex-1 bg-[#dfe3dc]" />}
               </div>
-              <h3 class="mt-3 text-2xl font-extrabold">{s.title}</h3>
-              <p class="mt-1 text-lg">{s.line}</p>
+              <h3 class="mt-3 text-xl md:text-2xl font-extrabold">{s.title}</h3>
+              <p class="mt-1 text-base md:text-lg">{s.line}</p>
+              <p class="mt-2 text-[15px] text-[#3E4A44]">
+                <span class="font-semibold text-[#0B3D2E]">You get:</span> {s.get}
+              </p>
             </li>
           ))
         }
       </ol>
-      <p class="mt-8 text-[15px] font-semibold text-[#0B3D2E]">{ISO_FOUNDATION}</p>
-      <a href="/manual-to-ai" data-event="program_click" data-placement="home_journey" class="pp-text-link mt-6"
-        >See what each step delivers →</a
+      <p class="mt-10 text-lg font-semibold text-[#0B3D2E] max-w-3xl">
+        AI LEAP training runs inside Plan and Automate, so your people can actually use what we build. Built on ISO
+        9001, so the fixes stay fixed.
+      </p>
+      <a href="/manual-to-ai" data-event="program_click" data-placement="home_journey" class="btn-primary mt-6 !px-7"
+        >See the full program →</a
       >
+      <p class="mt-8 rounded-2xl border border-dashed border-[#c9b48f] bg-[#f7f2ea] p-4 md:p-5 text-[15.5px] max-w-3xl">
+        <strong class="text-[#0B3D2E]">Processes already in good shape?</strong> Start with
+        <a
+          href="/ai-leap"
+          data-event="leap_click"
+          data-placement="home_journey"
+          class="underline font-semibold text-[#0B3D2E]">AI LEAP</a
+        >. Same rule applies: {FIX_FIRST_RULE.charAt(0).toLowerCase() + FIX_FIRST_RULE.slice(1)}
+      </p>
     </div>
   </section>
 
@@ -185,6 +203,16 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
             A free 60–90 minute seminar for your board and leadership team. See what AI can really do for your
             organization, live, and where your processes stand today.
           </p>
+          <p class="mt-3 text-[15px] text-[#3E4A44]">
+            For cooperatives, manufacturers, distributors and multi-site service companies. Free for qualified
+            organizations.
+          </p>
+          <h3 class="mt-6 font-heading text-base font-extrabold text-[#0B3D2E]">What happens next</h3>
+          <ol class="mt-2 m-0 pl-5 list-decimal space-y-1 text-[15.5px]">
+            <li>Request a date. It takes 2 minutes.</li>
+            <li>We confirm the date and format within one business day.</li>
+            <li>We run the seminar on-site or online for your board.</li>
+          </ol>
           <a
             href={SEMINAR_URL}
             data-event="cta_beyond_chatgpt_click"
@@ -215,14 +243,14 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
         <ProofCard
           title="35th Mindanao Business Conference"
           badge="Official Digital Check-In Partner"
-          body="Spotted the risk in a manual registration plan, then designed and ran QR registration, daily check-in scans, and attendance and payment reconciliation for 800–900 expected participants."
+          body="Spotted the risk in a manual registration plan, then designed and ran QR registration, daily check-in scans, and attendance and payment reconciliation for 867 participants."
           img={{ src: minbizDesk, alt: 'QR registration desk at the 35th Mindanao Business Conference' }}
           placement="home_proof"
         />
         <ProofCard
           title="Socri Private Resort"
           badge="Client · Live"
-          body="Website, availability calendar and booking requests."
+          body="Website, availability calendar and booking requests. Booking requests now arrive with dates and guest count, ready to confirm."
           img={{ src: socriSite, alt: 'The live Socri Private Resort website' }}
           link={{ dest: 'socri', text: 'socriresort.com' }}
           placement="home_proof"
@@ -230,16 +258,13 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
         <ProofCard
           title="Fresh Start Cleaning Services"
           badge="Our own company · Live"
-          body="Inquiries, quotes, crews and follow-up on one system."
+          body="Inquiries, quotes, crews and follow-up on one system. Every inquiry gets a reply and a follow-up, tracked in one pipeline."
           img={{ src: freshCrew, alt: 'Fresh Start technician steam-cleaning a sofa' }}
+          link={{ dest: 'freshStartSite', text: 'freshstartclean.shop' }}
           placement="home_proof"
         />
       </div>
-      <p class="mt-8 text-lg">
-        <strong class="text-[#0B3D2E]">Founder track record:</strong> built Philippine operations from scratch for US companies
-        (5LINX, Javita, BEPIC).
-      </p>
-      <a href="/our-work" class="pp-text-link mt-2">See all our work →</a>
+      <a href="/our-work" class="pp-text-link mt-8">See all our work →</a>
     </div>
   </section>
 

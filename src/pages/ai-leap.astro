@@ -4,7 +4,6 @@ import Layout from '~/layouts/PageLayout.astro';
 import JourneyDiagram from '~/components/m2a/JourneyDiagram.astro';
 import StepCards from '~/components/m2a/StepCards.astro';
 import StageSelfCheck from '~/components/m2a/StageSelfCheck.astro';
-import TwoWaysCompare from '~/components/m2a/TwoWaysCompare.astro';
 import CtaBand from '~/components/m2a/CtaBand.astro';
 import { Image } from 'astro:assets';
 import leapPhoto from '~/assets/images/rebuild/allan-facilitating-session.jpg';
@@ -53,7 +52,8 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
           AI LEAP
         </h1>
         <p class="mt-6 text-xl md:text-2xl text-[#e4efe9] max-w-2xl">
-          Our AI-only program: four stages to put AI to work across your organization, safely and step by step.
+          Our AI training and adoption track. It runs inside Manual → AI, or on its own when your processes are already
+          in good shape.
         </p>
         <p class="mt-5 font-heading text-2xl md:text-3xl font-extrabold text-[#6CC24A]">
           Learn → Equip → Automate → Partner
@@ -110,7 +110,11 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
     <div class={wrap}>
       <h2 id="stages-title" class={`${h2} mb-10`}>What each stage delivers</h2>
       <StepCards steps={LEAP_STAGES} variant="leap" />
-      <p class="mt-6 text-[15px] text-muted">Price: {NO_PRICE}, per stage.</p>
+      <p class="mt-6 text-[15.5px]">
+        The Beyond ChatGPT seminar is free. The rest of Learn (AI basics for staff and your AI use policy) is a fixed,
+        paid package.
+      </p>
+      <p class="mt-2 text-[15px] text-muted">Price: {NO_PRICE}, per stage.</p>
     </div>
   </section>
 
@@ -124,10 +128,14 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
     </div>
   </section>
 
-  <section class="bg-white py-16 md:py-24 border-y border-[#e7eae4]" aria-labelledby="ways-title">
+  <section class="bg-white py-10 border-y border-[#e7eae4]" aria-label="Full program">
     <div class={wrap}>
-      <h2 id="ways-title" class={`${h2} mb-10`}>Two ways to work with us</h2>
-      <TwoWaysCompare placement="leap_ways" current="leap" />
+      <p class="text-lg">
+        <strong class="text-[#0B3D2E]">Want the full program, from SOPs to systems to AI?</strong>
+        <a href="/manual-to-ai" data-event="program_click" data-placement="leap_full" class="pp-text-link ml-1"
+          >See Manual <span aria-hidden="true">→</span><span class="sr-only">to</span> AI</a
+        >
+      </p>
     </div>
   </section>
 
