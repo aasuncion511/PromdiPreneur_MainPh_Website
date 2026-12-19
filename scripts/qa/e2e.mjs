@@ -187,9 +187,9 @@ const consent = (page, v) => page.evaluate((v) => localStorage.setItem('pp-analy
       (await page.locator('#pp-ebook-popup, [data-ebook-popup]').count()) === 0
   );
   check(
-    'home: journey diagram (HTML, with a text equivalent), two ways, 3 proof cards, final CTA',
-    (await page.locator('[data-journey]').count()) === 1 &&
-      (await page.locator('[data-journey] figcaption').innerText()).includes('Review') &&
+    'home: compact 4-step stepper (full diagram only on /manual-to-ai), two ways, 3 proof cards, final CTA',
+    (await page.locator('[data-journey]').count()) === 0 &&
+      (await page.locator('#journey-title ~ ol > li h3').allInnerTexts()).join(' ') === 'Review Fix Plan Automate' &&
       (await page.locator('a[data-placement=home_ways]').count()) === 2 &&
       (await page.locator('#proof-title + div > article').count()) === 3 &&
       (await page.locator('a[data-placement=home_final][href="/beyond-chatgpt"]').count()) === 1

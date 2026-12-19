@@ -1,7 +1,6 @@
 ---
 import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
-import JourneyDiagram from '~/components/m2a/JourneyDiagram.astro';
 import TwoWaysCompare from '~/components/m2a/TwoWaysCompare.astro';
 import ProofCard from '~/components/m2a/ProofCard.astro';
 import FounderBlock from '~/components/m2a/FounderBlock.astro';
@@ -15,8 +14,6 @@ import {
   CHECKUP_URL,
   CTA_M2A,
   ISO_FOUNDATION,
-  M2A_RESULT,
-  M2A_START,
   M2A_STEPS,
   PAIN_SIGNS,
   POSITIONING,
@@ -156,14 +153,22 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
   <section class="bg-white py-16 md:py-24 border-y border-[#e7eae4]" aria-labelledby="journey-title">
     <div class={wrap}>
       <h2 id="journey-title" class={`${h2} max-w-3xl`}>Four steps from manual work to AI-powered operations</h2>
-      <JourneyDiagram
-        class="mt-10"
-        title="Manual → AI journey"
-        start={M2A_START}
-        steps={M2A_STEPS}
-        result={M2A_RESULT}
-        bar={ISO_FOUNDATION}
-      />
+      <!-- Compact stepper (Impeccable review, 2026-12-19): the full journey diagram lives on /manual-to-ai only. -->
+      <ol class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-8 m-0 p-0 list-none">
+        {
+          M2A_STEPS.map((s, i) => (
+            <li class="relative">
+              <div class="flex items-center gap-3" aria-hidden="true">
+                <span class="font-heading text-5xl font-extrabold leading-none text-[#3d8a2a]">{s.key}</span>
+                {i < M2A_STEPS.length - 1 && <span class="hidden lg:block h-0.5 flex-1 bg-[#dfe3dc]" />}
+              </div>
+              <h3 class="mt-3 text-2xl font-extrabold">{s.title}</h3>
+              <p class="mt-1 text-lg">{s.line}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="mt-8 text-[15px] font-semibold text-[#0B3D2E]">{ISO_FOUNDATION}</p>
       <a href="/manual-to-ai" data-event="program_click" data-placement="home_journey" class="pp-text-link mt-6"
         >See what each step delivers →</a
       >
