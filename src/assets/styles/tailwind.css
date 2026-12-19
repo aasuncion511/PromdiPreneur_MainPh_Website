@@ -153,7 +153,7 @@ summary:focus-visible {
     @apply inline-flex items-center gap-1.5 min-h-[44px] font-heading font-semibold text-[#0B3D2E] hover:underline underline-offset-4;
   }
   .pp-footer-h {
-    @apply font-heading text-xs font-bold uppercase tracking-[0.12em] text-[#6CC24A] mb-2;
+    @apply font-heading text-[15px] font-bold text-white mb-2;
   }
   .pp-footer-link {
     @apply inline-flex items-center min-h-[44px] text-[#BFD8CC] hover:text-white hover:underline underline-offset-4;

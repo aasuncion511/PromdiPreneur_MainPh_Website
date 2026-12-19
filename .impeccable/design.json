@@ -1,0 +1,524 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-19T12:19:02+00:00",
+  "title": "Design System: PromdiPreneur Business & AI Solutions",
+  "extensions": {
+    "colorMeta": {
+      "forest": {
+        "role": "primary",
+        "displayName": "Forest",
+        "canonical": "#0B3D2E",
+        "tonalRamp": [
+          "#18352C",
+          "#157256",
+          "#1DA47B",
+          "#26D5A1",
+          "#55E0B7",
+          "#87E9CC",
+          "#B8F2E1",
+          "#EDF7F4"
+        ]
+      },
+      "forest-deep": {
+        "role": "primary",
+        "displayName": "Forest Deep",
+        "canonical": "#072A20",
+        "tonalRamp": [
+          "#17352D",
+          "#137458",
+          "#1CA57E",
+          "#24D7A4",
+          "#53E2B9",
+          "#85EBCE",
+          "#B7F3E2",
+          "#EDF7F4"
+        ]
+      },
+      "forest-hover": {
+        "role": "primary",
+        "displayName": "Forest Hover",
+        "canonical": "#14513D",
+        "tonalRamp": [
+          "#1A332B",
+          "#1B6C51",
+          "#269B75",
+          "#32CA98",
+          "#5ED7B0",
+          "#8DE3C7",
+          "#BCEEDE",
+          "#EEF6F4"
+        ]
+      },
+      "leaf": {
+        "role": "secondary",
+        "displayName": "Leaf",
+        "canonical": "#6CC24A",
+        "tonalRamp": [
+          "#22311C",
+          "#356522",
+          "#4C9031",
+          "#63BC3F",
+          "#85CC69",
+          "#A9DB95",
+          "#CCEAC0",
+          "#F1F6EF"
+        ]
+      },
+      "leaf-hover": {
+        "role": "secondary",
+        "displayName": "Leaf Hover",
+        "canonical": "#82D062",
+        "tonalRamp": [
+          "#22321B",
+          "#34681F",
+          "#4B952C",
+          "#61C13A",
+          "#84D165",
+          "#A8DE92",
+          "#CCECBF",
+          "#F1F6EE"
+        ]
+      },
+      "leaf-on-light": {
+        "role": "secondary",
+        "displayName": "Leaf on Light",
+        "canonical": "#3D8A2A",
+        "tonalRamp": [
+          "#1F311B",
+          "#2E671F",
+          "#41942D",
+          "#55C13B",
+          "#7BD065",
+          "#A1DE92",
+          "#C8EBBF",
+          "#F0F6EF"
+        ]
+      },
+      "saddle": {
+        "role": "tertiary",
+        "displayName": "Saddle",
+        "canonical": "#8B5E34",
+        "tonalRamp": [
+          "#30261D",
+          "#624225",
+          "#8D5F35",
+          "#B77C44",
+          "#C8996D",
+          "#D8B798",
+          "#E8D4C2",
+          "#F5F2EF"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#10241C",
+        "tonalRamp": [
+          "#1E2E28",
+          "#295D49",
+          "#3B8668",
+          "#4DAE87",
+          "#74C1A3",
+          "#9DD3BD",
+          "#C5E5D8",
+          "#F0F5F3"
+        ]
+      },
+      "ink-body": {
+        "role": "neutral",
+        "displayName": "Ink Body",
+        "canonical": "#26352E",
+        "tonalRamp": [
+          "#232A26",
+          "#384F44",
+          "#517062",
+          "#69927F",
+          "#8AAB9C",
+          "#ACC4B9",
+          "#CEDCD6",
+          "#F1F3F2"
+        ]
+      },
+      "ink-lead": {
+        "role": "neutral",
+        "displayName": "Ink Lead",
+        "canonical": "#3E4A44",
+        "tonalRamp": [
+          "#242826",
+          "#3D4943",
+          "#586961",
+          "#73897E",
+          "#92A49B",
+          "#B2BEB8",
+          "#D1D9D5",
+          "#F2F3F2"
+        ]
+      },
+      "ink-quiet": {
+        "role": "neutral",
+        "displayName": "Ink Quiet",
+        "canonical": "#4A564F",
+        "tonalRamp": [
+          "#252826",
+          "#3E4843",
+          "#59685F",
+          "#74877C",
+          "#93A29A",
+          "#B3BDB7",
+          "#D2D8D5",
+          "#F2F3F2"
+        ]
+      },
+      "paper": {
+        "role": "neutral",
+        "displayName": "Paper",
+        "canonical": "#FFFFFF",
+        "tonalRamp": [
+          "#262626",
+          "#434343",
+          "#616161",
+          "#7E7E7E",
+          "#9B9B9B",
+          "#B8B8B8",
+          "#D5D5D5",
+          "#F2F2F2"
+        ]
+      },
+      "stone-band": {
+        "role": "neutral",
+        "displayName": "Stone Band",
+        "canonical": "#F4F4F0",
+        "tonalRamp": [
+          "#292923",
+          "#4E4E39",
+          "#6F6F52",
+          "#91916A",
+          "#AAAA8B",
+          "#C3C3AD",
+          "#DCDCCF",
+          "#F3F3F1"
+        ]
+      },
+      "stone-panel": {
+        "role": "neutral",
+        "displayName": "Stone Panel",
+        "canonical": "#FAFAF7",
+        "tonalRamp": [
+          "#2B2B21",
+          "#535334",
+          "#77774A",
+          "#9B9B61",
+          "#B2B284",
+          "#C8C8A8",
+          "#DFDFCB",
+          "#F4F4F1"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#E6E6E1",
+        "tonalRamp": [
+          "#282824",
+          "#4A4A3D",
+          "#696958",
+          "#898972",
+          "#A4A492",
+          "#BEBEB2",
+          "#D9D9D1",
+          "#F3F3F2"
+        ]
+      },
+      "hairline-ledger": {
+        "role": "neutral",
+        "displayName": "Hairline Ledger",
+        "canonical": "#E1E1DB",
+        "tonalRamp": [
+          "#282824",
+          "#4A4A3D",
+          "#696958",
+          "#898972",
+          "#A4A492",
+          "#BEBEB2",
+          "#D9D9D1",
+          "#F3F3F2"
+        ]
+      },
+      "hairline-row": {
+        "role": "neutral",
+        "displayName": "Hairline Row",
+        "canonical": "#ECECE7",
+        "tonalRamp": [
+          "#292924",
+          "#4B4B3C",
+          "#6C6C55",
+          "#8C8C6F",
+          "#A6A68F",
+          "#C0C0B0",
+          "#DADAD0",
+          "#F3F3F1"
+        ]
+      },
+      "mist-on-forest": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "canonical": "#D7E6DE",
+        "tonalRamp": [
+          "#212B26",
+          "#345342",
+          "#4A775F",
+          "#619B7C",
+          "#84B299",
+          "#A8C8B7",
+          "#CBDFD4",
+          "#F1F4F2"
+        ]
+      },
+      "sage-on-forest": {
+        "role": "neutral",
+        "displayName": "Sage",
+        "canonical": "#A9C7B8",
+        "tonalRamp": [
+          "#222B26",
+          "#355243",
+          "#4C7561",
+          "#63987E",
+          "#86B09B",
+          "#A9C7B8",
+          "#CCDED5",
+          "#F1F4F2"
+        ]
+      },
+      "mist-on-band": {
+        "role": "neutral",
+        "displayName": "Band Mist",
+        "canonical": "#C9DED2",
+        "tonalRamp": [
+          "#212B26",
+          "#335441",
+          "#49785D",
+          "#5F9C79",
+          "#83B397",
+          "#A7C9B6",
+          "#CBDFD4",
+          "#F1F4F2"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero H1 only, white on forest."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Every section H2; the h2 constant in index.astro."
+      },
+      "figure": {
+        "displayName": "Figure",
+        "purpose": "Proof-strip numbers, tabular numerals."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Step names, ProofCard titles, panel headings."
+      },
+      "lead": {
+        "displayName": "Lead",
+        "purpose": "Paragraph under each H2; the lead constant in index.astro."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "List items and step lines."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Secondary lines, card body, fine print."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, ProofCard meta line, step numbers; sentence case."
+      }
+    },
+    "shadows": [
+      {
+        "name": "lift-hover",
+        "value": "0 12px 28px -14px rgba(11,61,46,0.35)",
+        "purpose": "Linked ProofCard hover, with a 2px upward move."
+      },
+      {
+        "name": "sticky-bar",
+        "value": "0 -6px 20px rgba(0,0,0,.08)",
+        "purpose": "Mobile bottom action bar."
+      },
+      {
+        "name": "header-scrolled",
+        "value": "0 0.375rem 1.5rem 0 rgb(140 152 164 / 13%)",
+        "purpose": "Header after scroll."
+      },
+      {
+        "name": "focus-ring",
+        "value": "outline: 3px solid #6CC24A; outline-offset: 2px; box-shadow: 0 0 0 5px #072A20",
+        "purpose": "Two-tone focus ring on every interactive element."
+      }
+    ],
+    "motion": [
+      {
+        "name": "button-transition",
+        "value": "200ms ease-in",
+        "purpose": "Button background and border changes."
+      },
+      {
+        "name": "card-lift",
+        "value": "200ms (transform, shadow); image scale 1.03 over 300ms",
+        "purpose": "Linked ProofCard hover; motion-safe only."
+      },
+      {
+        "name": "sticky-slide",
+        "value": "transform 300ms",
+        "purpose": "Sticky bar hides while hero CTAs are visible; motion-safe only."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Bright Button",
+      "kind": "button",
+      "refersTo": "button-bright",
+      "description": "Primary seminar CTA on any ground.",
+      "html": "<a class=\"ds-btn ds-btn-bright\" href=\"#\">Book a free Beyond ChatGPT seminar</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:14px 28px;border-radius:9999px;font-family:'Montserrat Variable',ui-sans-serif,system-ui,sans-serif;font-weight:600;font-size:16px;line-height:1.375;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .2s ease-in,border-color .2s ease-in;} .ds-btn:focus-visible{outline:3px solid #6CC24A;outline-offset:2px;box-shadow:0 0 0 5px #072A20;} .ds-btn-bright{background:#6CC24A;border-color:#6CC24A;color:#072A20;font-weight:700;} .ds-btn-bright:hover{background:#82D062;border-color:#82D062;} .ds-btn-bright:active{background:#5BAE3B;}"
+    },
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "In-section CTA on white and stone bands.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">See the full program <svg class=\"ds-icon\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M13 18l6-6\"/><path d=\"M13 6l6 6\"/></svg></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:14px 28px;border-radius:9999px;font-family:'Montserrat Variable',ui-sans-serif,system-ui,sans-serif;font-weight:600;font-size:16px;line-height:1.375;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .2s ease-in,border-color .2s ease-in;} .ds-btn:focus-visible{outline:3px solid #6CC24A;outline-offset:2px;box-shadow:0 0 0 5px #072A20;} .ds-btn-primary{background:#0B3D2E;border-color:#0B3D2E;color:#fff;} .ds-btn-primary:hover{background:#072A20;border-color:#072A20;} .ds-btn-primary:active{background:#051F18;}"
+    },
+    {
+      "name": "Outline Button on Forest",
+      "kind": "button",
+      "refersTo": "button-ghost-dark",
+      "description": "Check-up alternative on the hero and CTA band.",
+      "html": "<div class=\"ds-forest\"><a class=\"ds-btn ds-btn-ghost\" href=\"#\">Free 30-min check-up</a></div>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:14px 28px;border-radius:9999px;font-family:'Montserrat Variable',ui-sans-serif,system-ui,sans-serif;font-weight:600;font-size:16px;line-height:1.375;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .2s ease-in,border-color .2s ease-in;} .ds-btn:focus-visible{outline:3px solid #6CC24A;outline-offset:2px;box-shadow:0 0 0 5px #072A20;} .ds-forest{background:#0B3D2E;padding:24px;} .ds-btn-ghost{background:#0B3D2E;border:2px solid rgba(255,255,255,.4);color:#fff;} .ds-btn-ghost:hover{background:#14513D;border-color:rgba(255,255,255,.7);} .ds-btn-ghost:active{background:rgba(255,255,255,.1);}"
+    },
+    {
+      "name": "Text Link",
+      "kind": "custom",
+      "description": "Forest text link with a trailing SVG arrow.",
+      "html": "<a class=\"ds-link\" href=\"#\">See all our work <svg class=\"ds-icon\" viewBox=\"0 0 24 24\" width=\"20\" height=\"20\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14\"/><path d=\"M13 18l6-6\"/><path d=\"M13 6l6 6\"/></svg></a>",
+      "css": ".ds-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-family:'Montserrat Variable',ui-sans-serif,system-ui,sans-serif;font-weight:600;color:#0B3D2E;text-decoration:none;} .ds-link:hover{text-decoration:underline;text-underline-offset:4px;} .ds-link:focus-visible{outline:3px solid #6CC24A;outline-offset:2px;box-shadow:0 0 0 5px #072A20;} .ds-link:active{color:#072A20;}"
+    },
+    {
+      "name": "Proof Strip",
+      "kind": "custom",
+      "description": "Three hard facts under the hero, divided by hairlines.",
+      "html": "<ul class=\"ds-strip\"><li><p class=\"ds-fig\">898</p><p class=\"ds-flab\">participants checked in digitally at the 35th Mindanao Business Conference</p></li><li><p class=\"ds-fig\">20+</p><p class=\"ds-flab\">years running operations, distribution and service businesses</p></li><li><p class=\"ds-fig\">ISO 9001</p><p class=\"ds-flab\">foundation, with readiness reviewed by a licensed Lead Auditor</p></li></ul>",
+      "css": ".ds-strip{display:grid;grid-template-columns:repeat(3,1fr);margin:0;padding:0;list-style:none;background:#fff;border-bottom:1px solid #E6E6E1;} .ds-strip li{padding:32px;border-left:1px solid #E6E6E1;} .ds-strip li:first-child{border-left:0;padding-left:0;} .ds-fig{margin:0;font-family:'Montserrat Variable',ui-sans-serif,system-ui,sans-serif;font-size:2.2rem;font-weight:700;letter-spacing:-0.02em;color:#0B3D2E;font-variant-numeric:tabular-nums;} .ds-flab{margin:6px 0 0;font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-size:15px;line-height:1.375;color:#4A564F;}"
+    },
+    {
+      "name": "Step Ledger",
+      "kind": "custom",
+      "description": "Ordered program steps in one bordered white card on a stone band.",
+      "html": "<div class=\"ds-band\"><ol class=\"ds-ledger\"><li><div class=\"ds-lh\"><span class=\"ds-num\">01</span><h3>Review</h3></div><div><p class=\"ds-line\">See how the business really runs.</p><p class=\"ds-get\"><span>You get:</span> A clear map of your processes and your starting numbers.</p></div></li><li><div class=\"ds-lh\"><span class=\"ds-num\">02</span><h3>Fix</h3></div><div><p class=\"ds-line\">Make the work simple and the same everywhere.</p><p class=\"ds-get\"><span>You get:</span> Cleaned-up processes and SOPs your people follow.</p></div></li></ol></div>",
+      "css": ".ds-band{background:#F4F4F0;padding:32px;} .ds-ledger{margin:0;padding:0;list-style:none;background:#fff;border:1px solid #E1E1DB;border-radius:16px;overflow:hidden;} .ds-ledger li{display:grid;grid-template-columns:220px 1fr;gap:40px;padding:32px 40px;border-top:1px solid #ECECE7;} .ds-ledger li:first-child{border-top:0;} .ds-lh{display:flex;align-items:baseline;gap:16px;} .ds-num{font-family:'Montserrat Variable',ui-sans-serif,system-ui,sans-serif;font-size:14px;font-weight:700;color:#8B5E34;font-variant-numeric:tabular-nums;} .ds-ledger h3{margin:0;font-family:'Montserrat Variable',ui-sans-serif,system-ui,sans-serif;font-size:1.5rem;font-weight:700;letter-spacing:-0.01em;color:#10241C;} .ds-line{margin:0;font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-size:18px;color:#26352E;} .ds-get{margin:6px 0 0;font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-size:15.5px;color:#4A564F;} .ds-get span{font-weight:600;color:#0B3D2E;}"
+    },
+    {
+      "name": "ProofCard",
+      "kind": "card",
+      "refersTo": "proof-card",
+      "description": "Real system or event with a saddle meta line stating the relationship.",
+      "html": "<article class=\"ds-proof\"><div class=\"ds-proof-img\" role=\"img\" aria-label=\"Photo placeholder\"></div><div class=\"ds-proof-body\"><h3>Socri Private Resort</h3><p class=\"ds-meta\">Client, live</p><p class=\"ds-pbody\">Website, availability calendar and booking requests.</p><a class=\"ds-plink\" href=\"#\">socriresort.com <svg class=\"ds-icon\" viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M17 7L7 17\"/><path d=\"M8 7h9v9\"/></svg></a></div></article>",
+      "css": ".ds-proof{position:relative;display:flex;flex-direction:column;max-width:360px;background:#fff;border:1px solid #DFE3DC;border-radius:16px;overflow:hidden;transition:transform .2s,box-shadow .2s,border-color .2s;} .ds-proof:hover{transform:translateY(-2px);box-shadow:0 12px 28px -14px rgba(11,61,46,0.35);border-color:#C9D4C4;} .ds-proof-img{aspect-ratio:16/10;background:#D9DAD7;} .ds-proof-body{display:flex;flex-direction:column;flex:1;padding:24px;} .ds-proof h3{margin:0;font-family:'Montserrat Variable',ui-sans-serif,system-ui,sans-serif;font-size:1.25rem;font-weight:800;color:#0B3D2E;} .ds-meta{margin:4px 0 0;font-family:'Montserrat Variable',ui-sans-serif,system-ui,sans-serif;font-size:14px;font-weight:600;color:#8B5E34;} .ds-pbody{margin:8px 0 0;font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-size:15.5px;color:#3E4A44;} .ds-plink{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:12px;min-height:44px;font-family:'Montserrat Variable',ui-sans-serif,system-ui,sans-serif;font-weight:600;color:#0B3D2E;text-decoration:none;} .ds-plink::after{content:'';position:absolute;inset:0;} .ds-plink:hover{text-decoration:underline;text-underline-offset:4px;} .ds-plink:focus-visible{outline:3px solid #6CC24A;outline-offset:2px;box-shadow:0 0 0 5px #072A20;} .ds-proof:active{transform:none;}"
+    },
+    {
+      "name": "Dark CTA Band",
+      "kind": "custom",
+      "refersTo": "cta-band",
+      "description": "Forest panel that closes every page: seminar first, Check-up second.",
+      "html": "<div class=\"ds-cta\"><div><h2>Fix it first. Then AI.</h2><p>From manual to AI-powered, in steps your team will understand.</p></div><div class=\"ds-cta-btns\"><a class=\"ds-btn ds-btn-bright\" href=\"#\">Book a free Beyond ChatGPT seminar</a><a class=\"ds-btn ds-btn-ghost\" href=\"#\">Free 30-min check-up</a></div></div>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:14px 28px;border-radius:9999px;font-family:'Montserrat Variable',ui-sans-serif,system-ui,sans-serif;font-weight:600;font-size:16px;line-height:1.375;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background-color .2s ease-in,border-color .2s ease-in;} .ds-btn:focus-visible{outline:3px solid #6CC24A;outline-offset:2px;box-shadow:0 0 0 5px #072A20;} .ds-cta{display:grid;grid-template-columns:1fr auto;gap:48px;align-items:center;background:#0B3D2E;border-radius:24px;padding:56px;} .ds-cta h2{margin:0;color:#fff;font-family:'Montserrat Variable',ui-sans-serif,system-ui,sans-serif;font-size:2.6rem;line-height:1.1;font-weight:700;letter-spacing:-0.02em;} .ds-cta p{margin:12px 0 0;font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-size:18px;color:#C9DED2;} .ds-cta-btns{display:flex;flex-direction:column;gap:12px;min-width:300px;} .ds-btn-bright{background:#6CC24A;border-color:#6CC24A;color:#072A20;font-weight:700;} .ds-btn-bright:hover{background:#82D062;border-color:#82D062;} .ds-btn-bright:active{background:#5BAE3B;} .ds-btn-ghost{background:transparent;border:2px solid rgba(255,255,255,.4);color:#fff;} .ds-btn-ghost:hover{background:rgba(255,255,255,.1);} .ds-btn-ghost:active{background:rgba(255,255,255,.15);}"
+    },
+    {
+      "name": "Founder Block",
+      "kind": "custom",
+      "description": "Studio portrait beside headline, quote and proof bullets.",
+      "html": "<div class=\"ds-founder\"><div class=\"ds-portrait\" role=\"img\" aria-label=\"Portrait placeholder\"></div><div><h2>Led by <span>Allan Asuncion</span></h2><p class=\"ds-role\">Founder · 20+ years in corporate and business operations</p><blockquote><p>\"I fix how organizations work, then I add the AI.\"</p></blockquote><ul><li>20+ years running operations, distribution and service businesses</li></ul></div></div>",
+      "css": ".ds-founder{display:grid;grid-template-columns:340px 1fr;gap:56px;align-items:start;} .ds-portrait{aspect-ratio:4/5;border-radius:16px;background:#D9DAD7;} .ds-founder h2{margin:0;font-family:'Montserrat Variable',ui-sans-serif,system-ui,sans-serif;font-size:2.6rem;line-height:1.12;font-weight:700;letter-spacing:-0.02em;color:#10241C;} .ds-founder h2 span{color:#3D8A2A;} .ds-role{margin:8px 0 0;font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-size:15.5px;color:#4A564F;} .ds-founder blockquote{margin:24px 0 0;} .ds-founder blockquote p{margin:0;font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-size:1.2rem;line-height:1.625;color:#26352E;} .ds-founder ul{margin:24px 0 0;padding:0;list-style:none;} .ds-founder li{position:relative;padding-left:20px;font-family:'Inter Variable',ui-sans-serif,system-ui,sans-serif;font-size:16.5px;color:#26352E;} .ds-founder li::before{content:'';position:absolute;left:0;top:9px;width:8px;height:8px;border-radius:50%;background:#6CC24A;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Proven in the Room",
+    "overview": "PromdiPreneur sells to boards and general managers who have seen every template consultancy site. The system answers with evidence: every section carries a photograph of real work, a named result, or a hard fact. It refuses the icon-card SaaS default. Pages read as calm alternating white and warm stone bands in one 1120px column, with near-black ink, dark forest green for the hero, the CTA band and the footer, and bright leaf green as the single accent.\n\nThe tone is a professional services firm with operational dirt under its nails: tight Montserrat headings, plain Inter body at reading size, hairline borders and 16px corners instead of shadows, pill buttons. Brown appears only in small source lines, step numbers and list markers, never as a fill. Photography is real and full-bleed where it leads; nothing is decorative.\n\nThe homepage (src/pages/index.astro) is the reference build. Roll out to /manual-to-ai, /ai-leap, /beyond-chatgpt, /diagnostic, /our-work and /about by reusing its column, band rhythm, h2 and lead strings, and the components below.",
+    "keyCharacteristics": [
+      "Proof before promise: a photo, a number or a named system in every section.",
+      "One 1120px column; white and #F4F4F0 bands alternate at py-20 md:py-28.",
+      "Flat surfaces: hairline borders and 16px radius; shadow only on hover lift.",
+      "One accent (leaf green) on buttons and the key phrase; brown only for small labels.",
+      "One next step per page: the Beyond ChatGPT seminar, the Check-up as the alternative."
+    ],
+    "rules": [
+      {
+        "name": "The One Accent Rule",
+        "body": "Leaf green marks the action and the one phrase that matters. If more than one heading phrase per viewport is green, one is wrong.",
+        "section": "colors"
+      },
+      {
+        "name": "The Brown Whisper Rule",
+        "body": "Saddle brown is for text at 14px or smaller and 6px dots. It never fills a surface, a button or a heading.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sentence Case Rule",
+        "body": "No uppercase tracked labels above headings. A heading starts the section by itself.",
+        "section": "typography"
+      },
+      {
+        "name": "The Hairline Rule",
+        "body": "Cards and panels at rest carry a 1px hairline border and no shadow.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do wrap every section in the 1120px column (`max-w-[1120px] mx-auto px-5 sm:px-8`) and alternate white and #F4F4F0 bands at `py-20 md:py-28`.",
+      "Do reuse the exact h2 and lead class strings from index.astro on every page.",
+      "Do carry a real photograph, a named result or a hard fact in every section.",
+      "Do use real photos only. Historical photos (coaching, facilitation, presenting) must not imply current clients: no client named in alt text or captions, no visible company names.",
+      "Do remove third-party logos (shirts, banners, slides) from photos before they ship.",
+      "Do use Tabler SVG icons for arrows and affordances, `aria-hidden` when decorative.",
+      "Do label the relationship on every proof item with the ProofCard meta line, and label illustrative content as illustrative.",
+      "Do end each page with the dark CTA band: Beyond ChatGPT first, Check-up second."
+    ],
+    "donts": [
+      "Don't use eyebrows, kickers or uppercase tracked pills above headings (`.pp-eyebrow`, `.pp-tagline`, `.pp-badge` are legacy; do not use them on new pages).",
+      "Don't use text-glyph arrows (→, ↗, ») as link or button affordances; use SVG icons.",
+      "Don't use gradient text. The only gradients are the photo-to-forest fades in the hero.",
+      "Don't use side-stripe borders (a thick colored left or right edge on cards, quotes or callouts).",
+      "Don't show prices anywhere.",
+      "Don't guarantee ISO certification, sales, leads or results; readiness is not certification.",
+      "Don't fabricate testimonials, client logos or numbers.",
+      "Don't set leaf green (#6CC24A) as text on white; use #3D8A2A.",
+      "Don't add icon-card grids, stock photography or shadows on resting cards."
+    ]
+  }
+}
