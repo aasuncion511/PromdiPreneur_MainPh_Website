@@ -144,10 +144,10 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
       <div>
         <h2 id="safe-title" class={h2}>Clear rules from day one</h2>
       </div>
-      <ul class="grid sm:grid-cols-2 gap-3 m-0 p-0 list-none">
+      <ul class="rounded-2xl bg-white border border-[#dfe3dc] divide-y divide-[#e7eae4] m-0 p-0 list-none">
         {
           SAFE_AI.map((s) => (
-            <li class="flex items-start gap-3 rounded-2xl bg-white border border-[#dfe3dc] p-5">
+            <li class="flex items-start gap-3 px-5 py-4 md:px-6">
               <Icon name="tabler:shield-check" class="w-6 h-6 shrink-0 text-[#3d8a2a]" aria-hidden="true" />
               <span class="font-semibold text-[#0B3D2E]">{s}</span>
             </li>

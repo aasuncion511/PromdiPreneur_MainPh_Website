@@ -10,24 +10,32 @@ export interface Props {
   img?: { src: ImageMetadata; alt: string };
   link?: { dest: DestinationId; text: string };
   placement: string;
+  /** "row" puts the image beside the text from md up (single featured case). */
+  layout?: 'stack' | 'row';
 }
-const { title, badge, body, img, link, placement } = Astro.props;
+const { title, badge, body, img, link, placement, layout = 'stack' } = Astro.props;
+const row = layout === 'row';
 ---
 
-<article class="rounded-2xl bg-white border border-[#dfe3dc] overflow-hidden flex flex-col">
+<article
+  class:list={['rounded-2xl bg-white border border-[#dfe3dc] overflow-hidden flex flex-col', row && 'md:flex-row']}
+>
   {
     img && (
       <Image
         src={img.src}
         alt={img.alt}
         widths={[400, 800]}
-        sizes="(min-width: 1024px) 380px, 100vw"
-        class="w-full aspect-[16/10] object-cover object-top"
+        sizes={row ? '(min-width: 768px) 560px, 100vw' : '(min-width: 1024px) 380px, 100vw'}
+        class:list={[
+          'w-full aspect-[16/10] object-cover object-top',
+          row && 'md:w-[48%] md:aspect-auto md:min-h-[300px]',
+        ]}
         loading="lazy"
       />
     )
   }
-  <div class="p-5 md:p-6 flex flex-col flex-1">
+  <div class:list={['p-5 md:p-6 flex flex-col flex-1', row && 'md:p-10 md:justify-center']}>
     <p
       class="inline-flex self-start rounded-full bg-[#eaf3e4] text-[#0B3D2E] px-2.5 py-1 font-heading text-[11px] font-bold uppercase tracking-[0.08em]"
     >

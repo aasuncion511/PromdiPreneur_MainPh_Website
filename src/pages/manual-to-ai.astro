@@ -250,17 +250,20 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
   <section class="bg-white py-16 md:py-24 border-t border-[#e7eae4]" aria-labelledby="m2a-proof-title">
     <div class={wrap}>
       <h2 id="m2a-proof-title" class={h2}>Systems we’ve built and run</h2>
-      <div class="mt-10 grid md:grid-cols-[1fr_1.2fr] gap-8 items-start">
+      <div class="mt-10">
         <ProofCard
+          layout="row"
           title="35th Mindanao Business Conference"
           badge="Official Digital Check-In Partner"
           body="Spotted the risk in a manual registration plan, then designed and ran QR registration, daily check-in scans, and attendance and payment reconciliation for 867 participants."
           img={{ src: minbizDesk, alt: 'QR registration desk at the 35th Mindanao Business Conference' }}
           placement="m2a_proof"
         />
+      </div>
+      <a href="/our-work" class="pp-text-link mt-6">See all our work →</a>
+      <div class="mt-14 md:mt-20 pt-14 md:pt-20 border-t border-[#e7eae4]">
         <FounderBlock placement="m2a_proof" />
       </div>
-      <a href="/our-work" class="pp-text-link mt-8">See all our work →</a>
     </div>
   </section>
 

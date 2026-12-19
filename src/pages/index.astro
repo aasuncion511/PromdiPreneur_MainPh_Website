@@ -50,12 +50,9 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
   <section class="bg-[#0B3D2E] text-[#BFD8CC] overflow-hidden" aria-labelledby="hero-title">
     <div class={`${wrap} py-14 md:py-24 grid lg:grid-cols-[1.05fr_.95fr] gap-12 items-center`}>
       <div>
-        <p class="font-heading text-sm font-bold uppercase tracking-[0.14em] text-[#E2C29B]">
-          Manual <span aria-hidden="true">→</span><span class="sr-only">to</span> AI · For cooperatives and corporations
-        </p>
         <h1
           id="hero-title"
-          class="mt-4 !text-white text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.08]"
+          class="!text-white text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-[1.08]"
         >
           Every branch runs the same way. <span class="text-[#6CC24A]">Then AI makes it faster.</span>
         </h1>
@@ -79,7 +76,7 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
           >
         </div>
         <p class="mt-4 text-[15px] text-[#BFD8CC]">
-          For boards and leadership teams. 60–90 minutes, on-site or online.
+          For boards and leadership teams of cooperatives and corporations. 60–90 minutes, on-site or online.
         </p>
       </div>
       <!-- Hero visual: real photo of Allan at the 35th MinBizCon help desk (Allan's Drive, 2026-12-19). -->
@@ -194,7 +191,7 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
   </section>
 
   <!-- 6. Beyond ChatGPT band -->
-  <section class="py-16 md:py-24" aria-labelledby="seminar-title">
+  <section class="pb-16 md:pb-24" aria-labelledby="seminar-title">
     <div class={wrap}>
       <div class="rounded-3xl bg-[#eaf3e4] border border-[#6CC24A]/40 p-6 md:p-12 grid lg:grid-cols-2 gap-10">
         <div>
@@ -220,13 +217,19 @@ const h2 = 'text-3xl md:text-[2.5rem] leading-tight font-extrabold';
             class="btn-primary mt-7 text-lg !px-7">Book your free seminar</a
           >
         </div>
-        <ul class="grid sm:grid-cols-2 gap-3 m-0 p-0 list-none">
+        <ul
+          class="self-center rounded-2xl bg-white shadow-[0_8px_24px_-12px_rgba(11,61,46,0.18)] divide-y divide-[#e7eae4] m-0 p-0 list-none"
+        >
           {
             SEMINAR_SEES.map((s) => (
-              <li class="rounded-2xl bg-white p-5">
-                <Icon name={s.icon} class="w-7 h-7 text-[#0B3D2E]" aria-hidden="true" />
-                <p class="mt-2 font-heading font-extrabold text-[#0B3D2E]">{s.title}</p>
-                <p class="mt-1 text-[15px]">{s.line}</p>
+              <li class="flex items-start gap-4 px-5 py-5 md:px-7 md:py-6">
+                <span class="grid place-items-center shrink-0 w-11 h-11 rounded-xl bg-[#eaf3e4]">
+                  <Icon name={s.icon} class="w-6 h-6 text-[#0B3D2E]" aria-hidden="true" />
+                </span>
+                <span>
+                  <span class="block font-heading font-extrabold text-[#0B3D2E]">{s.title}</span>
+                  <span class="block mt-0.5 text-[15px] text-[#3E4A44]">{s.line}</span>
+                </span>
               </li>
             ))
           }
