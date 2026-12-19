@@ -163,8 +163,8 @@ export const WORK: WorkItem[] = [
     context: '35th Mindanao Business Conference, Cagayan de Oro',
     problem: 'A three-day business conference needed fast registration and check-in at the door.',
     approach: 'One attendee record, one unique QR code, one scan at the desk.',
-    // Allan, 2026-12-19: actual attendance was 867 participants.
-    built: 'A QR registration and three-day check-in workflow on Google tools, run for 867 participants.',
+    // Allan, 2026-12-19: actual attendance was 898 participants.
+    built: 'A QR registration and three-day check-in workflow on Google tools, run for 898 participants.',
     image: null,
     imageAlt: '',
     caseStudyUrl: 'https://portfolio.promdipreneur.com/work/qr-checkin',
