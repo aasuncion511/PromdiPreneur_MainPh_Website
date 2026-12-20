@@ -1,5 +1,5 @@
 import { getPermalink } from './utils/permalinks';
-import { CHECKUP_URL, CTA_M2A, SEMINAR_URL } from './data/offers';
+import { CHECKUP_URL } from './data/offers';
 
 interface NavLink {
   text: string;
@@ -15,6 +15,7 @@ export const headerData = {
     { text: 'Our Work', href: getPermalink('/our-work') },
     { text: 'About', href: getPermalink('/about') },
   ],
-  cta: { text: CTA_M2A.short, short: 'Beyond ChatGPT', href: SEMINAR_URL },
-  checkup: { text: CTA_M2A.checkup, href: CHECKUP_URL },
+  // Virtual Allan (2026-12-20): the free check-up is the main action; the 2-minute AI check is the low-commitment one.
+  cta: { text: 'Book a free check-up', short: 'Free check-up', href: CHECKUP_URL, event: 'checkup_click' },
+  checkup: { text: '2-minute AI check', href: '/ai-check' },
 };

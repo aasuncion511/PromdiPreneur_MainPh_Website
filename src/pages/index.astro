@@ -1,23 +1,16 @@
 ---
-import { Icon } from 'astro-icon/components';
 import Layout from '~/layouts/PageLayout.astro';
-import ProofCard from '~/components/m2a/ProofCard.astro';
-import FounderBlock from '~/components/m2a/FounderBlock.astro';
-import CtaBand from '~/components/m2a/CtaBand.astro';
+import HomeBody from '~/components/home/HomeBody.astro';
 import { Image } from 'astro:assets';
 import heroPhoto from '~/assets/images/rebuild/allan-presenting-wide.jpg';
-import teamPhoto from '~/assets/images/rebuild/allan-coaching-team.jpg';
-import minbizDesk from '~/assets/images/rebuild/minbizcon-checkin.jpg';
-import socriSite from '~/assets/images/hub/socri-site-hero-1200.webp';
-import freshCrew from '~/assets/images/hub/fresh-start-steam-clean.webp';
-import { CHECKUP_URL, CTA_M2A, M2A_STEPS, PAIN_SIGNS, PROBLEM_CARDS, SEMINAR_SEES, SEMINAR_URL } from '~/data/offers';
+import { CHECKUP_URL } from '~/data/offers';
 
-// Rebuild v1 §5.1 (Allan, 2026-12-19): one buyer (cooperatives and corporations), one offer (Manual → AI).
+// Virtual Allan (2026-12-20): Owner/GM first, AI hook with operations underneath, first person, free check-up as the main action.
 const metadata = {
-  title: 'PromdiPreneur | From Manual to AI-Powered Operations, Built on ISO 9001',
+  title: 'PromdiPreneur | Where Should AI Start in Your Business? Allan Asuncion Shows You',
   ignoreTitleTemplate: true,
   description:
-    'We help cooperatives and corporations fix their processes, then add AI that pays off. Start with Beyond ChatGPT, a free executive seminar for your leadership team.',
+    'For business owners and general managers: find out where AI fits in your business and what to fix first. Take the free 2-minute AI check or book a free 30-minute check-up with Allan Asuncion.',
   openGraph: { images: [{ url: '~/assets/images/og/home.png', width: 1200, height: 630 }] },
 };
 const services = [
@@ -36,8 +29,6 @@ const services = [
 // Redesign v2 (Allan, 2026-12-19, tellix.ai as the bar): one 1120px column, white and light-grey bands,
 // photographs and hard facts in place of icon cards.
 const wrap = 'max-w-[1120px] mx-auto px-5 sm:px-8';
-const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.02em] text-[#10241C]';
-const lead = 'text-lg md:text-[1.2rem] leading-relaxed text-[#3E4A44]';
 const PROOF_FACTS = [
   { figure: '898', label: 'participants checked in digitally at the 35th Mindanao Business Conference' },
   { figure: '20+', label: 'years running operations, distribution and service businesses' },
@@ -46,7 +37,7 @@ const PROOF_FACTS = [
 ---
 
 <Layout metadata={metadata} services={services}>
-  <!-- 1. Hero: Allan leading a room (historical photo; no client named). Full-bleed photo, copy on the right. -->
+  <!-- 1. Hero: Allan leading a room (historical photo; no client named). Photo fades into forest, copy on the right. -->
   <section class="relative bg-[#0B3D2E] overflow-hidden" aria-labelledby="hero-title">
     <div class="relative lg:absolute lg:inset-y-0 lg:left-0 lg:w-[60%]">
       <Image
@@ -76,34 +67,33 @@ const PROOF_FACTS = [
     </div>
     <div class={`${wrap} relative py-12 md:py-16 lg:py-32 lg:min-h-[640px] lg:flex lg:justify-end lg:items-center`}>
       <div class="lg:w-[40%] lg:max-w-[500px]">
+        <p class="text-sm font-semibold text-[#A9C7B8]">Allan Asuncion, founder of PromdiPreneur</p>
         <h1
           id="hero-title"
-          class="!text-white text-[2.5rem] sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.025em] leading-[1.06]"
+          class="mt-3 !text-white text-[2.5rem] sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.025em] leading-[1.06]"
         >
-          Every branch runs the same way. <span class="text-[#6CC24A]">Then AI makes it faster.</span>
+          You know AI can help your business. <span class="text-[#6CC24A]">I’ll show you where to start.</span>
         </h1>
         <p class="mt-6 text-lg md:text-xl leading-relaxed text-[#D7E6DE]">
-          We fix how your organization works first, then add AI that pays off. Built on ISO 9001.
+          Most owners I meet want AI but don’t know where it fits. Usually the answer isn’t a new tool. It’s fixing how
+          the work runs first, so AI has something solid to speed up.
         </p>
         <div id="hero-ctas" class="mt-8 flex flex-col sm:flex-row lg:flex-col xl:flex-row xl:flex-wrap gap-3">
-          <a
-            href={SEMINAR_URL}
-            data-event="cta_beyond_chatgpt_click"
-            data-placement="home_hero"
-            class="btn-bright text-base md:text-lg !px-7 whitespace-nowrap"
-            ><span class="sm:hidden">{CTA_M2A.short}</span><span class="hidden sm:inline">{CTA_M2A.long}</span></a
-          >
           <a
             href={CHECKUP_URL}
             data-event="checkup_click"
             data-placement="home_hero"
+            class="btn-bright text-base md:text-lg !px-7 whitespace-nowrap">Book a free 30-min check-up</a
+          >
+          <a
+            href="/ai-check"
+            data-event="ai_check_start"
+            data-placement="home_hero"
             class="btn-ghost-dark !bg-[#0B3D2E] hover:!bg-[#14513D] text-base md:text-lg !px-6 whitespace-nowrap"
-            >{CTA_M2A.checkup}</a
+            >Take the 2-minute AI check</a
           >
         </div>
-        <p class="mt-6 text-[15px] text-[#A9C7B8]">
-          For boards and leadership teams of cooperatives and corporations. 60–90 minutes, on-site or online.
-        </p>
+        <p class="mt-6 text-[15px] text-[#A9C7B8]">One-on-one with me, online. You leave with a clear first step.</p>
       </div>
     </div>
   </section>
@@ -124,181 +114,5 @@ const PROOF_FACTS = [
     </ul>
   </section>
 
-  <!-- 3. The problem, and the signs. -->
-  <section class="bg-white py-20 md:py-28" aria-labelledby="problem-title">
-    <div class={`${wrap} grid lg:grid-cols-[1fr_1.1fr] gap-12 lg:gap-16 items-start`}>
-      <div>
-        <h2 id="problem-title" class={h2}>Most processes aren’t ready for AI yet</h2>
-        <p class={`mt-5 ${lead}`}>
-          <strong class="text-[#10241C]">{PROBLEM_CARDS.good.title}:</strong>
-          {PROBLEM_CARDS.good.line.charAt(0).toLowerCase() + PROBLEM_CARDS.good.line.slice(1)}
-        </p>
-        <p class={`mt-3 ${lead}`}>
-          <strong class="text-[#10241C]">{PROBLEM_CARDS.bad.title}:</strong>
-          {PROBLEM_CARDS.bad.line.charAt(0).toLowerCase() + PROBLEM_CARDS.bad.line.slice(1)}
-        </p>
-        <p class="mt-6 font-heading text-xl md:text-2xl font-bold tracking-[-0.01em] text-[#0B3D2E]">
-          So we fix the process first. Then we add the AI.
-        </p>
-        <p class="mt-6 border-t border-[#E6E6E1] pt-5 text-[15.5px] leading-relaxed text-[#4A564F]">
-          <strong class="text-[#10241C]">Example:</strong> the 35th Mindanao Business Conference planned manual registration.
-          We flagged the risk, fixed the flow, then ran QR check-in for 898 participants.
-        </p>
-      </div>
-      <div class="rounded-2xl border border-[#E6E6E1] bg-[#FAFAF7]">
-        <h3 id="pains-title" class="px-6 md:px-8 pt-6 md:pt-7 font-heading text-lg font-bold text-[#10241C]">
-          Signs your processes need fixing first
-        </h3>
-        <ul class="mt-3 m-0 p-0 list-none">
-          {
-            PAIN_SIGNS.map((p) => (
-              <li class="flex items-start gap-3.5 px-6 md:px-8 py-3.5 border-t border-[#E6E6E1] first:border-t-0">
-                <span class="mt-[0.6rem] w-1.5 h-1.5 shrink-0 rounded-full bg-[#8B5E34]" aria-hidden="true" />
-                <span class="text-[16.5px] text-[#26352E]">{p.text}</span>
-              </li>
-            ))
-          }
-        </ul>
-        <p class="px-6 md:px-8 py-5 border-t border-[#E6E6E1] text-[15.5px] text-[#4A564F]">
-          <strong class="text-[#10241C]">Two or more sound familiar?</strong> It can be fixed, step by step.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. The program: four steps as one ordered list. -->
-  <section class="bg-[#F4F4F0] py-20 md:py-28" aria-labelledby="journey-title">
-    <div class={wrap}>
-      <h2 id="journey-title" class={`${h2} max-w-2xl`}>Manual → AI, in four steps</h2>
-      <p class={`mt-5 max-w-2xl ${lead}`}>
-        Manual <span aria-hidden="true">→</span><span class="sr-only">to</span> AI takes your organization from manual work
-        to AI-powered operations, one step at a time. You choose how far to go.
-      </p>
-      <ol class="mt-12 m-0 p-0 list-none rounded-2xl border border-[#E1E1DB] bg-white overflow-hidden">
-        {
-          M2A_STEPS.map((s) => (
-            <li class="grid md:grid-cols-[220px_1fr] gap-2 md:gap-10 px-6 md:px-10 py-7 md:py-8 border-t border-[#ECECE7] first:border-t-0">
-              <div class="flex items-baseline gap-4">
-                <span class="font-heading text-sm font-bold text-[#8B5E34] tabular-nums">0{s.key}</span>
-                <h3 class="font-heading text-xl md:text-2xl font-bold tracking-[-0.01em] text-[#10241C]">{s.title}</h3>
-              </div>
-              <div>
-                <p class="text-lg text-[#26352E]">{s.line}</p>
-                <p class="mt-1.5 text-[15.5px] text-[#4A564F]">
-                  <span class="font-semibold text-[#0B3D2E]">You get:</span> {s.get}
-                </p>
-              </div>
-            </li>
-          ))
-        }
-      </ol>
-      <div class="mt-10 grid md:grid-cols-[1fr_auto] gap-6 md:gap-12 items-center">
-        <p class="text-[16.5px] text-[#3E4A44] max-w-2xl">
-          AI LEAP training runs inside Plan and Automate, so your people can use what we build. Processes already in
-          good shape? Start with
-          <a
-            href="/ai-leap"
-            data-event="leap_click"
-            data-placement="home_journey"
-            class="font-semibold text-[#0B3D2E] underline underline-offset-4 decoration-[#6CC24A] decoration-2"
-            >AI LEAP</a
-          >.
-        </p>
-        <a
-          href="/manual-to-ai"
-          data-event="program_click"
-          data-placement="home_journey"
-          class="btn-primary !px-7 gap-2 whitespace-nowrap"
-          >See the full program <Icon name="tabler:arrow-right" class="w-5 h-5" aria-hidden="true" /></a
-        >
-      </div>
-    </div>
-  </section>
-
-  <!-- 5. Beyond ChatGPT: the entry offer, beside a real session photo. -->
-  <section class="bg-white py-20 md:py-28" aria-labelledby="seminar-title">
-    <div class={`${wrap} grid lg:grid-cols-2 gap-12 lg:gap-16 items-stretch`}>
-      <div>
-        <h2 id="seminar-title" class={h2}>Start with Beyond ChatGPT</h2>
-        <p class={`mt-5 ${lead}`}>
-          A free 60–90 minute seminar for your board and leadership team. See what AI can really do for your
-          organization, live, and where your processes stand today.
-        </p>
-        <ul class="mt-8 grid sm:grid-cols-2 gap-x-8 gap-y-5 m-0 p-0 list-none">
-          {
-            SEMINAR_SEES.map((s) => (
-              <li class="border-t-2 border-[#6CC24A] pt-3">
-                <span class="block font-heading font-bold text-[#10241C]">{s.title}</span>
-                <span class="block mt-1 text-[15px] text-[#4A564F]">{s.line}</span>
-              </li>
-            ))
-          }
-        </ul>
-        <p class="mt-8 text-[15px] text-[#4A564F]">
-          For cooperatives, manufacturers, distributors and multi-site service companies. Free for qualified
-          organizations. We confirm the date and format within one business day.
-        </p>
-        <a
-          href={SEMINAR_URL}
-          data-event="cta_beyond_chatgpt_click"
-          data-placement="home_seminar"
-          class="btn-primary mt-7 text-lg !px-7">Book your free seminar</a
-        >
-      </div>
-      <Image
-        src={teamPhoto}
-        alt="Allan Asuncion facilitating a working session around a table"
-        widths={[560, 800, 1120]}
-        sizes="(min-width: 1024px) 512px, 100vw"
-        class="w-full aspect-[4/3] lg:aspect-auto lg:h-full object-cover rounded-2xl"
-        loading="lazy"
-      />
-    </div>
-  </section>
-
-  <!-- 6. Proof: systems built and run. -->
-  <section class="bg-[#F4F4F0] py-20 md:py-28" aria-labelledby="proof-title">
-    <div class={wrap}>
-      <div class="flex flex-wrap items-end justify-between gap-4">
-        <h2 id="proof-title" class={h2}>Systems we’ve built and run</h2>
-        <a href="/our-work" class="pp-text-link inline-flex items-center gap-1.5"
-          >See all our work <Icon name="tabler:arrow-right" class="w-5 h-5" aria-hidden="true" /></a
-        >
-      </div>
-      <div class="mt-12 grid md:grid-cols-3 gap-5">
-        <ProofCard
-          title="35th Mindanao Business Conference"
-          badge="Official digital check-in partner, 2026"
-          body="Spotted the risk in a manual registration plan, then designed and ran QR registration, daily check-in scans, and attendance and payment reconciliation for 898 participants."
-          img={{ src: minbizDesk, alt: 'QR registration desk at the 35th Mindanao Business Conference' }}
-          placement="home_proof"
-        />
-        <ProofCard
-          title="Socri Private Resort"
-          badge="Client, live"
-          body="Website, availability calendar and booking requests. Booking requests now arrive with dates and guest count, ready to confirm."
-          img={{ src: socriSite, alt: 'The live Socri Private Resort website' }}
-          link={{ dest: 'socri', text: 'socriresort.com' }}
-          placement="home_proof"
-        />
-        <ProofCard
-          title="Fresh Start Cleaning Services"
-          badge="Our own company, live"
-          body="Inquiries, quotes, crews and follow-up on one system. Every inquiry gets a reply and a follow-up, tracked in one pipeline."
-          img={{ src: freshCrew, alt: 'Fresh Start technician steam-cleaning a sofa' }}
-          link={{ dest: 'freshStartSite', text: 'freshstartclean.shop' }}
-          placement="home_proof"
-        />
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. Founder. -->
-  <section id="about" class="bg-white py-20 md:py-28" aria-labelledby="founder-title">
-    <div class={wrap}>
-      <FounderBlock placement="home_founder" />
-    </div>
-  </section>
-
-  <CtaBand placement="home_final" />
+  <HomeBody />
 </Layout>

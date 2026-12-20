@@ -6,7 +6,7 @@ import JsonLd from '~/components/m2a/JsonLd.astro';
 import TrackedLink from '~/components/promdi/TrackedLink.astro';
 import { Icon } from 'astro-icon/components';
 import { CTA_V2 } from '~/data/brand';
-import { CTA_M2A, SEMINAR_URL } from '~/data/offers';
+import { CHECKUP_URL, CTA_M2A } from '~/data/offers';
 
 import type { MetaData } from '~/types';
 
@@ -48,7 +48,7 @@ const meta: MetaData = preview ? { ...metadata, robots: { index: false, follow: 
     showSticky && (
       <>
         <div class="h-20 xl:hidden" aria-hidden="true" />
-        {/* Rebuild v1: sticky bottom bar on phones and tablets — Message us · Book Beyond ChatGPT (not a popup) */}
+        {/* Rebuild v1: sticky bottom bar on phones and tablets — Message us · Free 30-min check-up (not a popup) */}
         <aside
           id="sticky-bar"
           aria-label="Quick contact"
@@ -63,12 +63,12 @@ const meta: MetaData = preview ? { ...metadata, robots: { index: false, follow: 
             {CTA_V2.messengerShort}
           </TrackedLink>
           <a
-            href={SEMINAR_URL}
-            data-event="cta_beyond_chatgpt_click"
+            href={CHECKUP_URL}
+            data-event="checkup_click"
             data-placement="sticky_mobile"
             class="btn-bright flex-[1.4] !px-3 !py-2.5 text-[15px]"
           >
-            {CTA_M2A.short}
+            {CTA_M2A.checkup}
           </a>
         </aside>
       </>

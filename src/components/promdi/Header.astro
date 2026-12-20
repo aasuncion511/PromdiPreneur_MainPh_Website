@@ -70,7 +70,7 @@ const isActive = (href?: string) =>
 
     <a
       href={headerData.checkup.href}
-      data-event="checkup_click"
+      data-event="ai_check_start"
       data-placement="header"
       class="hidden xl:inline-flex items-center min-h-[44px] ml-2 px-2 text-sm font-semibold text-[#0B3D2E] underline underline-offset-4 decoration-[#8B5E34]/60 hover:decoration-[#0B3D2E] whitespace-nowrap"
       >{headerData.checkup.text}</a
@@ -85,7 +85,7 @@ const isActive = (href?: string) =>
     </TrackedLink>
     <a
       href={headerData.cta.href}
-      data-event="cta_beyond_chatgpt_click"
+      data-event={headerData.cta.event}
       data-placement="header"
       class="btn-bright hidden sm:inline-flex sm:ml-1 !py-2.5 !px-3.5 sm:!px-5 text-[0.8rem] sm:text-sm whitespace-nowrap"
     >
@@ -130,13 +130,13 @@ const isActive = (href?: string) =>
       </ul>
       <a
         href={headerData.cta.href}
-        data-event="cta_beyond_chatgpt_click"
+        data-event={headerData.cta.event}
         data-placement="mobile_nav"
         class="btn-bright w-full mt-5">{headerData.cta.text}</a
       >
       <a
         href={headerData.checkup.href}
-        data-event="checkup_click"
+        data-event="ai_check_start"
         data-placement="mobile_nav"
         class="btn w-full mt-3 bg-white">{headerData.checkup.text}</a
       >

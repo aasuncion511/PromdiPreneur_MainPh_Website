@@ -1,0 +1,223 @@
+---
+// The 2-minute AI readiness check (Allan, 2026-12-20). Score shown free, no sign-up.
+// Readout request: until the Google Sheet is connected, it opens the visitor's email app addressed to admin@ with the
+// answers filled in. Nothing is stored by the website.
+import Layout from '~/layouts/PageLayout.astro';
+import { BRAND } from '~/data/brand';
+import PageHero from '~/components/m2a/PageHero.astro';
+const metadata = {
+  title: 'Is Your Business Ready for AI? Free 2-Minute Check',
+  description:
+    'Eight questions for business owners and managers. See your AI readiness score right away, and get Allan Asuncion’s readout on what to fix first and where AI will pay off.',
+};
+const wrap = 'max-w-[760px] mx-auto px-5 sm:px-8';
+const QUESTIONS = [
+  { area: 'Owner dependence', q: 'Could your business run a full week without you, with no drop in quality?' },
+  { area: 'Owner dependence', q: 'Do your managers decide day-to-day issues without checking with you first?' },
+  {
+    area: 'Process',
+    q: 'Are your key processes (sales, orders, billing) written down and done the same way by everyone?',
+  },
+  { area: 'Process', q: 'Do customer inquiries get a reply and a follow-up, even when the person in charge is busy?' },
+  { area: 'Visibility', q: 'Can you see this week’s sales, collections and backlog without asking anyone?' },
+  { area: 'Visibility', q: 'Are your reports produced automatically, not retyped from other files?' },
+  { area: 'AI use', q: 'Does your team have clear rules on what company data can go into ChatGPT or other AI tools?' },
+  { area: 'AI use', q: 'Has anyone on your team been trained to use AI for real work, beyond trying it on their own?' },
+];
+const ANSWERS = [
+  { v: 2, t: 'Yes' },
+  { v: 1, t: 'Partly' },
+  { v: 0, t: 'No' },
+];
+---
+
+<Layout metadata={metadata}>
+  <PageHero id="check-title">
+    <h1
+      id="check-title"
+      class="!text-white text-[2.5rem] sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.025em] leading-[1.06]"
+    >
+      Is your business ready for AI?
+    </h1>
+    <p class="mt-5 text-lg md:text-xl text-[#D7E6DE] max-w-2xl">
+      Eight questions, about two minutes. Answer for how things run today, not how you want them to run.
+    </p>
+  </PageHero>
+  <section class="bg-[#F4F4F0] py-12 md:py-16">
+    <div class={wrap}>
+      <form id="rc" class="rounded-3xl bg-white border border-[#E6E6E1] p-5 md:p-8" novalidate>
+        <ol class="grid gap-7 m-0 p-0 list-none">
+          {
+            QUESTIONS.map((q, i) => (
+              <li>
+                <fieldset class="m-0 p-0 border-0">
+                  <legend class="text-[17px] md:text-lg font-semibold leading-snug text-[#10241C]">
+                    <span class="font-heading text-[#8B5E34] mr-1.5">{i + 1}.</span>
+                    {q.q}
+                  </legend>
+                  <div class="mt-3 grid grid-cols-3 gap-2 sm:gap-3">
+                    {ANSWERS.map((a) => (
+                      <label class="flex items-center justify-center min-h-[48px] rounded-xl border border-[#D5D8D2] px-3 cursor-pointer text-[16px] has-[:checked]:border-[#0B3D2E] has-[:checked]:bg-[#EAF3E4] has-[:checked]:font-semibold">
+                        <input type="radio" name={`q${i}`} value={a.v} class="sr-only" />
+                        {a.t}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
+              </li>
+            ))
+          }
+        </ol>
+        <button type="submit" class="btn-primary mt-8 w-full sm:w-auto text-base md:text-lg !px-7">Show my score</button
+        >
+        <p id="rc-hint" class="hidden mt-3 text-sm font-medium text-[#8a2a1d]" role="alert">
+          Please answer all eight questions.
+        </p>
+      </form>
+
+      <div
+        id="rc-result"
+        class="outline-none hidden mt-8 rounded-3xl bg-[#0B3D2E] p-6 md:p-10 text-[#C9DED2]"
+        tabindex="-1"
+        aria-live="polite"
+      >
+        <p class="text-sm font-semibold text-[#A9C7B8]">Your AI readiness score</p>
+        <p class="mt-1 font-heading text-[3.5rem] leading-none font-bold text-white tabular-nums">
+          <span data-score></span><span class="text-2xl text-[#A9C7B8]"> / 16</span>
+        </p>
+        <p class="mt-4 font-heading text-2xl font-bold text-[#6CC24A]" data-band></p>
+        <p class="mt-3 text-lg leading-relaxed" data-advice></p>
+
+        <ul class="mt-8 grid gap-4 m-0 p-0 list-none" data-areas></ul>
+
+        <div class="mt-10 rounded-2xl bg-white p-5 md:p-7 text-[#10241C]">
+          <h2 class="text-xl md:text-2xl font-bold">Get my full readout</h2>
+          <p class="mt-2 text-[16px] leading-relaxed text-[#3E4A44]">
+            I’ll send what to fix first in each area, and the first place AI can pay off in your business.
+          </p>
+          <form id="rc-lead" class="mt-5 grid sm:grid-cols-2 gap-3" novalidate>
+            <input
+              name="name"
+              autocomplete="name"
+              class="rounded-xl border border-[#D5D8D2] px-4 min-h-[48px]"
+              placeholder="Your name"
+              aria-label="Your name"
+            />
+            <input
+              name="company"
+              autocomplete="organization"
+              class="rounded-xl border border-[#D5D8D2] px-4 min-h-[48px]"
+              placeholder="Company"
+              aria-label="Company"
+            />
+            <button type="submit" class="btn-primary sm:col-span-2 justify-self-start">Email me my readout</button>
+          </form>
+          <p class="mt-3 text-[14.5px] text-[#4A564F]">
+            This opens your email app with your answers filled in. Just press send and I’ll reply personally.
+          </p>
+          <p class="mt-4 text-[14.5px] text-[#4A564F]">
+            Rather talk it through? <a
+              href="/diagnostic"
+              class="text-[#0B3D2E] font-semibold underline underline-offset-4">Book a free 30-min check-up</a
+            > and bring your score.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<script define:vars={{ QUESTIONS, EMAIL: BRAND.email }}>
+  const BANDS = [
+    {
+      max: 6,
+      name: 'Fix the foundation first',
+      advice:
+        'AI would speed up the confusion you have today. Start by taking yourself out of the daily loop and getting one way of working everywhere. That is where the quick wins are.',
+    },
+    {
+      max: 11,
+      name: 'Ready in parts',
+      advice:
+        'Some of your business is ready for automation now and some is not. Automate the parts that already run the same way every time, and fix the rest in parallel.',
+    },
+    {
+      max: 16,
+      name: 'Ready to put AI to work',
+      advice:
+        'Your processes are solid enough for AI to pay off. Next: pick the two or three projects with the clearest return and train your team to run them.',
+    },
+  ];
+  const AREA_NOTE = {
+    'Owner dependence': [
+      'Too much waits for you. Start here.',
+      'Partly delegated. Close the gaps.',
+      'Runs without you. Good.',
+    ],
+    Process: ['Everyone does it their own way.', 'Some steps are standard.', 'Standard and followed.'],
+    Visibility: ['You are deciding blind.', 'Numbers arrive late.', 'You see your numbers.'],
+    'AI use': ['AI use is unmanaged.', 'Some rules, little training.', 'Rules and skills in place.'],
+  };
+  const form = document.getElementById('rc');
+  let last = null;
+  const show = (answers) => {
+    const score = answers.reduce((a, b) => a + b, 0);
+    const band = BANDS.find((b) => score <= b.max);
+    const box = document.getElementById('rc-result');
+    box.querySelector('[data-score]').textContent = String(score);
+    box.querySelector('[data-band]').textContent = band.name;
+    box.querySelector('[data-advice]').textContent = band.advice;
+    const areas = {};
+    QUESTIONS.forEach((q, i) => (areas[q.area] = (areas[q.area] || 0) + answers[i]));
+    box.querySelector('[data-areas]').innerHTML = Object.entries(areas)
+      .map(([name, v]) => {
+        const lvl = v <= 1 ? 0 : v <= 2 ? 1 : 2;
+        const pct = Math.round((v / 4) * 100);
+        return `<li><div class="flex justify-between gap-4 text-[15.5px]"><span class="font-semibold text-white">${name}</span><span>${AREA_NOTE[name][lvl]}</span></div><div class="mt-2 h-2 rounded-full bg-[#14513D]"><div class="h-full rounded-full ${lvl === 0 ? 'bg-[#C98A4B]' : 'bg-[#6CC24A]'}" style="width:${Math.max(pct, 6)}%"></div></div></li>`;
+      })
+      .join('');
+    box.classList.remove('hidden');
+    box.focus();
+    last = { score, band: band.name, answers };
+    window.ppTrack?.('ai_check_complete', { score, placement: 'ai_check' });
+  };
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    const answers = QUESTIONS.map((_, i) => form.elements.namedItem(`q${i}`).value);
+    const hint = document.getElementById('rc-hint');
+    if (answers.some((a) => a === '')) return hint.classList.remove('hidden');
+    hint.classList.add('hidden');
+    show(answers.map(Number));
+  });
+  document.getElementById('rc-lead').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!last) return;
+    const f = e.currentTarget;
+    const name = f.elements.namedItem('name').value.trim();
+    const company = f.elements.namedItem('company').value.trim();
+    const lines = QUESTIONS.map((q, i) => `${i + 1}. ${q.q} ${['No', 'Partly', 'Yes'][last.answers[i]]}`);
+    const body = [
+      'Hi Allan,',
+      '',
+      `I took the 2-minute AI check. My score: ${last.score} / 16 (${last.band}).`,
+      'Please send me your readout.',
+      '',
+      `Name: ${name}`,
+      `Company: ${company}`,
+      '',
+      'My answers:',
+      ...lines,
+    ].join('\n');
+    const subject = `AI check readout request${company ? `: ${company}` : ''}`;
+    window.ppTrack?.('ai_check_readout_request', { score: last.score, placement: 'ai_check' });
+    location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+  // Arriving from the homepage card: ?q0=2 pre-selects the first answer.
+  const params = new URLSearchParams(location.search);
+  QUESTIONS.forEach((_, i) => {
+    const v = params.get(`q${i}`);
+    const input = v !== null && form.querySelector(`input[name=q${i}][value="${v}"]`);
+    if (input) input.checked = true;
+  });
+  if (params.has('q0')) form.querySelector('input[name=q1]')?.closest('li')?.scrollIntoView({ block: 'center' });
+</script>
