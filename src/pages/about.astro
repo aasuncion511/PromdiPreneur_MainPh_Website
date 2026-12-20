@@ -221,11 +221,14 @@ const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.0
           ))
         }
       </div>
-      <p class="lg:col-span-2 border-t border-[#e7eae4] pt-4 text-[15px] italic text-muted">
+    </div>
+    <!-- Outside the grid so the sticky journey list stops above it instead of sliding over it. -->
+    <p class={`${wrap} mt-10`}>
+      <span class="block border-t border-[#e7eae4] pt-4 text-[15px] italic text-muted">
         Historical photographs show the founder's experience and selected engagements. They do not imply current client
         relationships or endorsements.
-      </p>
-    </div>
+      </span>
+    </p>
   </section>
 
   <CtaBand placement="about_final" />
