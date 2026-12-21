@@ -6,9 +6,18 @@
     "title": "35th Mindanao Business Conference",
     "summary": "We spotted the risk in a manual registration plan, then designed and ran QR registration, daily check-in scans, and attendance and payment reconciliation for 898 participants.",
     "steps": [
-      { "label": "Diagnose", "text": "found where a manual plan would break on the day." },
-      { "label": "Standardize", "text": "one registration flow and one check-in routine for the team." },
-      { "label": "Automate", "text": "QR passes, daily scans and reconciliation on Google tools." }
+      {
+        "label": "Diagnose",
+        "text": "found where a manual plan would break on the day."
+      },
+      {
+        "label": "Standardize",
+        "text": "one registration flow and one check-in routine for the team."
+      },
+      {
+        "label": "Automate",
+        "text": "QR passes, daily scans and reconciliation on Google tools."
+      }
     ],
     "stat": "898",
     "statLine": "participants checked in digitally at the 35th Mindanao Business Conference",
@@ -19,7 +28,7 @@
     "order": 2,
     "label": "Client, live",
     "title": "Socri Private Resort",
-    "summary": "Website, availability calendar and booking requests.",
+    "summary": "Website, availability calendar, and automatic replies and quotes for every inquiry, with serious leads flagged for follow-up. Bookings up 16% in December 2026 vs. December 2025 (founder-reported).",
     "steps": [],
     "link": "socri",
     "linkText": "socriresort.com",
