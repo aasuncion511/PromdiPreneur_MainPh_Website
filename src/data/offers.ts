@@ -29,7 +29,8 @@ export const ACADEMY_INQUIRE = '/ai-leap-academy#inquire';
 export const BPI_URL = '/business-process-improvement';
 export const LEAP_URL = '/ai-leap';
 export const AI_CHECK_URL = '/ai-check';
-export const CORE_LINE = 'Fix it first. Then AI.';
+// ™ claims the mark (no registration needed). Use ® only after the IPOPHL registration is granted.
+export const CORE_LINE = 'Fix it first. Then AI.™';
 export const ISO_FOUNDATION = 'Built on ISO 9001 · the world’s standard for quality';
 export const AUDITOR_LINE =
   'Readiness is reviewed by a licensed ISO 9001 Lead Auditor. An independent certification body decides certification.';
