@@ -1,0 +1,86 @@
+---
+/**
+ * Sourced stats band. Every figure is quoted from a named, dated, public source and linked to it.
+ * Verified against the primary pages on 21 Dec 2026. Re-check before reusing elsewhere.
+ */
+const STATS = [
+  {
+    figure: '9 in 10',
+    label: 'organizations now use AI regularly in at least one part of the business.',
+    source: 'McKinsey, The State of AI in 2026 (Aug 2026)',
+    href: 'https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai',
+  },
+  {
+    figure: '56%',
+    label: 'of CEOs say AI has delivered no significant financial benefit to date.',
+    source: 'PwC 29th Global CEO Survey (Jan 2026)',
+    href: 'https://www.pwc.com/gx/en/news-room/press-releases/2026/pwc-2026-global-ceo-survey.html',
+  },
+  {
+    figure: '66%',
+    label: 'of Filipino AI users worry they will fall behind if they don’t adapt quickly.',
+    source: 'Microsoft Work Trend Index 2026, Philippine findings (Aug 2026)',
+    href: 'https://news.microsoft.com/source/asia/2026/08/10/filipino-workers-outpace-global-peers-in-ai-driven-reinvention-new-microsoft-work-trend-index-reveals/',
+  },
+  {
+    figure: '35%',
+    label: 'of Filipino AI users say their leadership is clearly and consistently aligned on AI.',
+    source: 'Microsoft Work Trend Index 2026, Philippine findings (Aug 2026)',
+    href: 'https://news.microsoft.com/source/asia/2026/08/10/filipino-workers-outpace-global-peers-in-ai-driven-reinvention-new-microsoft-work-trend-index-reveals/',
+  },
+];
+const wrap = 'max-w-[1120px] mx-auto px-5 sm:px-8';
+---
+
+<section class="bg-[#003A1C] text-white py-20 md:py-28" aria-labelledby="s-stats">
+  <div class={wrap}>
+    <p class="pp-eyebrow-dark">What the research says</p>
+    <h2
+      id="s-stats"
+      class="mt-3 max-w-3xl !text-white text-3xl md:text-[2.6rem] font-bold tracking-[-0.02em] leading-[1.12]"
+    >
+      Almost everyone is using AI. <span class="pp-accent-dark">Few are getting paid for it.</span>
+    </h2>
+    <ul class="mt-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12 m-0 p-0 list-none">
+      {
+        STATS.map((s) => (
+          <li class="border-t border-white/20 pt-6 flex flex-col">
+            <p class="font-heading text-[2.9rem] md:text-[3.3rem] font-bold leading-none tracking-[-0.03em] text-[#5FD68B] tabular-nums">
+              {s.figure}
+            </p>
+            <p class="mt-4 text-[17px] leading-relaxed text-[#D7E6DE]">{s.label}</p>
+            <p class="mt-auto pt-5 text-[13.5px] leading-snug text-[#A9C7B8]">
+              Source:{' '}
+              <a
+                href={s.href}
+                target="_blank"
+                rel="noopener"
+                class="underline underline-offset-2 decoration-white/30 hover:decoration-white hover:text-white"
+              >
+                {s.source}
+              </a>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="mt-16 grid lg:grid-cols-[1fr_1fr] gap-6 lg:gap-16 items-start border-t border-white/15 pt-10">
+      <p class="font-heading text-2xl md:text-[1.7rem] leading-[1.25] font-bold tracking-[-0.01em] text-white">
+        The few who get results don’t bolt AI onto the old way of working. They redesign the work first.
+      </p>
+      <p class="text-[17px] leading-relaxed text-[#D7E6DE]">
+        McKinsey found that its AI high performers “fundamentally redesign workflows” instead of inserting AI into
+        existing ones. That is the whole idea behind how I work, below.
+        <span class="block mt-3 text-[13.5px] text-[#A9C7B8]"
+          >Source: <a
+            href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai"
+            target="_blank"
+            rel="noopener"
+            class="underline underline-offset-2 decoration-white/30 hover:decoration-white hover:text-white"
+            >McKinsey, The State of AI in 2026 (Aug 2026)</a
+          ></span
+        >
+      </p>
+    </div>
+  </div>
+</section>

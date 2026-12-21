@@ -46,20 +46,20 @@ const PROOF_FACTS = [
 ---
 
 <Layout metadata={metadata} services={services} schema={schema}>
-  <!-- 1. Hero: Allan leading a room (historical photo; no client named). Photo fades into forest, copy on the right. -->
+  <!-- 1. Hero: Allan leading a room (historical photo; no client named). Wider crop keeps the audience in view; the fade is narrow so it does not hide the room. -->
   <section class="relative bg-[#004C25] overflow-hidden" aria-labelledby="hero-title">
-    <div class="relative lg:absolute lg:inset-y-0 lg:left-0 lg:w-[56%]">
+    <div class="relative lg:absolute lg:inset-y-0 lg:left-0 lg:w-[53%]">
       <Image
         src={heroPhoto}
         alt="Allan Asuncion facilitating a session for a room of participants"
         widths={[640, 960, 1280, 1600, 2000]}
-        sizes="(min-width: 1024px) 56vw, 100vw"
-        class="w-full h-[280px] sm:h-[380px] lg:h-full object-cover object-[22%_30%] lg:object-[18%_30%]"
+        sizes="(min-width: 1024px) 53vw, 100vw"
+        class="w-full aspect-[4/3] sm:aspect-[16/10] lg:aspect-auto lg:h-full object-cover object-[50%_70%] lg:object-[20%_60%] xl:object-[38%_60%]"
         loading="eager"
         fetchpriority="high"
       />
       <div
-        class="hidden lg:block absolute inset-0 bg-gradient-to-l from-[#004C25] from-[10%] via-[#004C25]/75 via-[22%] to-transparent to-[42%]"
+        class="hidden lg:block absolute inset-0 bg-gradient-to-l from-[#004C25] from-[0%] via-[#004C25]/40 via-[9%] to-transparent to-[22%]"
         aria-hidden="true"
       >
       </div>

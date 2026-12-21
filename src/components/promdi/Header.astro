@@ -13,16 +13,20 @@ const isActive = (href?: string) =>
     : current === `/${trimSlash(href)}` || current.startsWith(`/${trimSlash(href)}/`));
 ---
 
-<header id="site-header" class="sticky top-0 z-40 bg-white border-b border-[#E3E6DF]">
+<header id="site-header" class="sticky top-0 z-40 bg-[#003A1C] border-b border-white/10">
   <!-- Handoff v2.4 §4: nav + small "Free 30-min check-up" link + Messenger icon + primary Beyond ChatGPT button. -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 lg:h-[72px] flex items-center gap-2 sm:gap-3">
-    <a href={getPermalink('/')} class="flex items-center min-h-[48px] shrink-0">
-      <Logo height={40} showRole={false} />
+    <a
+      href={getPermalink('/')}
+      class="flex items-center min-h-[48px] shrink-0 rounded-xl bg-white px-2.5 py-1 shadow-[0_1px_0_rgba(0,0,0,0.15)]"
+    >
+      <!-- Brand rule: the official logo sits on a light plate on dark backgrounds, never recoloured. -->
+      <Logo height={36} showRole={false} />
     </a>
 
     <nav aria-label="Main" class="hidden lg:block ml-auto">
       <ul
-        class="flex items-center gap-0 xl:gap-0.5 font-heading font-semibold text-[0.84rem] xl:text-[0.9rem] text-primary"
+        class="flex items-center gap-0 xl:gap-0.5 font-heading font-semibold text-[0.84rem] xl:text-[0.9rem] text-white/80"
       >
         {
           headerData.links.map((l) => (
@@ -30,8 +34,8 @@ const isActive = (href?: string) =>
               <a
                 href={l.href}
                 class:list={[
-                  'inline-flex items-center min-h-[44px] px-2 xl:px-3 rounded-full hover:bg-black/5 whitespace-nowrap',
-                  { 'bg-black/5 text-primary': isActive(l.href) },
+                  'inline-flex items-center min-h-[44px] px-2 xl:px-3 rounded-full hover:bg-white/10 hover:text-white whitespace-nowrap transition-colors',
+                  { 'bg-white/15 !text-white': isActive(l.href) },
                 ]}
                 aria-current={isActive(l.href) ? 'page' : undefined}
               >
@@ -48,13 +52,13 @@ const isActive = (href?: string) =>
       data-event={headerData.checkup.event}
       data-placement="header"
       data-astro-reload
-      class="hidden xl:inline-flex items-center min-h-[44px] ml-2 px-2 text-sm font-semibold text-[#004C25] underline underline-offset-4 decoration-[#754000]/60 hover:decoration-[#004C25] whitespace-nowrap"
+      class="hidden xl:inline-flex items-center min-h-[44px] ml-2 px-2 text-sm font-semibold text-white underline underline-offset-4 decoration-[#5FD68B]/70 hover:decoration-[#5FD68B] whitespace-nowrap"
       >{headerData.checkup.text}</a
     >
     <TrackedLink
       dest="messenger"
       placement="header"
-      class="hidden sm:inline-grid lg:hidden xl:inline-grid place-items-center w-11 h-11 ml-auto xl:ml-1 rounded-full text-[#004C25] hover:bg-black/5"
+      class="hidden sm:inline-grid lg:hidden xl:inline-grid place-items-center w-11 h-11 ml-auto xl:ml-1 rounded-full text-white hover:bg-white/10"
       ariaLabel="Message us on Messenger"
     >
       <Icon name="tabler:brand-messenger" class="w-6 h-6" aria-hidden="true" />
@@ -71,7 +75,7 @@ const isActive = (href?: string) =>
     <button
       type="button"
       id="pp-menu-toggle"
-      class="lg:hidden inline-grid place-items-center w-12 h-12 ml-auto sm:ml-0 rounded-xl border border-black/10 bg-white text-primary"
+      class="lg:hidden inline-grid place-items-center w-12 h-12 ml-auto sm:ml-0 rounded-xl border border-white/25 bg-transparent text-white hover:bg-white/10"
       aria-expanded="false"
       aria-controls="pp-mobile-nav"
     >
@@ -81,7 +85,7 @@ const isActive = (href?: string) =>
     </button>
   </div>
 
-  <div id="pp-mobile-nav" class="lg:hidden border-t border-black/5 bg-white" hidden>
+  <div id="pp-mobile-nav" class="lg:hidden border-t border-white/10 bg-[#003A1C]" hidden>
     <nav aria-label="Mobile" class="max-w-7xl mx-auto px-4 sm:px-6 pb-6 max-h-[calc(100dvh-64px)] overflow-y-auto">
       <a
         href={headerData.cta.href}
@@ -89,13 +93,13 @@ const isActive = (href?: string) =>
         data-placement="mobile_nav"
         class="btn-bright w-full mt-4">{headerData.cta.text}</a
       >
-      <ul class="mt-2 font-heading font-semibold text-lg text-primary">
+      <ul class="mt-2 font-heading font-semibold text-lg text-white">
         {
           headerData.links.map((l) => (
             <li>
               <a
                 href={l.href}
-                class="flex items-center min-h-[52px] border-b border-black/5"
+                class="flex items-center min-h-[52px] border-b border-white/10 aria-[current=page]:text-[#5FD68B]"
                 aria-current={isActive(l.href) ? 'page' : undefined}
               >
                 {l.text}
@@ -109,9 +113,11 @@ const isActive = (href?: string) =>
         data-event={headerData.checkup.event}
         data-placement="mobile_nav"
         data-astro-reload
-        class="btn w-full mt-5 bg-white">{headerData.checkup.text}</a
+        class="btn-ghost-dark w-full mt-5">{headerData.checkup.text}</a
       >
-      <TrackedLink dest="messenger" placement="mobile_nav" class="btn w-full mt-3">Message us on Messenger</TrackedLink>
+      <TrackedLink dest="messenger" placement="mobile_nav" class="btn-ghost-dark w-full mt-3"
+        >Message us on Messenger</TrackedLink
+      >
     </nav>
   </div>
 </header>
