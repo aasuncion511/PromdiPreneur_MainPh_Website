@@ -122,26 +122,3 @@ export const SERVICE_GROUPS = [
     example: 'PromdiPreneur Payroll and the MinBizCon QR check-in started this way.',
   },
 ];
-
-export const SERVICE_FAQS = [
-  {
-    title: 'How much does it cost?',
-    description:
-      'Our packages and monthly care plans are listed on the homepage. Not sure which fits? Take the free 5-minute Business Discovery for a recommendation, or book a free Business Systems Diagnostic with Allan. You get a written scope and price before anything starts.',
-  },
-  {
-    title: 'Do I need to buy new software?',
-    description:
-      'Not necessarily. We organize the process first, then use what you already have where it fits. Sometimes a clear checklist or a Google Sheet is the right answer.',
-  },
-  {
-    title: 'Do you use AI?',
-    description:
-      'When it’s practical—for example to draft replies or handle routine admin with a person checking. We don’t add AI to a process that isn’t organized yet.',
-  },
-  {
-    title: 'Do you only work with businesses in Cagayan de Oro?',
-    description:
-      'We are based in Cagayan de Oro and work with businesses across the Philippines. Most work can be done online.',
-  },
-];

@@ -22,8 +22,7 @@ const SEATS = ['1–9', '10–49', '50–99', '100–299', '300+'];
 const TRACKS = ['Both', 'Mostly ChatGPT', 'Mostly Claude', 'Not sure'];
 const STEPS = [
   `Email us at ${email}`,
-  'We reply within one business day with a written quote',
-  'Your company pays one invoice',
+  'We reply within one business day with seats and dates',
   'We set up access for each named employee',
 ];
 const label = 'block font-heading font-bold text-[15px] text-[#10241C]';
@@ -159,8 +158,8 @@ const req = '<span class="text-[#a3261b]" aria-hidden="true">*</span>';
     tabindex="-1"
   >
     <strong class="block font-heading text-[#004C25]">Your email is ready to send.</strong>
-    Once we receive it at {email}, we’ll reply within one business day with seats, dates and a written quote. Enrollment
-    is confirmed only after your quote is approved and paid.
+    Once we receive it at {email}, we’ll reply within one business day with seats and dates. We confirm each enrollment
+    by email before access starts.
   </div>
 </form>
 

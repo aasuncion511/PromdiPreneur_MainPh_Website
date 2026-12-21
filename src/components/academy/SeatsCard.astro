@@ -1,7 +1,7 @@
 ---
 /**
  * Academy seats (handoff v2.4 §5.4 section 10, with Allan's 21 Dec 2026 decision: no prices anywhere on the site).
- * Shows what one seat includes and what isn't included; every quotation is sent in writing by email.
+ * Shows what one seat includes and what isn't included; seats and dates are confirmed by email.
  */
 import { Icon } from 'astro-icon/components';
 export interface Props {
@@ -52,15 +52,15 @@ const { accessDays, accessMonths, inclusions, notIncluded } = Astro.props;
 
   <div class="flex flex-col gap-5">
     <article class="rounded-3xl bg-[#004C25] text-[#BFD8CC] p-7 md:p-8">
-      <h3 class="!text-white font-heading text-2xl font-extrabold">A written quotation for your team</h3>
+      <h3 class="!text-white font-heading text-2xl font-extrabold">Enrolling a team?</h3>
       <p class="mt-3 text-lg">
-        Tell us how many employees you want to enroll. We reply within one business day with a written quotation.
+        Tell us how many employees you want to enroll and when. We reply within one business day with seats and dates.
       </p>
       <a
         href="#inquire"
         data-event="cta_academy_inquiry_click"
-        data-placement="academy_team_quote"
-        class="btn-bright mt-6 w-full sm:w-auto !px-7">Request a quotation</a
+        data-placement="academy_team_seats"
+        class="btn-bright mt-6 w-full sm:w-auto !px-7">Send your headcount</a
       >
     </article>
     <article class="rounded-3xl bg-[#F7F7F3] border border-[#E6E6E1] p-7">
@@ -80,6 +80,5 @@ const { accessDays, accessMonths, inclusions, notIncluded } = Astro.props;
   </div>
 </div>
 <p class="mt-5 text-[15px] text-[#4A564F] max-w-3xl">
-  Paid by one company invoice before access starts. Can be combined with Business Process Improvement or the AI LEAP
-  Program in one written proposal.
+  Can be combined with Business Process Improvement or the AI LEAP Program.
 </p>

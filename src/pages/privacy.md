@@ -23,7 +23,7 @@ When you request a free Beyond ChatGPT seminar, the form collects your full name
 
 <h2 id="academy-inquiries">AI LEAP Academy inquiries</h2>
 
-The AI LEAP Academy inquiry form does not send anything to our website or store anything. When you press the button, it opens your own email app with a message to admin@promdipreneur.com, filled in with the details you typed: your name, job title, organization, work email, mobile number, number of employees to enroll, the tracks you're interested in, your preferred start month and your message. Nothing is sent until you press send in your email app. We use what you send only to reply to your inquiry, prepare a quotation or invoice, and set up access for enrolled employees. We don't add you to newsletters or other lists. When employees are enrolled, we keep their names, work emails, course progress and test results to run the course and to prepare the progress reports your organization receives.
+The AI LEAP Academy inquiry form does not send anything to our website or store anything. When you press the button, it opens your own email app with a message to admin@promdipreneur.com, filled in with the details you typed: your name, job title, organization, work email, mobile number, number of employees to enroll, the tracks you're interested in, your preferred start month and your message. Nothing is sent until you press send in your email app. We use what you send only to reply to your inquiry, arrange enrollment, and set up access for enrolled employees. We don't add you to newsletters or other lists. When employees are enrolled, we keep their names, work emails, course progress and test results to run the course and to prepare the progress reports your organization receives.
 
 ## The free business guide
 

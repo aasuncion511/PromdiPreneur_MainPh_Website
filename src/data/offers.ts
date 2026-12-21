@@ -33,7 +33,6 @@ export const CORE_LINE = 'Fix it first. Then AI.';
 export const ISO_FOUNDATION = 'Built on ISO 9001 · the world’s standard for quality';
 export const AUDITOR_LINE =
   'Readiness is reviewed by a licensed ISO 9001 Lead Auditor. An independent certification body decides certification.';
-export const NO_PRICE = 'Scoped and quoted in writing';
 
 export interface JourneyCard {
   label: string;
@@ -87,7 +86,7 @@ export const FREE_WAYS = [
   {
     title: 'Beyond ChatGPT',
     forWho: 'Boards, CEOs, executives and department heads',
-    line: 'A complimentary 60–90 minute executive AI seminar, on-site or online, for qualified organizations.',
+    line: 'A complimentary 60–90 minute executive AI seminar, on-site or online, for qualified organizations. Incidental expenses are covered by the host.',
     cta: CTA_M2A.long,
     href: SEMINAR_URL,
     event: 'cta_beyond_chatgpt_click',

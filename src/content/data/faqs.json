@@ -7,13 +7,6 @@
     "a": "Usually not at the start. I begin with the tools you already have, like Google Workspace, Excel, Messenger or your current system, and recommend new software only where it clearly pays for itself."
   },
   {
-    "id": "home-cost",
-    "page": "home",
-    "order": 2,
-    "q": "How much does it cost?",
-    "a": "Every program is scoped first, then quoted in a written proposal with fixed deliverables before any work starts. For the AI LEAP Academy, email us your headcount and we reply with a written quotation."
-  },
-  {
     "id": "home-everything",
     "page": "home",
     "order": 3,
@@ -102,7 +95,7 @@
     "page": "academy",
     "order": 7,
     "q": "Does it renew automatically?",
-    "a": "No. Renewal is always your choice, with a new quote."
+    "a": "No. Renewal is always your choice."
   },
   {
     "id": "ac-systems",
