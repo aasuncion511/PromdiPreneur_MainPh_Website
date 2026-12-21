@@ -6,7 +6,7 @@ import SeminarRequestForm from '~/components/m2a/SeminarRequestForm.astro';
 import RequestByEmail from '~/components/m2a/RequestByEmail.astro';
 import seminarPhoto from '~/assets/images/rebuild/allan-briefing-team.jpg';
 
-import { SEMINAR_AGENDA, SEMINAR_SEES } from '~/data/offers';
+import { ACADEMY_URL, BPI_URL, LEAP_URL, SEMINAR_AGENDA, SEMINAR_SEES } from '~/data/offers';
 
 // Rebuild v1 §5.2: the most important page. "Beyond ChatGPT" replaces the old seminar name everywhere.
 const metadata = {
@@ -16,12 +16,41 @@ const metadata = {
     'A free 60–90 minute seminar for your board and leadership team: AI in plain language, a live demo, where AI pays off, and how to use it safely.',
   openGraph: { images: [{ url: '~/assets/images/og/beyond-chatgpt.png', width: 1200, height: 630 }] },
 };
-const services = [
+// §7A item 2: a Service with a free Offer, not Event (the seminar is booked privately, with no public date or venue).
+const schema = [
   {
+    '@type': 'Service',
     name: 'Beyond ChatGPT',
     description:
       'A complimentary 60–90 minute executive AI seminar for the board and leadership team of cooperatives and corporations.',
-    url: '/beyond-chatgpt',
+    url: 'https://promdipreneur.com/beyond-chatgpt',
+    provider: { '@id': 'https://promdipreneur.com/#organization' },
+    areaServed: 'PH',
+    audience: { '@type': 'BusinessAudience', name: 'Cooperatives and corporations' },
+    offers: { '@type': 'Offer', price: 0, priceCurrency: 'PHP', availability: 'https://schema.org/InStock' },
+  },
+];
+const AFTER = [
+  {
+    k: 'Fix how work runs',
+    title: 'Business Process Improvement',
+    line: 'Diagnose, standardize and get a clear roadmap, ISO 9001 aligned.',
+    href: BPI_URL,
+    offering: 'business_process_improvement',
+  },
+  {
+    k: 'Put AI to work',
+    title: 'AI LEAP Program',
+    line: 'Learn, Equip, Automate, Partner, with a person in control.',
+    href: LEAP_URL,
+    offering: 'ai_leap_program',
+  },
+  {
+    k: 'Train your people',
+    title: 'AI LEAP Academy',
+    line: 'Recorded ChatGPT and Claude courses for your employees.',
+    href: ACADEMY_URL,
+    offering: 'ai_leap_academy',
   },
 ];
 // The online form goes live once the Google Sheet is connected (docs/GOOGLE_SETUP.md): set PUBLIC_SEMINAR_FORM_LIVE=1
@@ -39,18 +68,20 @@ const wrap = 'max-w-[1120px] mx-auto px-5 sm:px-8';
 const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.02em] text-[#10241C]';
 ---
 
-<Layout metadata={metadata} services={services}>
+<Layout metadata={metadata} schema={schema}>
   <PageHero
     id="bc-title"
     photo={seminarPhoto}
     alt="Allan Asuncion briefing the event team at the 35th Mindanao Business Conference"
     position="66% 15%"
+    full
   >
+    <p class="pp-eyebrow-dark">Free seminar · For boards and leadership teams</p>
     <h1
       id="bc-title"
-      class="!text-white text-[2.5rem] sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.025em] leading-[1.06]"
+      class="mt-4 !text-white text-[2.5rem] sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.025em] leading-[1.06]"
     >
-      Beyond ChatGPT
+      Beyond <span class="pp-accent-dark">ChatGPT</span>
     </h1>
     <p class="mt-6 text-lg md:text-xl leading-relaxed text-[#D7E6DE] max-w-2xl">
       What AI can really do for your organization, and how to get it right the first time.
@@ -74,7 +105,8 @@ const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.0
 
   <section class="bg-[#F7F7F3] py-20 md:py-28" aria-labelledby="see-title">
     <div class={wrap}>
-      <h2 id="see-title" class={h2}>A practical preview, in plain language</h2>
+      <p class="pp-eyebrow">What your leaders see</p>
+      <h2 id="see-title" class={`${h2} mt-3`}>A practical preview, <span class="pp-accent">in plain language</span></h2>
       <ul class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 m-0 p-0 list-none">
         {
           SEMINAR_SEES.map((s) => (
@@ -92,7 +124,8 @@ const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.0
   <section class="bg-white py-20 md:py-28" aria-labelledby="agenda-title">
     <div class={`${wrap} grid lg:grid-cols-[.8fr_1.2fr] gap-10 lg:gap-16`}>
       <div>
-        <h2 id="agenda-title" class={h2}>{total} minutes, start to finish</h2>
+        <p class="pp-eyebrow">Agenda</p>
+        <h2 id="agenda-title" class={`${h2} mt-3`}>{total} minutes, <span class="pp-accent">start to finish</span></h2>
         <p class="mt-4 text-lg">We shorten it to 60 minutes when your board’s schedule is tight.</p>
         <h3 class="mt-10 text-2xl font-extrabold">Who it’s for</h3>
         <p class="mt-3 text-lg">
@@ -123,7 +156,8 @@ const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.0
 
   <section id="request" class="bg-[#F7F7F3] py-20 md:py-28" aria-labelledby="request-title">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
-      <h2 id="request-title" class={h2}>Request your free seminar</h2>
+      <p class="pp-eyebrow">Request</p>
+      <h2 id="request-title" class={`${h2} mt-3`}>Request your <span class="pp-accent">free seminar</span></h2>
       <p class="mt-4 text-lg">
         Tell us about your organization. We confirm the date and format by email, usually within one business day.
       </p>
@@ -170,31 +204,36 @@ const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.0
   </section>
   <section class="bg-white py-20 md:py-28" aria-labelledby="after-title">
     <div class={wrap}>
-      <h2 id="after-title" class={`${h2} max-w-3xl`}>Most organizations leave with a clear first step</h2>
-      <p class="mt-4 text-lg max-w-3xl">If you want help, we’ll show you two ways forward. No obligation.</p>
-      <ul class="mt-8 grid md:grid-cols-2 gap-4 m-0 p-0 list-none">
-        <li class="rounded-2xl bg-[#004C25] text-[#e4efe9] p-6">
-          <p class="font-heading text-sm font-bold text-[#E2C29B]">Full program</p>
-          <a
-            href="/manual-to-ai"
-            data-event="program_click"
-            data-placement="seminar_after"
-            class="mt-1 block font-heading text-2xl font-extrabold !text-white underline-offset-4 hover:underline"
-            >Manual <span aria-hidden="true">→</span><span class="sr-only">to</span> AI</a
-          >
-          <p class="mt-2">Review → Fix → Plan → Automate</p>
-        </li>
-        <li class="rounded-2xl bg-white border border-[#E6E6E1] p-6">
-          <p class="font-heading text-sm font-bold text-[#754000]">AI training only</p>
-          <a
-            href="/ai-leap"
-            data-event="leap_click"
-            data-placement="seminar_after"
-            class="mt-1 block font-heading text-2xl font-extrabold text-[#004C25] underline-offset-4 hover:underline"
-            >AI LEAP</a
-          >
-          <p class="mt-2">Learn → Equip → Automate → Partner</p>
-        </li>
+      <p class="pp-eyebrow">What happens after</p>
+      <h2 id="after-title" class={`${h2} mt-3 max-w-3xl`}>
+        Most leadership teams leave with <span class="pp-accent">a clear first step</span>
+      </h2>
+      <p class="mt-4 text-lg max-w-3xl">
+        If you want help, there are three ways forward, and no obligation: Business Process Improvement to fix how work
+        runs, the AI LEAP Program to put AI to work, and the AI LEAP Academy to train your people.
+      </p>
+      <ul class="mt-10 grid md:grid-cols-3 gap-4 m-0 p-0 list-none">
+        {
+          AFTER.map((c) => (
+            <li class="pp-card-edge p-6 flex flex-col">
+              <p class="font-heading text-sm font-bold text-[#754000]">{c.k}</p>
+              <h3 class="mt-1 text-xl font-extrabold text-[#10241C]">{c.title}</h3>
+              <p class="mt-2 flex-1">{c.line}</p>
+              <a
+                href={c.href}
+                data-event="offering_card_click"
+                data-offering={c.offering}
+                data-placement="seminar_after"
+                class="pp-text-link mt-4"
+              >
+                <span>
+                  Learn more<span class="sr-only"> about {c.title}</span>
+                </span>
+                <Icon name="tabler:arrow-right" class="w-4 h-4" aria-hidden="true" />
+              </a>
+            </li>
+          ))
+        }
       </ul>
     </div>
   </section>

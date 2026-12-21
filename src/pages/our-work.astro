@@ -11,6 +11,8 @@ import minbizCrew from '~/assets/images/rebuild/minbizcon-team.jpg';
 import socriSite from '~/assets/images/hub/socri-site-hero-1200.webp';
 import freshSite from '~/assets/images/hub/freshstart-site-hero-1200.webp';
 import payrollDash from '~/assets/images/hub/payroll-dashboard-demo.webp';
+import { getCases } from '~/lib/academy';
+import type { DestinationId } from '~/data/brand';
 
 // Rebuild v1 §5.5: verified proof only (guardrail 5). K-Egg, the Digital Store, the kits and the other
 // SME projects were removed from this page for the corporate buyer; they stay on the portfolio.
@@ -24,21 +26,15 @@ const metadata = {
     'Real systems in our own businesses and for clients: the 35th Mindanao Business Conference QR check-in, Socri Private Resort and Fresh Start Cleaning Services.',
   openGraph: { images: [{ url: '~/assets/images/og/our-work.png', width: 1200, height: 630 }] },
 };
-const TRACK = [
-  {
-    title: '5LINX Mabuhay',
-    text: 'Pioneered the company’s first Asian operation. The 2015 launch reached 4.5 million pesos in gross sales in 2 months.',
-    note: 'Founder-reported gross sales, not profit.',
-  },
-  {
-    title: 'Javita Philippines',
-    text: 'Importation, distribution, warehousing and SOPs for a US company’s Philippine operation.',
-  },
-  {
-    title: 'MCM Global Solutions',
-    text: 'B2B bills payment and travel platform, with API deals with Bayad Center, Globe and Via Philippines.',
-  },
+// Handoff v2.4 §7A item 1: case text comes from the caseStudies collection (src/content/data/case-studies.json).
+const cases = await getCases();
+const byId = Object.fromEntries(cases.map((c) => [c.id, c]));
+const mbc = byId.minbizcon;
+const LIVE = [
+  { c: byId.socri, img: socriSite, alt: 'The live Socri Private Resort website' },
+  { c: byId.freshstart, img: freshSite, alt: 'The live Fresh Start Cleaning Services website' },
 ];
+const TRACK = cases.filter((c) => c.kind === 'track');
 const wrap = 'max-w-[1120px] mx-auto px-5 sm:px-8';
 const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.02em] text-[#10241C]';
 const imgCls = 'w-full aspect-[16/10] object-cover object-top rounded-2xl';
@@ -50,10 +46,12 @@ const imgCls = 'w-full aspect-[16/10] object-cover object-top rounded-2xl';
     photo={minbizDesk}
     alt="Guests checking in at the QR registration desk, 35th Mindanao Business Conference"
     position="82% 40%"
+    full
   >
+    <p class="pp-eyebrow-dark">Our work</p>
     <h1
       id="work-title"
-      class="!text-white text-[2.5rem] sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.025em] leading-[1.06]"
+      class="mt-4 !text-white text-[2.5rem] sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.025em] leading-[1.06]"
     >
       We build and run real systems
     </h1>
@@ -64,21 +62,19 @@ const imgCls = 'w-full aspect-[16/10] object-cover object-top rounded-2xl';
   <section class="bg-[#F7F7F3] py-20 md:py-28" aria-labelledby="mbc-title">
     <div class={`${wrap} grid lg:grid-cols-2 gap-10 items-center`}>
       <div>
-        <p class="block text-sm font-semibold text-[#754000]">Official digital check-in partner, 2026</p>
-        <h2 id="mbc-title" class={`${h2} mt-2`}>35th Mindanao Business Conference</h2>
-        <p class="mt-4 text-lg">
-          We spotted the risk in a manual registration plan, then designed and ran QR registration, daily check-in
-          scans, and attendance and payment reconciliation for 898 participants.
-        </p>
+        <p class="pp-eyebrow">{mbc.label}</p>
+        <h2 id="mbc-title" class={`${h2} mt-3`}>{mbc.title}</h2>
+        <p class="mt-4 text-lg">{mbc.summary}</p>
         <ul class="mt-5 space-y-2 text-[16px]">
-          <li><strong class="text-[#004C25]">Review:</strong> found where a manual plan would break on the day.</li>
-          <li>
-            <strong class="text-[#004C25]">Fix:</strong> one registration flow and one check-in routine for the team.
-          </li>
-          <li>
-            <strong class="text-[#004C25]">Automate:</strong> QR passes, daily scans and reconciliation on Google tools.
-          </li>
+          {
+            mbc.steps.map((st) => (
+              <li>
+                <strong class="text-[#004C25]">{st.label}:</strong> {st.text}
+              </li>
+            ))
+          }
         </ul>
+        <p class="mt-5 text-[16px] font-semibold text-[#0E7A3A]">Fix the process, then automate it.</p>
       </div>
       <Image
         src={minbizTeam}
@@ -106,41 +102,28 @@ const imgCls = 'w-full aspect-[16/10] object-cover object-top rounded-2xl';
 
   <section class="bg-white py-20 md:py-28" aria-label="Client and own-company systems">
     <div class={`${wrap} grid md:grid-cols-2 gap-10`}>
-      <article>
-        <Image
-          src={socriSite}
-          alt="The live Socri Private Resort website"
-          widths={[480, 900]}
-          sizes="(min-width: 768px) 50vw, 100vw"
-          class={imgCls}
-          loading="lazy"
-        />
-        <p class="block text-sm font-semibold text-[#754000] mt-6">Client, live</p>
-        <h2 class="text-2xl md:text-3xl font-extrabold">Socri Private Resort</h2>
-        <p class="mt-3 text-lg">Website, availability calendar and booking requests.</p>
-        <TrackedLink dest="socri" placement="our_work" class="pp-text-link mt-2"
-          >socriresort.com <Icon name="tabler:arrow-right" class="w-4 h-4" aria-hidden="true" /></TrackedLink
-        >
-      </article>
-      <article>
-        <Image
-          src={freshSite}
-          alt="The live Fresh Start Cleaning Services website"
-          widths={[480, 900]}
-          sizes="(min-width: 768px) 50vw, 100vw"
-          class={imgCls}
-          loading="lazy"
-        />
-        <p class="block text-sm font-semibold text-[#754000] mt-6">Our own company, live</p>
-        <h2 class="text-2xl md:text-3xl font-extrabold">Fresh Start Cleaning Services</h2>
-        <p class="mt-3 text-lg">
-          The live test bed for our systems: inquiries, quotes, crews and follow-up on one system. Every workflow we
-          recommend runs here first.
-        </p>
-        <TrackedLink dest="freshStartSite" placement="our_work" class="pp-text-link mt-2"
-          >freshstartclean.shop <Icon name="tabler:arrow-right" class="w-4 h-4" aria-hidden="true" /></TrackedLink
-        >
-      </article>
+      {
+        LIVE.map(({ c, img, alt }) => (
+          <article>
+            <Image
+              src={img}
+              alt={alt}
+              widths={[480, 900]}
+              sizes="(min-width: 768px) 50vw, 100vw"
+              class={imgCls}
+              loading="lazy"
+            />
+            <p class="pp-eyebrow mt-6">{c.label}</p>
+            <h2 class="mt-2 text-2xl md:text-3xl font-extrabold">{c.title}</h2>
+            <p class="mt-3 text-lg">{c.summary}</p>
+            {c.link && (
+              <TrackedLink dest={c.link as DestinationId} placement="our_work" class="pp-text-link mt-2">
+                {c.linkText} <Icon name="tabler:arrow-right" class="w-4 h-4" aria-hidden="true" />
+              </TrackedLink>
+            )}
+          </article>
+        ))
+      }
       {
         SHOW_PAYROLL && (
           <article>
@@ -163,13 +146,14 @@ const imgCls = 'w-full aspect-[16/10] object-cover object-top rounded-2xl';
 
   <section class="bg-[#F7F7F3] py-20 md:py-28" aria-labelledby="track-title">
     <div class={wrap}>
-      <h2 id="track-title" class={h2}>Operations built from scratch</h2>
+      <p class="pp-eyebrow">Track record</p>
+      <h2 id="track-title" class={`${h2} mt-3`}>Operations built <span class="pp-accent">from scratch</span></h2>
       <div class="mt-10 grid md:grid-cols-3 gap-4">
         {
           TRACK.map((t) => (
-            <div class="rounded-2xl bg-white border border-[#E6E6E1] p-6">
+            <div class="pp-card-edge p-6">
               <h3 class="text-xl font-extrabold">{t.title}</h3>
-              <p class="mt-2">{t.text}</p>
+              <p class="mt-2">{t.summary}</p>
               {t.note && <p class="mt-2 text-sm italic text-muted">{t.note}</p>}
             </div>
           ))

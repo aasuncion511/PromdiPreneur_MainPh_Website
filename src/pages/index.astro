@@ -3,27 +3,36 @@ import Layout from '~/layouts/PageLayout.astro';
 import HomeBody from '~/components/home/HomeBody.astro';
 import { Image } from 'astro:assets';
 import heroPhoto from '~/assets/images/rebuild/allan-presenting-wide.jpg';
-import { CHECKUP_URL } from '~/data/offers';
+import { ACADEMY_URL, CHECKUP_URL, CTA_M2A, SEMINAR_URL } from '~/data/offers';
+import { getFaqs } from '~/lib/academy';
 
-// Virtual Allan (2026-12-20): Owner/GM first, AI hook with operations underneath, first person, free check-up as the main action.
+// Handoff v2.4 §5.1: three programs, one approach. Founder hero photo kept from the live home.
 const metadata = {
-  title: 'PromdiPreneur | Where Should AI Start in Your Business? Allan Asuncion Shows You',
+  title: 'PromdiPreneur | Business Transformation & AI Solutions for Cooperatives and Corporations',
   ignoreTitleTemplate: true,
   description:
-    'For business owners and general managers: find out where AI fits in your business and what to fix first. Take the free 2-minute AI check or book a free 30-minute check-up with Allan Asuncion.',
+    'Fix how work runs, put AI to work safely, and train your people to use it well. Three programs, one approach: fix it first, then AI. Start free.',
   openGraph: { images: [{ url: '~/assets/images/og/home.png', width: 1200, height: 630 }] },
 };
 const services = [
   {
-    name: 'Manual → AI',
+    name: 'Business Process Improvement',
     description:
-      'Review, Fix, Plan, Automate: fix the process first, then add AI that pays off, on an ISO 9001 foundation.',
-    url: '/manual-to-ai',
+      'Diagnose, Standardize and Blueprint: make work clear, consistent and controlled, ISO 9001 aligned with certification optional.',
+    url: '/business-process-improvement',
   },
   {
-    name: 'AI LEAP',
-    description: 'Learn, Equip, Automate, Partner: put AI to work across your organization, one stage at a time.',
+    name: 'AI LEAP Program',
+    description:
+      'Learn, Equip, Automate, Partner: we implement AI in your workflows with human approval, testing and handover.',
     url: '/ai-leap',
+  },
+];
+const faqs = await getFaqs('home');
+const schema = [
+  {
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
   },
 ];
 // Redesign v2 (Allan, 2026-12-19, tellix.ai as the bar): one 1120px column, white and light-grey bands,
@@ -32,11 +41,11 @@ const wrap = 'max-w-[1120px] mx-auto px-5 sm:px-8';
 const PROOF_FACTS = [
   { figure: '898', label: 'participants checked in digitally at the 35th Mindanao Business Conference' },
   { figure: '20+', label: 'years running operations, distribution and service businesses' },
-  { figure: 'ISO 9001', label: 'foundation, with readiness reviewed by a licensed Lead Auditor' },
+  { figure: 'ISO 9001', label: 'aligned, with readiness reviewed by a licensed Lead Auditor' },
 ];
 ---
 
-<Layout metadata={metadata} services={services}>
+<Layout metadata={metadata} services={services} schema={schema}>
   <!-- 1. Hero: Allan leading a room (historical photo; no client named). Photo fades into forest, copy on the right. -->
   <section class="relative bg-[#004C25] overflow-hidden" aria-labelledby="hero-title">
     <div class="relative lg:absolute lg:inset-y-0 lg:left-0 lg:w-[56%]">
@@ -67,33 +76,41 @@ const PROOF_FACTS = [
     </div>
     <div class={`${wrap} relative py-12 md:py-16 lg:py-32 lg:min-h-[640px] lg:flex lg:justify-end lg:items-center`}>
       <div class="lg:w-[45%] lg:max-w-[510px]">
-        <p class="text-sm font-semibold text-[#A9C7B8]">Allan Asuncion, founder of PromdiPreneur</p>
+        <p class="pp-eyebrow-dark">Business Transformation &amp; AI Solutions · ISO 9001 aligned</p>
         <h1
           id="hero-title"
-          class="mt-3 !text-white text-[2.5rem] sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.025em] leading-[1.06]"
+          class="mt-4 !text-white text-[2.4rem] sm:text-5xl lg:text-[3.1rem] font-bold tracking-[-0.025em] leading-[1.06]"
         >
-          You know AI can help your business. <span class="text-[#5FD68B]">I’ll show you where to start.</span>
+          Fix how your organization works. <span class="text-[#5FD68B]">Then put AI to work.</span>
         </h1>
         <p class="mt-6 text-lg md:text-xl leading-relaxed text-[#D7E6DE]">
-          Most owners I meet want AI but don’t know where it fits. Usually the answer isn’t a new tool. It’s fixing how
-          the work runs first, so AI has something solid to speed up.
+          I help cooperatives and corporations improve their processes, implement AI safely, and train their people to
+          use it well. Choose one program, or combine them.
         </p>
         <div id="hero-ctas" class="mt-8 flex flex-col sm:flex-row lg:flex-col xl:flex-row xl:flex-wrap gap-3">
+          <a
+            href={SEMINAR_URL}
+            data-event="cta_beyond_chatgpt_click"
+            data-placement="home_hero"
+            class="btn-bright text-base md:text-lg !px-7 whitespace-nowrap">{CTA_M2A.long}</a
+          >
           <a
             href={CHECKUP_URL}
             data-event="checkup_click"
             data-placement="home_hero"
-            class="btn-bright text-base md:text-lg !px-7 whitespace-nowrap">Book a free 30-min check-up</a
-          >
-          <a
-            href="/ai-check"
-            data-event="ai_check_start"
-            data-placement="home_hero"
             class="btn-ghost-dark !bg-[#004C25] hover:!bg-[#14513D] text-base md:text-lg !px-6 whitespace-nowrap"
-            >Take the 2-minute AI check</a
+            >{CTA_M2A.checkup}</a
           >
         </div>
-        <p class="mt-6 text-[15px] text-[#A9C7B8]">One-on-one with me, online. You leave with a clear first step.</p>
+        <p class="mt-6 text-[15px] text-[#BFD8CC]">
+          HR or L&amp;D? <a
+            href={ACADEMY_URL}
+            data-event="offering_card_click"
+            data-offering="ai_leap_academy"
+            data-placement="home_hero"
+            class="font-semibold text-white underline underline-offset-4">See the AI LEAP Academy</a
+          >
+        </p>
       </div>
     </div>
   </section>
@@ -114,5 +131,5 @@ const PROOF_FACTS = [
     </ul>
   </section>
 
-  <HomeBody />
+  <HomeBody faqs={faqs} />
 </Layout>

@@ -114,8 +114,16 @@ export const FREE_WAYS = [
 ];
 
 // ---------- Offering 1: Business Process Improvement (§3.2) ----------
-export const BPI_START: JourneyCard = { label: 'Today', title: 'Inconsistent', line: 'Every branch and person does it differently.' };
-export const BPI_RESULT: JourneyCard = { label: 'Result', title: 'Clear, consistent, controlled', line: 'Work runs well, even when key people step away.' };
+export const BPI_START: JourneyCard = {
+  label: 'Today',
+  title: 'Inconsistent',
+  line: 'Every branch and person does it differently.',
+};
+export const BPI_RESULT: JourneyCard = {
+  label: 'Result',
+  title: 'Clear, consistent, controlled',
+  line: 'Work runs well, even when key people step away.',
+};
 export const BPI_BAR = 'ISO 9001 aligned · certification optional';
 export const BPI_STEPS: JourneyStep[] = [
   {
@@ -148,7 +156,11 @@ export const OUTCOMES = [
   { title: 'Consistency', line: 'It is done the same way every time.', icon: 'tabler:repeat' },
   { title: 'Controls', line: 'Records and accountability.', icon: 'tabler:shield-check' },
   { title: 'Capability', line: 'A trained team.', icon: 'tabler:users' },
-  { title: 'Readiness', line: 'Evidence ready for review. Readiness is not certification.', icon: 'tabler:clipboard-check' },
+  {
+    title: 'Readiness',
+    line: 'Evidence ready for review. Readiness is not certification.',
+    icon: 'tabler:clipboard-check',
+  },
 ];
 export const STAY_WITH_YOU = [
   { title: 'Train your team', line: 'Hands-on AI and system training.', icon: 'tabler:school' },

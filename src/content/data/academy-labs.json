@@ -1,10 +1,66 @@
 [
-  { "id": "lending", "order": 1, "title": "Cooperative lending and membership", "line": "Check loan files for missing requirements and log exceptions. People still approve every loan.", "icon": "tabler:building-bank", "status": "available" },
-  { "id": "finance", "order": 2, "title": "Accounting and finance", "line": "Reconcile expenses, explain variances, draft the narrative, and verify every figure.", "icon": "tabler:calculator", "status": "available" },
-  { "id": "hr", "order": 3, "title": "HR and learning", "line": "Draft onboarding plans, job descriptions and training guides. No automated hiring decisions.", "icon": "tabler:users", "status": "available" },
-  { "id": "ops", "order": 4, "title": "Operations and quality", "line": "Draft SOPs, process maps and corrective actions for the owner to validate.", "icon": "tabler:settings-check", "status": "available" },
-  { "id": "sales", "order": 5, "title": "Sales and marketing", "line": "Write proposals and campaign briefs, and verify every claim.", "icon": "tabler:speakerphone", "status": "available" },
-  { "id": "service", "order": 6, "title": "Customer and member service", "line": "Sort feedback and draft replies that a person approves.", "icon": "tabler:message-check", "status": "available" },
-  { "id": "admin", "order": 7, "title": "Administration", "line": "Turn meetings into minutes, action logs and weekly reports.", "icon": "tabler:clipboard-list", "status": "available" },
-  { "id": "exec", "order": 8, "title": "Executives and managers", "line": "Summarize board reports, review KPIs and lay out decision options.", "icon": "tabler:presentation-analytics", "status": "available" }
+  {
+    "id": "lending",
+    "order": 1,
+    "title": "Cooperative lending and membership",
+    "line": "Check loan files for missing requirements and log exceptions. People still approve every loan.",
+    "icon": "tabler:building-bank",
+    "status": "available"
+  },
+  {
+    "id": "finance",
+    "order": 2,
+    "title": "Accounting and finance",
+    "line": "Reconcile expenses, explain variances, draft the narrative, and verify every figure.",
+    "icon": "tabler:calculator",
+    "status": "available"
+  },
+  {
+    "id": "hr",
+    "order": 3,
+    "title": "HR and learning",
+    "line": "Draft onboarding plans, job descriptions and training guides. No automated hiring decisions.",
+    "icon": "tabler:users",
+    "status": "available"
+  },
+  {
+    "id": "ops",
+    "order": 4,
+    "title": "Operations and quality",
+    "line": "Draft SOPs, process maps and corrective actions for the owner to validate.",
+    "icon": "tabler:settings-check",
+    "status": "available"
+  },
+  {
+    "id": "sales",
+    "order": 5,
+    "title": "Sales and marketing",
+    "line": "Write proposals and campaign briefs, and verify every claim.",
+    "icon": "tabler:speakerphone",
+    "status": "available"
+  },
+  {
+    "id": "service",
+    "order": 6,
+    "title": "Customer and member service",
+    "line": "Sort feedback and draft replies that a person approves.",
+    "icon": "tabler:message-check",
+    "status": "available"
+  },
+  {
+    "id": "admin",
+    "order": 7,
+    "title": "Administration",
+    "line": "Turn meetings into minutes, action logs and weekly reports.",
+    "icon": "tabler:clipboard-list",
+    "status": "available"
+  },
+  {
+    "id": "exec",
+    "order": 8,
+    "title": "Executives and managers",
+    "line": "Summarize board reports, review KPIs and lay out decision options.",
+    "icon": "tabler:presentation-analytics",
+    "status": "available"
+  }
 ]

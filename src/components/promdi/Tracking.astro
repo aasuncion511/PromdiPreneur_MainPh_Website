@@ -45,7 +45,16 @@ const anyAnalytics = Boolean(config.ga4 || config.umamiSrc);
   (() => {
     const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
     // Handoff v2.4 §7A item 4: band / stage / offering are coarse labels, never personal data.
-    const ALLOWED = ['placement', 'link_destination', 'form', 'error_type', 'suggested_stage', 'band', 'stage', 'offering'];
+    const ALLOWED = [
+      'placement',
+      'link_destination',
+      'form',
+      'error_type',
+      'suggested_stage',
+      'band',
+      'stage',
+      'offering',
+    ];
     const safely = (fn, fallback = null) => {
       try {
         return fn();

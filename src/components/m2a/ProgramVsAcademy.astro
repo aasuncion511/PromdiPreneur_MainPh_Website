@@ -1,0 +1,46 @@
+---
+/** Program or Academy? (handoff v2.4 §5.4 section 11, reused on /ai-leap). The Academy price comes from the collection. */
+import { getAcademy } from '~/lib/academy';
+const a = await getAcademy();
+const ROWS = [
+  { k: 'What it is', p: 'We implement AI in your workflows', a: 'Your employees build AI skills' },
+  { k: 'Format', p: 'Project, done with your team', a: 'Recorded, self-paced courses' },
+  { k: 'Who it’s for', p: 'Teams whose processes will use AI', a: 'Any employee, from staff to managers' },
+  { k: 'You get', p: 'Working AI workflows, rules and handover', a: 'Skills, practice, tests and certificates' },
+  { k: 'Price', p: 'Per project, written proposal', a: `${a.priceLabel} per employee, ${a.accessMonths} months` },
+];
+---
+
+<div class="overflow-x-auto rounded-2xl border border-[#E6E6E1] bg-white" data-price-ok>
+  <table class="w-full min-w-[560px] text-left text-[16px]">
+    <caption class="sr-only">AI LEAP Program compared with the AI LEAP Academy</caption>
+    <thead>
+      <tr class="bg-[#F7F7F3]">
+        <th scope="col" class="p-4 w-[22%]"><span class="sr-only">Compare</span></th>
+        <th scope="col" class="p-4 font-heading text-lg font-extrabold text-[#004C25]">
+          <a href="/ai-leap" class="hover:underline underline-offset-4">AI LEAP Program</a>
+        </th>
+        <th scope="col" class="p-4 font-heading text-lg font-extrabold text-[#004C25]">
+          <a href="/ai-leap-academy" class="hover:underline underline-offset-4">AI LEAP Academy</a>
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      {
+        ROWS.map((r) => (
+          <tr class="border-t border-[#E6E6E1]">
+            <th scope="row" class="p-4 font-heading font-bold text-[#754000] align-top">
+              {r.k}
+            </th>
+            <td class="p-4 align-top">{r.p}</td>
+            <td class="p-4 align-top">{r.a}</td>
+          </tr>
+        ))
+      }
+    </tbody>
+  </table>
+</div>
+<p class="mt-5 text-[16px] text-[#3E4A44] max-w-3xl">
+  Buy either one, or both. Every AI LEAP Program project already includes the training people need to run what we build.
+  The Academy goes further, across the whole workforce.
+</p>

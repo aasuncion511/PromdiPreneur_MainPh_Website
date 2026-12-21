@@ -21,13 +21,17 @@ Please don't send sensitive information such as government ID numbers, health de
 
 When you request a free Beyond ChatGPT seminar, the form collects your full name, job title, organization name and type, work email and mobile number, plus optional details: number of branches or sites, number of employees, preferred format and month, expected attendees, and what you want your leaders to learn. We also record your agreement to be contacted about the request, the page you came from and any campaign tags. We use this only to confirm fit, date and format, and to follow up on that request. It is saved in a private Google Sheet in our Google Workspace account, and an email alert goes to admin@promdipreneur.com. We don't add you to newsletters or other lists from this form. **Online requests open only after the form is switched on; until then nothing is collected from it.**
 
+<h2 id="academy-inquiries">AI LEAP Academy inquiries</h2>
+
+The AI LEAP Academy inquiry form does not send anything to our website or store anything. When you press the button, it opens your own email app with a message to admin@promdipreneur.com, filled in with the details you typed: your name, job title, organization, work email, mobile number, number of employees to enroll, the tracks you're interested in, your preferred start month and your message. Nothing is sent until you press send in your email app. We use what you send only to reply to your inquiry, prepare a quotation or invoice, and set up access for enrolled employees. We don't add you to newsletters or other lists. When employees are enrolled, we keep their names, work emails, course progress and test results to run the course and to prepare the progress reports your organization receives.
+
 ## The free business guide
 
 When requests for the free guide are open, the form collects your first name, email, type of business and optional business name, plus your agreement to receive the guide and a few follow-up tips by email. You can unsubscribe from those emails at any time. **The guide form is not active yet; nothing is collected from it until it opens.**
 
 ## How we use it
 
-Only to answer your inquiry or seminar request, or send the guide you asked for, to follow up on that same conversation, and to understand which channels bring people to us. We don't sell your information. We never treat permission for email as permission for SMS, calls or WhatsApp.
+Only to answer your inquiry, seminar request or Academy inquiry, or send the guide you asked for, to follow up on that same conversation, and to understand which channels bring people to us. We don't sell your information. We never treat permission for email as permission for SMS, calls or WhatsApp.
 
 ## Where it is kept and who can see it
 

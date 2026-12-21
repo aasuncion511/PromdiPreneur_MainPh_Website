@@ -33,5 +33,5 @@ export async function getFaqs(page: 'home' | 'academy') {
 }
 
 export async function getCases() {
-  return (await getCollection('caseStudies')).map((e) => ({ id: e.id, ...e.data })).sort((a, b) => a.order - b.order);
+  return (await getCollection('caseStudies')).map((e) => e.data).sort((a, b) => a.order - b.order);
 }

@@ -5,40 +5,51 @@ import Layout from '~/layouts/PageLayout.astro';
 import JourneyDiagram from '~/components/m2a/JourneyDiagram.astro';
 import StepCards from '~/components/m2a/StepCards.astro';
 import StageSelfCheck from '~/components/m2a/StageSelfCheck.astro';
+import ProgramVsAcademy from '~/components/m2a/ProgramVsAcademy.astro';
 import CtaBand from '~/components/m2a/CtaBand.astro';
 import leapPhoto from '~/assets/images/rebuild/allan-facilitating-session.jpg';
 import {
+  ACADEMY_URL,
+  BPI_URL,
   CHECKUP_URL,
   CTA_M2A,
+  FIX_FIRST_RULE,
   LEAP_BAR,
   LEAP_RESULT,
   LEAP_STAGES,
   LEAP_START,
-  NO_PRICE,
   SAFE_AI,
   SEMINAR_URL,
 } from '~/data/offers';
 
-// Rebuild v1 §5.4. AI LEAP names and wording are PromdiPreneur's own (guardrail 7).
+// Handoff v2.4 §5.3: Offering 2. AI LEAP names and wording are PromdiPreneur's own.
 const metadata = {
-  title: 'AI LEAP | Put AI to Work Across Your Organization, One Stage at a Time',
+  title: 'AI LEAP Program | Put AI to Work in Your Organization, Safely | PromdiPreneur',
   ignoreTitleTemplate: true,
   description:
-    'Learn, Equip, Automate, Partner. A step-by-step AI program for cooperatives and corporations. Start at any stage, stop at any stage.',
+    'Learn, Equip, Automate, Partner. We implement AI in your workflows with human approval, testing and handover. For cooperatives and corporations.',
   openGraph: { images: [{ url: '~/assets/images/og/ai-leap.png', width: 1200, height: 630 }] },
 };
 const services = [
   {
-    name: 'AI LEAP',
+    name: 'AI LEAP Program',
     description:
-      'Learn, Equip, Automate, Partner: a step-by-step AI program for cooperatives and corporations. Start at any stage, stop at any stage.',
+      'Learn, Equip, Automate, Partner: a done-with-you program that implements AI in your workflows with human approval, testing and handover. For cooperatives and corporations.',
     url: '/ai-leap',
   },
 ];
 const START = [
-  { k: '1', title: 'Beyond ChatGPT', line: 'A free seminar for your board and leaders.' },
-  { k: '2', title: 'Pick your stage', line: 'Each stage is a fixed package with a clear result.' },
-  { k: '3', title: 'Leap up', line: 'Move to the next stage when you’re ready.' },
+  {
+    k: '1',
+    title: 'Check-up or Beyond ChatGPT',
+    line: 'A free 30-minute check-up, or a free seminar for your leaders.',
+  },
+  { k: '2', title: 'Readiness check', line: 'We look at your processes, data and risks before anything is built.' },
+  {
+    k: '3',
+    title: 'Pick your stage',
+    line: 'Start where you are. Each stage is scoped in writing with a clear result.',
+  },
 ];
 const wrap = 'max-w-[1120px] mx-auto px-5 sm:px-8';
 const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.02em] text-[#10241C]';
@@ -50,16 +61,17 @@ const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.0
     photo={leapPhoto}
     alt="Allan Asuncion facilitating a session for a corporate team"
     position="30% 30%"
+    full
   >
+    <p class="pp-eyebrow-dark">Offering 2 · Adoption and implementation</p>
     <h1
       id="leap-title"
-      class="!text-white text-[2.5rem] sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.025em] leading-[1.06]"
+      class="mt-4 !text-white text-[2.5rem] sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.025em] leading-[1.06]"
     >
-      AI LEAP
+      AI LEAP <span class="pp-accent-dark">Program</span>
     </h1>
-    <p class="mt-6 text-lg md:text-xl leading-relaxed text-[#D7E6DE] max-w-2xl">
-      Our AI training and adoption track. It runs inside Manual → AI, or on its own when your processes are already in
-      good shape.
+    <p class="mt-6 text-lg md:text-xl leading-relaxed text-[#D7E6DE]">
+      We put AI to work inside your organization, one stage at a time, with people in control.
     </p>
     <p class="mt-5 font-heading text-2xl md:text-3xl font-extrabold text-[#5FD68B]">
       Learn → Equip → Automate → Partner
@@ -82,34 +94,36 @@ const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.0
 
   <section class="bg-[#F7F7F3] py-20 md:py-28" aria-labelledby="journey-title">
     <div class={wrap}>
-      <h2 id="journey-title" class={h2}>From scattered to AI-powered</h2>
+      <p class="pp-eyebrow">The journey</p>
+      <h2 id="journey-title" class={`${h2} mt-3`}>From scattered to <span class="pp-accent">AI-powered</span></h2>
+      <p class="mt-4 text-lg max-w-2xl">A done-with-you implementation program, not a course.</p>
       <JourneyDiagram
         class="mt-10"
-        title="AI LEAP journey"
+        title="AI LEAP Program journey"
         start={LEAP_START}
         steps={LEAP_STAGES}
         result={LEAP_RESULT}
         bar={LEAP_BAR}
       />
-      <p class="mt-5 text-lg">Each stage is a fixed package with a clear result.</p>
     </div>
   </section>
 
   <section class="bg-white py-20 md:py-28" aria-labelledby="stages-title">
     <div class={wrap}>
-      <h2 id="stages-title" class={`${h2} mb-10`}>What each stage delivers</h2>
+      <p class="pp-eyebrow">Stages</p>
+      <h2 id="stages-title" class={`${h2} mt-3 mb-10`}>What each stage <span class="pp-accent">delivers</span></h2>
       <StepCards steps={LEAP_STAGES} variant="leap" />
-      <p class="mt-6 text-[15.5px]">
-        The Beyond ChatGPT seminar is free. The rest of Learn (AI basics for staff and your AI use policy) is a fixed,
-        paid package.
-      </p>
-      <p class="mt-2 text-[15px] text-muted">Price: {NO_PRICE}, per stage.</p>
+      <div class="mt-8 pp-card-edge p-5 md:p-6">
+        <p class="font-semibold text-[#004C25]">{FIX_FIRST_RULE}</p>
+      </div>
+      <p class="mt-4 text-[15.5px] text-[#3E4A44]">Fees are project-based per stage, fixed in a written proposal.</p>
     </div>
   </section>
 
   <section class="bg-[#F7F7F3] py-20 md:py-28" aria-labelledby="check-title">
-    <div class="max-w-3xl mx-auto px-4 sm:px-6">
-      <h2 id="check-title" class={h2}>Which stage are you at?</h2>
+    <div class="max-w-3xl mx-auto px-5 sm:px-8">
+      <p class="pp-eyebrow">Stage finder</p>
+      <h2 id="check-title" class={`${h2} mt-3`}>Which stage <span class="pp-accent">are you at?</span></h2>
       <p class="mt-4 text-lg">Four yes-or-no questions. Your answers stay on this page; nothing is saved or sent.</p>
       <div class="mt-8">
         <StageSelfCheck />
@@ -117,23 +131,21 @@ const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.0
     </div>
   </section>
 
-  <section class="bg-white py-10 border-y border-[#e7eae4]" aria-label="Full program">
+  <section class="bg-white py-20 md:py-28" aria-labelledby="pva-title">
     <div class={wrap}>
-      <p class="text-lg">
-        <strong class="text-[#004C25]">Want the full program, from SOPs to systems to AI?</strong>
-        <a href="/manual-to-ai" data-event="program_click" data-placement="leap_full" class="pp-text-link ml-1"
-          >See Manual <span aria-hidden="true">→</span><span class="sr-only">to</span> AI</a
-        >
-      </p>
+      <p class="pp-eyebrow">Program or Academy?</p>
+      <h2 id="pva-title" class={`${h2} mt-3 mb-10`}>Implementation or <span class="pp-accent">training</span></h2>
+      <ProgramVsAcademy />
     </div>
   </section>
 
   <section class="bg-[#F7F7F3] py-20 md:py-28" aria-labelledby="safe-title">
     <div class={`${wrap} grid lg:grid-cols-[.8fr_1.2fr] gap-10 items-start`}>
       <div>
-        <h2 id="safe-title" class={h2}>Clear rules from day one</h2>
+        <p class="pp-eyebrow">Safe AI by design</p>
+        <h2 id="safe-title" class={`${h2} mt-3`}>Clear rules <span class="pp-accent">from day one</span></h2>
       </div>
-      <ul class="rounded-2xl bg-white border border-[#E6E6E1] divide-y divide-[#e7eae4] m-0 p-0 list-none">
+      <ul class="pp-card divide-y divide-[#e7eae4] m-0 p-0 list-none">
         {
           SAFE_AI.map((s) => (
             <li class="flex items-start gap-3 px-5 py-4 md:px-6">
@@ -146,13 +158,40 @@ const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.0
     </div>
   </section>
 
-  <section class="bg-[#F7F7F3] pb-20 md:pb-28" aria-labelledby="start-title">
+  <section class="bg-white py-20 md:py-28" aria-label="Included and after go-live">
+    <div class={`${wrap} grid md:grid-cols-2 gap-4`}>
+      <div class="pp-card-edge p-6 md:p-8">
+        <p class="pp-eyebrow">Included, not extra</p>
+        <p class="mt-4 text-lg">
+          Every implementation includes the orientation, operating instructions and handover your people need to run it.
+          For deeper, general AI skills across the workforce, see the
+          <a
+            href={ACADEMY_URL}
+            data-event="offering_card_click"
+            data-offering="ai_leap_academy"
+            data-placement="leap_included"
+            class="pp-text-link">AI LEAP Academy</a
+          >.
+        </p>
+      </div>
+      <div class="pp-card-edge p-6 md:p-8">
+        <p class="pp-eyebrow">After go-live</p>
+        <p class="mt-4 text-lg">
+          Optional Managed AI Operations, scoped separately. No required retainer. If a process isn’t ready yet, we
+          start with <a href={BPI_URL} class="pp-text-link">Business Process Improvement</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#F7F7F3] py-20 md:py-28" aria-labelledby="start-title">
     <div class={wrap}>
-      <h2 id="start-title" class={h2}>Beyond ChatGPT → Pick your stage → Leap up</h2>
+      <p class="pp-eyebrow">Getting started</p>
+      <h2 id="start-title" class={`${h2} mt-3`}>How to <span class="pp-accent">start</span></h2>
       <ol class="mt-10 grid md:grid-cols-3 gap-4 m-0 p-0 list-none">
         {
           START.map((s) => (
-            <li class="rounded-2xl bg-white border border-[#E6E6E1] p-6">
+            <li class="pp-card p-6">
               <span class="inline-grid place-items-center w-9 h-9 rounded-full bg-[#004C25] text-white font-heading font-extrabold">
                 {s.k}
               </span>
@@ -162,6 +201,7 @@ const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.0
           ))
         }
       </ol>
+      <p class="mt-6 text-[16px] text-[#3E4A44]">Each stage is priced in a written proposal.</p>
     </div>
   </section>
 

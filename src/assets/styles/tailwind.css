@@ -106,16 +106,16 @@ h3 {
 }
 :focus-visible {
   /* Two-tone ring: the green shows on dark sections, the dark ring on light ones (WCAG 2.4.7 / 1.4.11). */
-  outline: 3px solid #18B957;
+  outline: 3px solid #18b957;
   outline-offset: 2px;
-  box-shadow: 0 0 0 5px #003A1C;
+  box-shadow: 0 0 0 5px #003a1c;
 }
 /* Links and buttons: keep the dark inner ring even where a utility (focus:ring-0 on .btn) resets box-shadow,
    so the ring reads on cream and white grounds too, not only on dark sections. */
 a:focus-visible,
 button:focus-visible,
 summary:focus-visible {
-  box-shadow: 0 0 0 5px #003A1C !important;
+  box-shadow: 0 0 0 5px #003a1c !important;
 }
 @layer components {
   .btn {
@@ -157,6 +157,30 @@ summary:focus-visible {
   }
   .pp-footer-link {
     @apply inline-flex items-center min-h-[44px] text-[#BFD8CC] hover:text-white hover:underline underline-offset-4;
+  }
+  /* tellix.ai-inspired editorial details (Allan, 2026-12-21): a short green rule before a small tracked eyebrow,
+     and an accent-green second phrase in headings (#0E7A3A on light, 5.4:1; #5FD68B on dark green, 5.6:1). */
+  .pp-eyebrow {
+    @apply inline-flex items-center gap-3 font-heading text-[12.5px] font-bold uppercase tracking-[0.16em] text-[#10241C];
+  }
+  .pp-eyebrow::before {
+    content: '';
+    @apply block w-7 h-[2px] bg-[#18B957];
+  }
+  .pp-eyebrow-dark {
+    @apply pp-eyebrow text-[#E2C29B];
+  }
+  .pp-accent {
+    @apply text-[#0E7A3A];
+  }
+  .pp-accent-dark {
+    @apply text-[#5FD68B];
+  }
+  .pp-card {
+    @apply rounded-2xl bg-white border border-[#E6E6E2];
+  }
+  .pp-card-edge {
+    @apply pp-card border-l-[3px] border-l-[#18B957];
   }
   .pp-field {
     @apply w-full rounded-xl border-[1.5px] border-[#c9d0c6] bg-white px-3.5 py-3 text-base min-h-[48px] focus:outline-none focus:border-primary focus:ring-4 focus:ring-[#18B957]/30 disabled:bg-gray-100 disabled:text-gray-500 disabled:cursor-not-allowed;

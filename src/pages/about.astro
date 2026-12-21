@@ -20,7 +20,7 @@ const metadata = {
   title: 'About PromdiPreneur | 20+ Years of Operations, Focused on AI That Works',
   ignoreTitleTemplate: true,
   description:
-    'PromdiPreneur helps cooperatives and corporations fix how they work, then put AI to work. Founded by Allan Asuncion, based in Cagayan de Oro.',
+    'PromdiPreneur helps cooperatives and corporations improve how work runs, put AI to work responsibly, and build capable employees. Founded by Allan Asuncion, based in Cagayan de Oro.',
   openGraph: { images: [{ url: '~/assets/images/og/about.png', width: 1200, height: 630 }] },
 };
 
@@ -86,22 +86,26 @@ const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.0
 
 <Layout metadata={metadata}>
   <PageHero id="about-title" photo={portrait} alt="Allan Asuncion, founder of PromdiPreneur" position="50% 12%">
+    <p class="pp-eyebrow-dark">About</p>
     <h1
       id="about-title"
-      class="!text-white text-[2.5rem] sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.025em] leading-[1.06]"
+      class="mt-4 !text-white text-[2.5rem] sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.025em] leading-[1.06]"
     >
       Built on 20+ years of operations, focused on AI that works
     </h1>
     <p class="mt-6 text-lg md:text-xl leading-relaxed text-[#D7E6DE]">
-      PromdiPreneur is led by Allan Asuncion: operations manager, business owner and systems builder, now helping
-      cooperatives and corporations fix their processes and put AI to work.
+      PromdiPreneur helps cooperatives and corporations improve how work runs, put AI to work responsibly, and build
+      capable employees. It is led by Allan Asuncion: operations manager, business owner and systems builder.
     </p>
   </PageHero>
 
   <section class="bg-[#F7F7F3] py-20 md:py-28" aria-labelledby="story-title">
     <div class={`${wrap} grid md:grid-cols-[1fr_1.4fr] gap-10 md:gap-16 items-start`}>
       <div>
-        <h2 id="story-title" class={h2}>From coaching practice to business and AI solutions</h2>
+        <p class="pp-eyebrow">Our story</p>
+        <h2 id="story-title" class={`${h2} mt-3`}>
+          From coaching practice to <span class="pp-accent">business and AI solutions</span>
+        </h2>
       </div>
       <div class="space-y-5 text-lg">
         <p>
@@ -109,8 +113,8 @@ const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.0
           entrepreneurs.
         </p>
         <p>
-          It has since grown into a business and AI solutions consultancy that helps cooperatives and corporations fix
-          how they work, then put AI to work.
+          It has since grown into a business and AI solutions consultancy with three programs: Business Process
+          Improvement, the AI LEAP Program and the AI LEAP Academy.
         </p>
         <p>
           We are based in Cagayan de Oro, serving Mindanao and the rest of the Philippines. {BRAND.fullName} is operated

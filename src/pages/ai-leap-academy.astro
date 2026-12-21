@@ -1,0 +1,590 @@
+---
+import { Icon } from 'astro-icon/components';
+import { Image } from 'astro:assets';
+import Layout from '~/layouts/PageLayout.astro';
+import PageHero from '~/components/m2a/PageHero.astro';
+import FaqList from '~/components/m2a/FaqList.astro';
+import ProgramVsAcademy from '~/components/m2a/ProgramVsAcademy.astro';
+import LearningCycle from '~/components/academy/LearningCycle.astro';
+import CurriculumAccordion from '~/components/academy/CurriculumAccordion.astro';
+import RubricBars from '~/components/academy/RubricBars.astro';
+import ValueCalculator from '~/components/academy/ValueCalculator.astro';
+import PricingCard from '~/components/academy/PricingCard.astro';
+import AcademyInquiry from '~/components/academy/AcademyInquiry.astro';
+import classPhoto from '~/assets/images/rebuild/training/class-orange-chairs.jpg';
+import portrait from '~/assets/images/rebuild/allan-portrait-studio.jpg';
+import stripA from '~/assets/images/rebuild/training/coaching-red-shirt.jpg';
+import stripB from '~/assets/images/rebuild/training/boardroom-wide.jpg';
+import stripC from '~/assets/images/rebuild/training/boardroom-session.jpg';
+import { getAcademy, getFaqs } from '~/lib/academy';
+import { CTA_M2A, SEMINAR_URL } from '~/data/offers';
+
+// Handoff v2.4 §5.4: the AI LEAP Academy page, 17 sections. Every fact (price, seats, access, tracks, modules, labs,
+// inclusions, rubric) comes from the content collections in src/content/data/. Guardrail 13: no enroll, buy,
+// sign-up, log-in or checkout buttons; every Academy CTA goes to the email inquiry (#inquire).
+const a = await getAcademy();
+const faqs = await getFaqs('academy');
+const site = 'https://promdipreneur.com';
+
+const metadata = {
+  title: 'AI LEAP Academy | ChatGPT and Claude Training for Your Employees | PromdiPreneur',
+  ignoreTitleTemplate: true,
+  description: `Recorded, self-paced ChatGPT and Claude courses built for Philippine workplaces. Practice, tests and real work tasks. ${a.priceLabel} per employee, ${a.accessMonths} months of access.`,
+  openGraph: { images: [{ url: '~/assets/images/og/ai-leap-academy.png', width: 1200, height: 630 }] },
+};
+const schema = [
+  {
+    '@type': 'Course',
+    '@id': `${site}/ai-leap-academy#course`,
+    name: a.name,
+    description:
+      'Recorded, self-paced ChatGPT and Claude training for employees: an Essential AI Fluency foundation plus two tracks, ChatGPT at Work and Claude at Work, with practice, tests and real work tasks.',
+    url: `${site}/ai-leap-academy`,
+    inLanguage: 'en-PH',
+    provider: { '@id': `${site}/#organization` },
+    hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online' },
+    offers: {
+      '@type': 'Offer',
+      price: a.price,
+      priceCurrency: a.currency,
+      category: 'Paid',
+      availability: 'https://schema.org/InStock',
+      url: `${site}/ai-leap-academy#inquire`,
+      eligibleQuantity: { '@type': 'QuantitativeValue', minValue: a.seatsMin, maxValue: a.seatsMax },
+    },
+  },
+  {
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({
+      '@type': 'Question',
+      name: f.q,
+      acceptedAnswer: { '@type': 'Answer', text: f.a },
+    })),
+  },
+];
+
+const PROBLEMS = [
+  {
+    t: 'Data goes where it shouldn’t.',
+    d: 'Staff paste customer, member or company data into personal AI accounts.',
+    icon: 'tabler:lock-open',
+  },
+  {
+    t: 'Wrong answers get through.',
+    d: 'AI sounds confident even when it’s wrong, and nobody checks.',
+    icon: 'tabler:alert-triangle',
+  },
+  {
+    t: 'Everyone does it differently.',
+    d: 'One person saves hours. The next gives up after one bad answer.',
+    icon: 'tabler:arrows-split',
+  },
+  {
+    t: 'No one can measure it.',
+    d: 'Leaders can’t tell who is skilled, who is guessing, and what it’s worth.',
+    icon: 'tabler:chart-dots',
+  },
+];
+const OUTCOMES = [
+  { d: 'Write clear emails, memos, letters and customer replies, then check tone and facts', icon: 'tabler:mail' },
+  {
+    d: 'Summarize and compare long reports, policies and PDFs, with the source passages to back it up',
+    icon: 'tabler:file-search',
+  },
+  { d: 'Clean spreadsheet data, reconcile totals and turn numbers into management insights', icon: 'tabler:table' },
+  {
+    d: 'Draft reports, proposals, presentations and SOPs in a fraction of the usual steps',
+    icon: 'tabler:file-text',
+  },
+  {
+    d: 'Research a question with credible, dated sources and write a short decision brief',
+    icon: 'tabler:world-search',
+  },
+  { d: 'Turn recurring work into reusable prompts, templates and project workspaces', icon: 'tabler:template' },
+  {
+    d: 'Hand multi-step tasks to AI with checkpoints, and approve before anything is sent',
+    icon: 'tabler:list-check',
+  },
+  {
+    d: 'Spot wrong or unsupported answers, protect sensitive data, and know when to stop and ask',
+    icon: 'tabler:shield-check',
+  },
+];
+const PATH = [
+  { m: 'Month 1', t: 'Foundation and starting skills check' },
+  { m: 'Months 2–3', t: 'ChatGPT at Work' },
+  { m: 'Month 4', t: 'Claude at Work' },
+  { m: 'Month 5', t: 'Advanced features and role labs' },
+  { m: 'Month 6', t: 'Capstone, application review and next steps' },
+];
+const SAFE = [
+  'Practice uses sample data, never your real records',
+  'Privacy is taught from day one: what data stays out, which tools are approved',
+  'Every advanced module requires a person to approve before AI sends, edits or decides anything',
+  'Aligned with the Data Privacy Act of 2012 (RA 10173)',
+  'Taught by tool choice, not hype: learners pick the right tool for the task',
+];
+const WHO = [
+  {
+    t: 'Buyers',
+    d: 'HR and L&D heads, department heads, general managers, cooperative management',
+    icon: 'tabler:briefcase',
+  },
+  {
+    t: 'Learners',
+    d: 'Staff who write, report, analyze or serve customers; supervisors; people who will run automations; internal AI champions',
+    icon: 'tabler:users',
+  },
+  {
+    t: 'Organizations',
+    d: 'Cooperatives, insurance cooperatives, BPOs, manufacturers, distributors and multi-site employers',
+    icon: 'tabler:building',
+  },
+];
+const STRIP = [
+  { src: stripA, alt: 'Allan explaining a slide to a small working group', pos: '30% 40%' },
+  { src: stripB, alt: 'Allan presenting to a leadership team around a conference table', pos: '70% 45%' },
+  { src: stripC, alt: 'Allan facilitating a boardroom session with a management team', pos: '20% 40%' },
+];
+const track = (id: string) => a.tracks.find((t) => t.id === id)!;
+const groups = [
+  { ...track('foundation'), modules: a.modules.foundation, open: true },
+  { ...track('chatgpt'), modules: a.modules.chatgpt },
+  { ...track('claude'), modules: a.modules.claude },
+];
+
+const wrap = 'max-w-[1120px] mx-auto px-5 sm:px-8';
+const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.02em] text-[#10241C]';
+const lead = 'mt-4 text-lg md:text-[1.2rem] leading-relaxed text-[#3E4A44] max-w-3xl';
+const eyebrow = 'pp-eyebrow';
+const band = 'py-20 md:py-28';
+---
+
+<Layout
+  metadata={metadata}
+  schema={schema}
+  sticky={{ text: CTA_M2A.academy, href: '#inquire', event: 'cta_academy_inquiry_click', messenger: false }}
+>
+  <!-- 1. Hero -->
+  <PageHero
+    id="academy-title"
+    photo={classPhoto}
+    alt="Allan Asuncion teaching a workplace training session to a room of employees"
+    position="30% 35%"
+    caption="Allan teaching an earlier workplace session. Historical photo."
+    full
+  >
+    <p
+      class="inline-flex items-center gap-2 rounded-full bg-white/10 border border-white/20 px-3 py-1 text-sm font-semibold text-white"
+    >
+      <span class="w-2 h-2 rounded-full bg-[#18B957]" aria-hidden="true"></span>
+      Now accepting team inquiries.
+    </p>
+    <p class="mt-6 pp-eyebrow-dark">Offering 3 · AI LEAP Academy</p>
+    <h1
+      id="academy-title"
+      class="mt-3 !text-white text-[2.4rem] sm:text-5xl lg:text-[3.1rem] font-bold tracking-[-0.025em] leading-[1.06]"
+    >
+      Train your people to use AI <span class="pp-accent-dark">well, and safely.</span>
+    </h1>
+    <p class="mt-5 text-lg md:text-xl leading-relaxed text-[#D7E6DE]">
+      Recorded, self-paced ChatGPT and Claude courses built for Philippine workplaces. Your employees learn by doing
+      real work tasks, then prove they can.
+    </p>
+    <ul class="mt-6 flex flex-wrap gap-2 m-0 p-0 list-none" data-price-ok>
+      <li class="rounded-full bg-[#18B957] text-[#003A1C] font-heading font-bold px-4 py-2">
+        {a.priceLabel} per employee
+      </li>
+      <li class="rounded-full bg-white/10 border border-white/25 text-white font-heading font-bold px-4 py-2">
+        {a.accessMonths} months of access
+      </li>
+      <li class="rounded-full bg-white/10 border border-white/25 text-white font-heading font-bold px-4 py-2">
+        2 tracks: ChatGPT and Claude
+      </li>
+    </ul>
+    <div id="hero-ctas" class="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
+      <a
+        href="#inquire"
+        data-event="cta_academy_inquiry_click"
+        data-placement="academy_hero"
+        class="btn-bright text-lg !px-7">{CTA_M2A.academy}</a
+      >
+      <a
+        href="#curriculum"
+        class="inline-flex items-center gap-1.5 min-h-[44px] font-heading font-semibold text-white underline underline-offset-4 decoration-white/50 hover:decoration-white"
+        >See the curriculum <Icon name="tabler:arrow-down" class="w-4 h-4" aria-hidden="true" /></a
+      >
+    </div>
+  </PageHero>
+
+  <!-- 2. The problem -->
+  <section class={`bg-[#F7F7F3] ${band}`} aria-labelledby="ac-problem">
+    <div class={wrap}>
+      <p class={eyebrow}>The problem</p>
+      <h2 id="ac-problem" class={`${h2} mt-3 max-w-3xl`}>
+        Your people already use AI. <span class="pp-accent">Nobody trained them to use it well.</span>
+      </h2>
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {
+          PROBLEMS.map((p) => (
+            <div class="pp-card-edge p-6">
+              <Icon name={p.icon} class="w-8 h-8 text-[#754000]" aria-hidden="true" />
+              <h3 class="mt-4 text-xl font-extrabold leading-snug">{p.t}</h3>
+              <p class="mt-2 text-[15.5px]">{p.d}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p class="mt-8 font-heading text-xl md:text-2xl font-bold text-[#004C25] max-w-3xl">
+        A one-day seminar doesn’t fix this. Skills come from practice, checking and real work, over time.
+      </p>
+    </div>
+  </section>
+
+  <!-- 3. Outcomes -->
+  <section class={`bg-white ${band}`} aria-labelledby="ac-outcomes">
+    <div class={wrap}>
+      <p class={eyebrow}>Outcomes</p>
+      <h2 id="ac-outcomes" class={`${h2} mt-3`}>
+        What your employees <span class="pp-accent">will be able to do</span>
+      </h2>
+      <ul class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-6 gap-y-8 m-0 p-0 list-none">
+        {
+          OUTCOMES.map((o) => (
+            <li class="border-t-2 border-[#18B957] pt-4">
+              <Icon name={o.icon} class="w-7 h-7 text-[#004C25]" aria-hidden="true" />
+              <p class="mt-3 text-[16px] leading-snug">{o.d}</p>
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-8 text-[15px] italic text-[#4A564F] max-w-3xl">
+        Skills depend on each learner’s effort and on the AI plan your company uses. We don’t promise specific time
+        savings.
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. Learning cycle -->
+  <section class={`bg-[#F7F7F3] ${band}`} aria-labelledby="ac-cycle">
+    <div class={wrap}>
+      <p class={eyebrow}>Learn by doing. Transform by applying.</p>
+      <h2 id="ac-cycle" class={`${h2} mt-3`}>
+        How they learn: the <span class="pp-accent">7-stage AI LEAP learning cycle</span>
+      </h2>
+      <div class="mt-12">
+        <LearningCycle />
+      </div>
+      <p class="mt-10 text-[16px] text-[#3E4A44] max-w-3xl">
+        Most of each lesson is real screen work, not slides. Lessons run about 5 to 15 minutes, with captions and
+        downloadable practice files that work on low bandwidth.
+      </p>
+      <figure class="mt-12 m-0">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          {
+            STRIP.map((p) => (
+              <Image
+                src={p.src}
+                alt={p.alt}
+                widths={[360, 540, 720]}
+                sizes="(min-width: 1120px) 352px, (min-width: 640px) 33vw, 100vw"
+                class="w-full aspect-[4/3] object-cover rounded-2xl"
+                style={`object-position:${p.pos}`}
+                loading="lazy"
+              />
+            ))
+          }
+        </div>
+        <figcaption class="mt-3 text-[14px] text-[#4A564F]">
+          Allan facilitating earlier workplace sessions. Historical photos; they don’t show current Academy clients.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 5. Curriculum -->
+  <section id="curriculum" class={`bg-white ${band} scroll-mt-20`} aria-labelledby="ac-curriculum">
+    <div class={wrap}>
+      <p class={eyebrow}>Curriculum</p>
+      <h2 id="ac-curriculum" class={`${h2} mt-3`}>One foundation. <span class="pp-accent">Two tracks.</span></h2>
+      <p class={lead}>
+        One shared foundation, then two tracks. Every module ends with something your employee makes, not just watches.
+      </p>
+      <div class="mt-10">
+        <CurriculumAccordion groups={groups} />
+      </div>
+      <p class="mt-6 text-[15px] text-[#4A564F] max-w-3xl">
+        Some advanced features need a paid ChatGPT or Claude plan. Each lesson shows the plan it needs and a
+        free-account alternative where one exists.
+      </p>
+      <p class="mt-2 text-[15px] text-[#4A564F] max-w-3xl">
+        We update lessons as ChatGPT and Claude change, so module content may be refreshed during your access period.
+      </p>
+    </div>
+  </section>
+
+  <!-- 6. Labs -->
+  <section class={`bg-[#F7F7F3] ${band}`} aria-labelledby="ac-labs">
+    <div class={wrap}>
+      <p class={eyebrow}>Practice labs</p>
+      <h2 id="ac-labs" class={`${h2} mt-3`}>Practice built around <span class="pp-accent">each role</span></h2>
+      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        {
+          a.labs.map((l) => (
+            <div class="pp-card p-5 hover:border-[#18B957] transition-colors">
+              <Icon name={l.icon} class="w-7 h-7 text-[#004C25]" aria-hidden="true" />
+              <h3 class="mt-3 text-lg font-extrabold leading-snug">
+                {l.title}
+                {l.status === 'planned' && (
+                  <span class="ml-1 align-middle rounded-full bg-[#EDE6D8] text-[#4d3300] text-xs font-bold px-2 py-0.5">
+                    Coming soon
+                  </span>
+                )}
+              </h3>
+              <p class="mt-2 text-[15px]">{l.line}</p>
+            </div>
+          ))
+        }
+      </div>
+      <p class="mt-6 text-[15px] text-[#4A564F] max-w-3xl">
+        All practice uses realistic sample data we provide, not your company’s records. Labs built on your own company’s
+        processes can be scoped separately.
+      </p>
+    </div>
+  </section>
+
+  <!-- 7. Six-month path -->
+  <section class={`bg-white ${band}`} aria-labelledby="ac-path">
+    <div class={wrap}>
+      <p class={eyebrow}>Learning path</p>
+      <h2 id="ac-path" class={`${h2} mt-3`}>The <span class="pp-accent">{a.accessMonths}-month</span> learning path</h2>
+      <ol class="mt-10 grid sm:grid-cols-2 lg:grid-cols-5 gap-3 m-0 p-0 list-none">
+        {
+          PATH.map((p, i) => (
+            <li class="rounded-2xl border border-[#E6E6E1] bg-[#F7F7F3] p-5 relative overflow-hidden">
+              <span
+                class="absolute inset-x-0 top-0 h-1.5 bg-[#18B957]"
+                style={`opacity:${0.4 + i * 0.15}`}
+                aria-hidden="true"
+              />
+              <p class="font-heading text-sm font-bold text-[#754000]">{p.m}</p>
+              <p class="mt-1.5 font-heading text-lg font-extrabold text-[#10241C] leading-snug">{p.t}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="mt-6 text-[16px] text-[#3E4A44]">
+        Self-paced. Fast learners can finish earlier. Access lasts {a.accessDays} days from activation.
+      </p>
+    </div>
+  </section>
+
+  <!-- 8. Proof of learning -->
+  <section class={`bg-[#F7F7F3] ${band}`} aria-labelledby="ac-proof">
+    <div class={`${wrap} grid lg:grid-cols-2 gap-10 lg:gap-14`}>
+      <div>
+        <p class={eyebrow}>Assessment</p>
+        <h2 id="ac-proof" class={`${h2} mt-3`}>
+          Proof of learning, <span class="pp-accent">not just attendance</span>
+        </h2>
+        <dl class="mt-8 space-y-6">
+          <div>
+            <dt class="font-heading text-xl font-extrabold text-[#10241C]">Tests that mean something</dt>
+            <dd class="mt-1.5 m-0">
+              A starting skills check, short quizzes after each skill, and a final test per track (pass mark 80%).
+            </dd>
+          </div>
+          <div>
+            <dt class="font-heading text-xl font-extrabold text-[#10241C]">A scored practical task</dt>
+            <dd class="mt-1.5 m-0">Each learner completes a real piece of work, scored out of 100.</dd>
+          </div>
+          <div>
+            <dt class="font-heading text-xl font-extrabold text-[#10241C]">Certificate of Completion per track</dt>
+            <dd class="mt-1.5 m-0">
+              From PromdiPreneur. This is a PromdiPreneur training certificate. It is not an official OpenAI or
+              Anthropic certification, a license, or ISO certification.
+            </dd>
+          </div>
+          <div>
+            <dt class="font-heading text-xl font-extrabold text-[#10241C]">Progress reports for HR</dt>
+            <dd class="mt-1.5 m-0">
+              Enrolled and activated seats, completion by track, pass rates, practical task results, workplace
+              application and upcoming expiries. Learner-level scores go only to your authorized HR contact.
+            </dd>
+          </div>
+        </dl>
+        <p class="mt-6 text-[15px] text-[#4A564F]">
+          Training records can support your ISO 9001 competence records. They don’t establish certification.
+        </p>
+      </div>
+      <div class="rounded-3xl bg-white border border-[#E6E6E1] p-6 md:p-8 self-start">
+        <RubricBars rubric={a.rubric} passMark={a.passMark} />
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Value calculator -->
+  <section class={`bg-white ${band}`} aria-labelledby="ac-value">
+    <div class={wrap}>
+      <p class={eyebrow}>What’s it worth?</p>
+      <h2 id="ac-value" class={`${h2} mt-3`}>Small daily gains <span class="pp-accent">add up fast.</span></h2>
+      <div class="mt-10">
+        <ValueCalculator price={a.price} workingDays={a.workingDays} hoursPerMonth={a.hoursPerMonth} />
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. Pricing -->
+  <section id="pricing" class={`bg-[#F7F7F3] ${band}`} aria-labelledby="ac-pricing">
+    <div class={wrap}>
+      <p class={eyebrow}>Pricing</p>
+      <h2 id="ac-pricing" class={`${h2} mt-3`}>One seat. <span class="pp-accent">Both tracks.</span></h2>
+      <div class="mt-10">
+        <PricingCard
+          priceLabel={a.priceLabel}
+          seatsLabel={a.seatsLabel}
+          accessDays={a.accessDays}
+          accessMonths={a.accessMonths}
+          inclusions={a.inclusions}
+          notIncluded={a.notIncluded}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Program or Academy -->
+  <section class={`bg-white ${band}`} aria-labelledby="ac-compare">
+    <div class={wrap}>
+      <p class={eyebrow}>Compare</p>
+      <h2 id="ac-compare" class={`${h2} mt-3 mb-10`}>Program or <span class="pp-accent">Academy?</span></h2>
+      <ProgramVsAcademy />
+    </div>
+  </section>
+
+  <!-- 12 + 13. Safe by design, Who it's for -->
+  <section class={`bg-[#004C25] text-[#BFD8CC] ${band}`} aria-labelledby="ac-safe">
+    <div class={`${wrap} grid lg:grid-cols-2 gap-12 lg:gap-16`}>
+      <div>
+        <p class="pp-eyebrow-dark">Safety</p>
+        <h2
+          id="ac-safe"
+          class="mt-3 !text-white text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.02em]"
+        >
+          Safe by design
+        </h2>
+        <ul class="mt-8 space-y-4 m-0 p-0 list-none">
+          {
+            SAFE.map((s) => (
+              <li class="flex gap-3 text-[17px]">
+                <Icon name="tabler:shield-check" class="w-6 h-6 shrink-0 text-[#5FD68B]" aria-hidden="true" />
+                {s}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div>
+        <p class="pp-eyebrow-dark">Audience</p>
+        <h2
+          id="ac-who"
+          class="mt-3 !text-white text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.02em]"
+        >
+          Who it’s for
+        </h2>
+        <dl class="mt-8 space-y-6">
+          {
+            WHO.map((w) => (
+              <div class="flex gap-4">
+                <Icon name={w.icon} class="w-7 h-7 shrink-0 text-[#5FD68B]" aria-hidden="true" />
+                <div>
+                  <dt class="font-heading text-lg font-extrabold text-white">{w.t}</dt>
+                  <dd class="m-0 mt-1 text-[16.5px]">{w.d}</dd>
+                </div>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- 14. Instructor -->
+  <section class={`bg-white ${band}`} aria-labelledby="ac-instructor">
+    <div class={`${wrap} grid md:grid-cols-[300px_1fr] gap-10 md:gap-14 items-center`}>
+      <Image
+        src={portrait}
+        alt="Allan Asuncion, founder of PromdiPreneur"
+        widths={[300, 600]}
+        sizes="(min-width: 768px) 300px, 240px"
+        class="w-[240px] md:w-full aspect-[4/5] object-cover object-top rounded-2xl bg-[#D9DAD7]"
+        loading="lazy"
+      />
+      <div>
+        <p class={eyebrow}>Your instructor</p>
+        <h2 id="ac-instructor" class={`${h2} mt-3`}>Allan Asuncion</h2>
+        <p class={lead}>
+          Courses are designed and taught by Allan Asuncion, Founder of PromdiPreneur, with 20+ years running operations
+          and businesses. He builds and runs the same AI and automation systems he teaches, in his own companies and for
+          clients.
+        </p>
+        <a href="/about" class="pp-text-link mt-5"
+          >More about Allan <Icon name="tabler:arrow-right" class="w-4 h-4" aria-hidden="true" /></a
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- 15. FAQ -->
+  <section class={`bg-[#F7F7F3] ${band}`} aria-labelledby="ac-faq">
+    <div class={`${wrap} max-w-[860px]`}>
+      <p class={eyebrow}>Frequently asked</p>
+      <h2 id="ac-faq" class={`${h2} mt-3 mb-8`}>Questions <span class="pp-accent">HR teams ask</span></h2>
+      <FaqList items={faqs} />
+    </div>
+  </section>
+
+  <!-- 16. Inquiry -->
+  <section id="inquire" class={`bg-white ${band} scroll-mt-20`} aria-labelledby="ac-inquire">
+    <div class={wrap}>
+      <p class={eyebrow}>Inquire</p>
+      <h2 id="ac-inquire" class={`${h2} mt-3`}>Ask about seats <span class="pp-accent">for your team</span></h2>
+      <p class={lead}>
+        Tell us about your team. We’ll reply within one business day with seats, start dates and a written quote.
+      </p>
+      <div class="mt-10">
+        <AcademyInquiry email={a.enrollEmail} />
+      </div>
+    </div>
+  </section>
+
+  <!-- 17. Final CTA -->
+  <section class="bg-[#F7F7F3] py-16 md:py-24" aria-labelledby="ac-final">
+    <div class={wrap}>
+      <div
+        class="rounded-3xl bg-[#004C25] px-7 py-10 md:px-14 md:py-14 grid md:grid-cols-[1fr_auto] gap-8 md:gap-12 items-center"
+      >
+        <h2
+          id="ac-final"
+          class="!text-white font-heading text-[2rem] md:text-[2.6rem] leading-[1.1] font-bold tracking-[-0.02em]"
+        >
+          A workforce that uses AI well starts with one cohort.
+        </h2>
+        <div class="flex flex-col gap-3 md:min-w-[320px]">
+          <a
+            href="#inquire"
+            data-event="cta_academy_inquiry_click"
+            data-placement="academy_final"
+            class="btn-bright text-base md:text-lg !px-7">Ask about seats</a
+          >
+          <a
+            href={SEMINAR_URL}
+            data-event="cta_beyond_chatgpt_click"
+            data-placement="academy_final"
+            class="btn bg-transparent border-2 border-white/40 !text-white hover:bg-white/10 text-base !px-7"
+            >Book a free Beyond ChatGPT seminar for your leaders</a
+          >
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>

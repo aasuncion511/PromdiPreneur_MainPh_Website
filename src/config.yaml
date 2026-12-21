@@ -9,9 +9,9 @@ site:
 # Default SEO metadata
 metadata:
   title:
-    default: PromdiPreneur | Practical Business Systems for Filipino Entrepreneurs
+    default: PromdiPreneur | Business Transformation & AI Solutions for Cooperatives and Corporations
     template: '%s | PromdiPreneur'
-  description: 'Missed inquiries, manual follow-ups, scattered tools? PromdiPreneur helps Filipino business owners organize the work and put practical systems in place.'
+  description: 'PromdiPreneur helps cooperatives and corporations fix how work runs, put AI to work safely, and build employees who can use it well. Fix it first, then AI.'
   robots:
     index: true
     follow: true

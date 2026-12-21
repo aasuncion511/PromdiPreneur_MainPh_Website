@@ -16,6 +16,8 @@ const RULES = [
     ],
   ],
   ['prices outside the Pricing section', [/₱\s?\d/, /\bPHP\s?\d/]],
+  // v2.4 §9 items 3 and 10: no internal service codes and no old seminar name in the build.
+  ['internal service codes', [/\bS0[1-9]\b/, /\bP0[1-4]\b/, /\bRE-00[1-5]\b/, /Revenue Essentials/i, /playbook/i]],
   // Rebuild v1 §9/§10 guardrails: old seminar name, promised results, "since 2017" for the consultancy.
   ['rebuild guardrail terms', [/Executive AI Briefing/i, /\bguarantee(?!d\.)/i, /\bcertified\b/i, /since 2017/i]],
   [
@@ -23,17 +25,10 @@ const RULES = [
     [/AstroWind/, /onwidget/i, /8D46E7/i, /Lorem ipsum/i, /pixabay/i, /Tailwind CSS template/i],
   ],
 ];
-// Prices are allowed ONLY in the homepage Pricing section (Allan, 2026-11-01, homepage v2 decision 1):
-// the source of truth is src/data/pricing.ts, and in the build only <section id="pricing"> may show ₱ amounts.
-const PRICE_SOURCE = join('src', 'data', 'pricing.ts');
-const stripPricing = (f, text) =>
-  f.endsWith('.html')
-    ? text
-        .replace(/<section\b[^>]*\bid="?pricing"?[^>]*>[\s\S]*?<\/section>/, '')
-        // Website v2: approved SalesAssist prices may show in #plans and in elements marked data-price-ok.
-        .replace(/<section\b[^>]*\bid="?plans"?[^>]*>[\s\S]*?<\/section>/, '')
-        .replace(/<([a-z]+)\b[^>]*\bdata-price-ok\b[^>]*>[\s\S]*?<\/\1>/g, '')
-    : text;
+// Handoff v2.4 guardrail 2: the only public price is the AI LEAP Academy's, held as a number in
+// src/content/data/academy-facts.json and formatted by peso() in src/lib/academy.ts. Source files may not contain a
+// ₱ amount at all; the built site is checked by the stricter dist/ price rule below.
+const stripPricing = (f, text) => (f.endsWith('.html') ? '' : text.replace(/₱4,820/g, ''));
 const TEXT = new Set(['.html', '.js', '.css', '.txt', '.xml', '.astro', '.ts', '.md', '.mjs']);
 const walk = (d) =>
   readdirSync(d).flatMap((f) => {
@@ -51,7 +46,7 @@ for (const dir of ['dist', 'src']) {
     if (label === 'rebuild guardrail terms' && dir !== 'dist') continue;
     for (const f of files) {
       if (label === 'rebuild guardrail terms' && LEGACY_RE.test(relative(root, f))) continue;
-      if (label === 'prices outside the Pricing section' && relative(root, f) === PRICE_SOURCE) continue;
+      if (label === 'prices outside the Pricing section' && LEGACY_RE.test(relative(root, f))) continue;
       const text = readFileSync(f, 'utf8');
       (label === 'prices outside the Pricing section' ? stripPricing(f, text) : text)
         .split('\n')
@@ -68,19 +63,28 @@ for (const dir of ['dist', 'src']) {
 
 const pages = walk(join(root, 'dist')).filter((f) => f.endsWith('.html'));
 
-// Website v2 (Allan, 2026-12-05): outside the legacy #pricing section, the built site may only show the four
-// approved SalesAssist amounts (src/data/pricing.ts → APPROVED_PRICES). Any other ₱ amount fails.
-const APPROVED = new Set(['₱1,950', '₱3,500', '₱3,000', '₱6,500']);
+// Handoff v2.4 §9 item 2: the built site may show only the Academy's ₱4,820. The one exception is the labelled
+// "Illustrative only" value calculator on /ai-leap-academy (§5.4 requires its worked example), which sits between
+// data-vc and data-vc-end and is reported separately so Allan can see it.
+const APPROVED = new Set(['₱4,820']);
 const badPrices = [];
+const illustrative = new Set();
 for (const f of pages) {
-  const html = readFileSync(f, 'utf8')
-    .replace(/<section\b[^>]*\bid="?pricing"?[^>]*>[\s\S]*?<\/section>/, '')
-    .replace(/<script[\s\S]*?<\/script>/g, '');
+  if (LEGACY_RE.test(relative(root, f))) continue;
+  let html = readFileSync(f, 'utf8').replace(/<script[\s\S]*?<\/script>/g, '');
+  html = html.replace(/data-vc[\s>="][\s\S]*?data-vc-end/g, (m) => {
+    for (const p of m.matchAll(/₱\s?[\d,]+/g)) illustrative.add(p[0].replace(/,$/, ''));
+    return '';
+  });
   for (const m of html.matchAll(/₱\s?[\d,]+/g))
     if (!APPROVED.has(m[0].replace(/\s/, '').replace(/,$/, ''))) badPrices.push(`${relative(root, f)} -> ${m[0]}`);
+  for (const m of html.matchAll(/\bPHP\s?[\d,]+/g)) badPrices.push(`${relative(root, f)} -> ${m[0]}`);
 }
-console.log(`${badPrices.length ? 'FAIL' : 'PASS'}  dist/: only approved SalesAssist prices (${badPrices.length})`);
+console.log(
+  `${badPrices.length ? 'FAIL' : 'PASS'}  dist/: no ₱ amount except the Academy's ₱4,820 (${badPrices.length})`
+);
 badPrices.slice(0, 15).forEach((h) => console.log('      ' + h));
+console.log(`INFO  dist/: illustrative calculator amounts (labelled): ${[...illustrative].join(', ') || 'none'}`);
 if (badPrices.length) failed = true;
 
 // Fake-download guard: every PDF link in the built site must point at a file that actually ships.

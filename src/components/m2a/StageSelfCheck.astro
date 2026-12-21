@@ -1,7 +1,7 @@
 ---
 /** "Which stage are you at?" (Rebuild v1 §5.4). Client-side only: nothing is stored or sent, except one
  * consent-gated analytics event with the suggested stage. The first "No" is the starting stage. */
-import { SELF_CHECK, SEMINAR_URL, CTA_M2A } from '~/data/offers';
+import { SELF_CHECK, CHECKUP_URL, CTA_M2A, BPI_URL } from '~/data/offers';
 ---
 
 <form id="pp-selfcheck" class="rounded-2xl bg-white border border-[#E6E6E1] p-5 md:p-8" novalidate>
@@ -35,13 +35,19 @@ import { SELF_CHECK, SEMINAR_URL, CTA_M2A } from '~/data/offers';
     <div class="hidden rounded-xl bg-[#004C25] text-[#BFD8CC] p-5 md:p-6" data-result>
       <p class="text-lg">
         Your best starting point is <strong class="text-[#5FD68B]" data-stage></strong>. Let’s confirm it at a free
-        Beyond ChatGPT seminar.
+        check-up.
+      </p>
+      <p class="mt-2 text-[15.5px]">
+        If the process itself isn’t consistent yet, start with
+        <a href={BPI_URL} class="font-semibold text-white underline underline-offset-4">Business Process Improvement</a
+        >.
       </p>
       <a
-        href={SEMINAR_URL}
-        data-event="cta_beyond_chatgpt_click"
+        href={CHECKUP_URL}
+        data-event="checkup_click"
         data-placement="leap_selfcheck"
-        class="btn-bright mt-4">{CTA_M2A.long}</a
+        data-astro-reload
+        class="btn-bright mt-4">{CTA_M2A.checkup}</a
       >
     </div>
   </div>
@@ -49,23 +55,28 @@ import { SELF_CHECK, SEMINAR_URL, CTA_M2A } from '~/data/offers';
 
 <script>
   import { SELF_CHECK } from '~/data/offers';
-  const form = document.getElementById('pp-selfcheck') as HTMLFormElement | null;
-  form?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const answers = SELF_CHECK.map((_, i) => (form.elements.namedItem(`q${i}`) as RadioNodeList).value);
-    const hint = document.getElementById('pp-selfcheck-hint')!;
-    if (answers.some((a) => !a)) {
-      hint.classList.remove('hidden');
-      return;
-    }
-    hint.classList.add('hidden');
-    const firstNo = answers.indexOf('no');
-    // All "Yes": already at Partner level, so the next step is to grow it there.
-    const stage = SELF_CHECK[firstNo === -1 ? SELF_CHECK.length - 1 : firstNo].stage;
-    const box = document.getElementById('pp-selfcheck-result')!;
-    box.querySelector('[data-stage]')!.textContent = stage;
-    box.querySelector('[data-result]')!.classList.remove('hidden');
-    box.focus();
-    window.ppTrack?.('stage_selfcheck_complete', { suggested_stage: stage, placement: 'ai_leap' });
-  });
+  function initSelfCheck() {
+    const form = document.getElementById('pp-selfcheck') as HTMLFormElement | null;
+    if (!form || form.dataset.ready) return;
+    form.dataset.ready = '1';
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const answers = SELF_CHECK.map((_, i) => (form.elements.namedItem(`q${i}`) as RadioNodeList).value);
+      const hint = document.getElementById('pp-selfcheck-hint')!;
+      if (answers.some((a) => !a)) {
+        hint.classList.remove('hidden');
+        return;
+      }
+      hint.classList.add('hidden');
+      const firstNo = answers.indexOf('no');
+      // All "Yes": already at Partner level, so the next step is to grow it there.
+      const stage = SELF_CHECK[firstNo === -1 ? SELF_CHECK.length - 1 : firstNo].stage;
+      const box = document.getElementById('pp-selfcheck-result')!;
+      box.querySelector('[data-stage]')!.textContent = stage;
+      box.querySelector('[data-result]')!.classList.remove('hidden');
+      box.focus();
+      window.ppTrack?.('stage_selfcheck_complete', { stage, placement: 'ai_leap' });
+    });
+  }
+  document.addEventListener('astro:page-load', initSelfCheck);
 </script>

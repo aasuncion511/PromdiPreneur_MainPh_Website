@@ -73,6 +73,7 @@ const academyModules = defineCollection({
   loader: file('src/content/data/academy-modules.json'),
   schema: z
     .object({
+      id: z.string(),
       track: z.enum(['foundation', 'chatgpt', 'claude']),
       order: z.number().int().positive(),
       title: z.string().min(1),
@@ -86,6 +87,7 @@ const academyLabs = defineCollection({
   loader: file('src/content/data/academy-labs.json'),
   schema: z
     .object({
+      id: z.string(),
       order: z.number().int().positive(),
       title: z.string().min(1),
       line: z.string().min(1),
@@ -99,6 +101,7 @@ const academyFacts = defineCollection({
   loader: file('src/content/data/academy-facts.json'),
   schema: z
     .object({
+      id: z.string(),
       name: z.string(),
       price: z.number().positive(),
       currency: z.literal('PHP'),
@@ -110,9 +113,7 @@ const academyFacts = defineCollection({
       workingDays: z.number().int(),
       hoursPerMonth: z.number().int(),
       enrollEmail: z.string().email(),
-      tracks: z.array(
-        z.object({ id: z.string(), name: z.string(), label: z.string(), note: z.string() }).strict()
-      ),
+      tracks: z.array(z.object({ id: z.string(), name: z.string(), label: z.string(), note: z.string() }).strict()),
       inclusions: z.array(z.object({ text: z.string(), status }).strict()).min(1),
       notIncluded: z.array(z.string()).min(1),
       rubric: z.array(z.object({ label: z.string(), points: z.number().int() }).strict()).min(1),
@@ -125,6 +126,7 @@ const caseStudies = defineCollection({
   loader: file('src/content/data/case-studies.json'),
   schema: z
     .object({
+      id: z.string(),
       order: z.number().int(),
       label: z.string(),
       title: z.string(),
@@ -144,6 +146,7 @@ const faqs = defineCollection({
   loader: file('src/content/data/faqs.json'),
   schema: z
     .object({
+      id: z.string(),
       page: z.enum(['home', 'academy']),
       order: z.number().int(),
       q: z.string().min(1),

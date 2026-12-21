@@ -11,13 +11,42 @@ export interface Props {
   alt?: string;
   /** CSS object-position for the photo, e.g. "50% 30%". */
   position?: string;
+  /** Small note over the photo, e.g. the historical-photo disclaimer. */
+  caption?: string;
+  /** Full-bleed photo under a dark green overlay (tellix.ai-style), instead of the split layout. */
+  full?: boolean;
 }
-const { id, photo, alt = '', position = '50% 30%' } = Astro.props;
+const { id, photo, alt = '', position = '50% 30%', caption, full = false } = Astro.props;
 ---
 
 <section class="relative bg-[#004C25] text-[#BFD8CC] overflow-hidden" aria-labelledby={id}>
   {
-    photo && (
+    photo && full && (
+      <div class="absolute inset-0">
+        <Image
+          src={photo}
+          alt={alt}
+          widths={[640, 960, 1280, 1600, 1920]}
+          sizes="100vw"
+          class="w-full h-full object-cover"
+          style={`object-position: ${position}`}
+          loading="eager"
+          fetchpriority="high"
+        />
+        <div
+          class="absolute inset-0 bg-[#003A1C]/85 lg:bg-transparent lg:bg-gradient-to-r lg:from-[#003A1C]/95 lg:via-[#003A1C]/80 lg:via-[45%] lg:to-[#003A1C]/25"
+          aria-hidden="true"
+        />
+        {caption && (
+          <p class="absolute right-3 bottom-3 max-w-[85%] rounded-lg bg-black/60 px-2.5 py-1 text-xs text-white">
+            {caption}
+          </p>
+        )}
+      </div>
+    )
+  }
+  {
+    photo && !full && (
       <div class="relative lg:absolute lg:inset-y-0 lg:right-0 lg:w-[50%]">
         <Image
           src={photo}
@@ -37,16 +66,23 @@ const { id, photo, alt = '', position = '50% 30%' } = Astro.props;
           class="lg:hidden absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#004C25] to-transparent"
           aria-hidden="true"
         />
+        {caption && (
+          <p class="absolute right-3 bottom-3 max-w-[85%] rounded-lg bg-black/60 px-2.5 py-1 text-xs text-white">
+            {caption}
+          </p>
+        )}
       </div>
     )
   }
   <div
     class:list={[
       'max-w-[1120px] mx-auto px-5 sm:px-8 relative py-12 md:py-16',
-      photo ? 'lg:py-24 lg:min-h-[560px] lg:flex lg:items-center' : 'lg:py-24',
+      full ? 'py-16 md:py-24 lg:py-28 lg:min-h-[600px] lg:flex lg:items-center' : '',
+      photo && !full ? 'lg:py-24 lg:min-h-[560px] lg:flex lg:items-center' : '',
+      !photo ? 'lg:py-24' : '',
     ]}
   >
-    <div class={photo ? 'lg:w-[47%]' : 'max-w-3xl'}>
+    <div class={full ? 'max-w-[620px]' : photo ? 'lg:w-[47%]' : 'max-w-3xl'}>
       <slot />
     </div>
   </div>

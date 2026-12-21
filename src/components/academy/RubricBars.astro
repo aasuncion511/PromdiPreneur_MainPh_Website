@@ -1,0 +1,33 @@
+---
+/** Practical-task rubric as a small HTML/CSS bar chart (handoff v2.4 §5.4 section 8). Bars scale to the largest part. */
+export interface Props {
+  rubric: { label: string; points: number }[];
+  passMark: number;
+}
+const { rubric, passMark } = Astro.props;
+const max = Math.max(...rubric.map((r) => r.points));
+const total = rubric.reduce((a, r) => a + r.points, 0);
+---
+
+<figure class="m-0">
+  <figcaption class="font-heading font-bold text-[#10241C]">Scored practical task, out of {total}</figcaption>
+  <ul class="mt-4 m-0 p-0 list-none space-y-3.5">
+    {
+      rubric.map((r) => (
+        <li>
+          <div class="flex justify-between gap-4 text-[15px]">
+            <span>{r.label}</span>
+            <span class="font-heading font-extrabold text-[#004C25] tabular-nums">{r.points}</span>
+          </div>
+          <div class="mt-1.5 h-2.5 rounded-full bg-[#E6EDE8]" aria-hidden="true">
+            <div class="h-full rounded-full bg-[#18B957]" style={`width:${(r.points / max) * 100}%`} />
+          </div>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="mt-5 text-[15px] rounded-xl bg-[#F7F7F3] border border-[#E6E6E1] px-4 py-3">
+    <strong class="text-[#004C25]">Pass: {passMark} out of {total}</strong>, with no safety failure (such as using
+    confidential data without approval).
+  </p>
+</figure>

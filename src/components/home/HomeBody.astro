@@ -1,9 +1,30 @@
 ---
 /**
- * Homepage body, "virtual Allan" direction (Allan, 2026-12-20: mix of samples A and B).
- * Owner/GM first, AI hook with operations underneath, first-person voice, light Taglish, free check-up as the main action.
+ * Homepage body, handoff v2.4 §5.1. First-person founder voice kept from the live home; English only.
+ * Sections 2–11: leaders' quotes, three insights, three programs, fit diagram + table, AI check teaser,
+ * start free, proof, founder block, FAQ (faqs collection), final CTA.
  */
 import { Icon } from 'astro-icon/components';
+import OfferingCards from '~/components/m2a/OfferingCards.astro';
+import FitTable from '~/components/m2a/FitTable.astro';
+import JourneyDiagram from '~/components/m2a/JourneyDiagram.astro';
+import FaqList from '~/components/m2a/FaqList.astro';
+import {
+  ACADEMY_URL,
+  CHECKUP_URL,
+  CORE_LINE,
+  CTA_M2A,
+  FIT_BAR,
+  FIT_STEPS,
+  FREE_WAYS,
+  M2A_RESULT,
+  M2A_START,
+  SEMINAR_URL,
+} from '~/data/offers';
+export interface Props {
+  faqs: { q: string; a: string }[];
+}
+const { faqs } = Astro.props;
 import { Image } from 'astro:assets';
 import portrait from '~/assets/images/rebuild/allan-portrait-studio.jpg';
 import minbizDesk from '~/assets/images/rebuild/minbizcon-checkin.jpg';
@@ -13,13 +34,12 @@ import freshCrew from '~/assets/images/hub/fresh-start-steam-clean.webp';
 const wrap = 'max-w-[1120px] mx-auto px-5 sm:px-8';
 const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.02em] text-[#10241C]';
 const lead = 'text-lg md:text-[1.2rem] leading-relaxed text-[#3E4A44]';
-const label = 'text-sm font-semibold text-[#754000]';
 
 const THOUGHTS = [
-  'Gusto namin gumamit ng AI. Pero saan ba kami magsisimula?',
-  'My staff already use ChatGPT. I don’t know what company data they’re putting in.',
-  'Lahat dumadaan pa rin sa akin. Kapag wala ako, bumabagal ang trabaho.',
-  'Reports arrive days late, so I still decide by feel.',
+  'We want to use AI. We just don’t know where to start.',
+  'Our staff already use ChatGPT. I don’t know what company data goes into it.',
+  'Everything still passes through a few people. When they’re out, work slows down.',
+  'Reports arrive days late, so we still decide by feel.',
 ];
 const INSIGHTS = [
   {
@@ -41,59 +61,11 @@ const INSIGHTS = [
     w: 'A one-page AI use policy and a short training for the team.',
   },
 ];
-const STEPS = [
-  {
-    t: 'Review',
-    b: 'I see how your business really runs, not how the org chart says it runs.',
-    g: 'A map of how the work flows, where time and money leak, and your starting numbers.',
-  },
-  {
-    t: 'Fix',
-    b: 'We make the work simple and the same everywhere.',
-    g: 'SOPs your people actually follow, and a clear owner for every task.',
-  },
-  {
-    t: 'Plan',
-    b: 'I rank the AI and automation projects that will pay off.',
-    g: 'A short list of projects, each with cost, timeline and the problem it solves.',
-  },
-  {
-    t: 'Automate',
-    b: 'We build it and train your team to run it.',
-    g: 'Working systems, a team that can run them, and before-and-after numbers.',
-  },
-];
 const RULES = [
   { t: 'Process before tools', b: 'I don’t automate a process that isn’t under control yet.' },
   { t: 'Your tools first', b: 'I start with what you already pay for, and add software only where it pays off.' },
   { t: 'Your team runs it', b: 'Every build comes with training, so the system doesn’t depend on me.' },
   { t: 'Numbers, not promises', b: 'We record your starting numbers, so you can judge the results yourself.' },
-];
-const FAQ = [
-  {
-    q: 'Do we need to buy new software?',
-    a: 'Usually not at the start. I begin with the tools you already have, like Google Workspace, Excel, Messenger or your current system, and recommend new software only where it clearly pays for itself.',
-  },
-  {
-    q: 'How much does it cost?',
-    a: 'It depends on the scope, so I don’t quote before I understand the business. After the free check-up you get a written proposal with a fixed price and clear deliverables before any work starts, paid in stages.',
-  },
-  {
-    q: 'What results can we expect?',
-    a: 'I don’t promise numbers I can’t measure. In the Review step we record your starting numbers, so you can see the before and after for yourself.',
-  },
-  {
-    q: 'Is our data safe if we use AI?',
-    a: 'Setting the rules is part of the work: what data may go into AI tools, who checks the output, and which tools are approved. Nothing goes live without your sign-off.',
-  },
-  {
-    q: 'Do we need ISO 9001 certification?',
-    a: 'No. The method follows ISO 9001 practices because they work, and certification is optional. If you want it, readiness is reviewed by a licensed Lead Auditor, and an independent certification body makes the decision.',
-  },
-  {
-    q: 'Do you only work in Cagayan de Oro?',
-    a: 'I’m based in Cagayan de Oro and work with businesses across Mindanao and the rest of the Philippines, on-site or online.',
-  },
 ];
 const CREDENTIALS =
   'BA Philosophy · NLP Practitioner · Authorized Managing Officer (AMO) · Loss Control Management · Construction Occupational Safety and Health (COSH)';
@@ -109,7 +81,8 @@ const STORY = [
 <!-- Owner thoughts, then the reveal -->
 <section class="bg-white py-20 md:py-28" aria-labelledby="s-thoughts">
   <div class={wrap}>
-    <h2 id="s-thoughts" class={`${h2} max-w-2xl`}>What owners tell me in the first five minutes</h2>
+    <p class="pp-eyebrow">The real problem</p>
+    <h2 id="s-thoughts" class={`${h2} mt-3 max-w-2xl`}>What leaders tell me</h2>
     <ul class="mt-10 grid sm:grid-cols-2 gap-4 m-0 p-0 list-none">
       {
         THOUGHTS.map((t) => (
@@ -122,7 +95,7 @@ const STORY = [
     </ul>
     <div class="mt-12 grid lg:grid-cols-[1fr_1fr] gap-8 lg:gap-16 items-start">
       <p class="font-heading text-2xl md:text-[1.9rem] leading-[1.2] font-bold tracking-[-0.015em] text-[#004C25]">
-        If that sounds like you, the problem isn’t AI. It’s how the work runs today.
+        If that sounds familiar, the problem isn’t AI. It’s how the work runs today.
       </p>
       <p class={lead}>
         Twenty years of running operations taught me one thing: AI multiplies whatever is already there. Put it on a
@@ -136,7 +109,8 @@ const STORY = [
 <!-- Free insight: the "virtual Allan" giving value before any call -->
 <section class="bg-[#F7F7F3] py-20 md:py-28" aria-labelledby="s-insights">
   <div class={wrap}>
-    <h2 id="s-insights" class={`${h2} max-w-3xl`}>Three things I tell every owner before they spend on AI</h2>
+    <p class="pp-eyebrow">Before you spend</p>
+    <h2 id="s-insights" class={`${h2} mt-3 max-w-3xl`}>Three things I tell every leader before they spend on AI</h2>
     <ol class="mt-12 grid md:grid-cols-3 gap-10 md:gap-8 m-0 p-0 list-none">
       {
         INSIGHTS.map((i) => (
@@ -154,12 +128,62 @@ const STORY = [
   </div>
 </section>
 
+<!-- Three programs, one approach -->
+<section class="bg-white py-20 md:py-28" aria-labelledby="s-programs">
+  <div class={wrap}>
+    <p class="pp-eyebrow">Three programs, one approach</p>
+    <h2 id="s-programs" class={`${h2} mt-3 max-w-3xl`}>Choose one. <span class="pp-accent">Or combine them.</span></h2>
+    <div class="mt-12">
+      <OfferingCards placement="home_offerings" />
+    </div>
+  </div>
+</section>
+
+<!-- How the three fit -->
+<section class="bg-[#F7F7F3] py-20 md:py-28" aria-labelledby="s-fit">
+  <div class={wrap}>
+    <p class="pp-eyebrow">How they fit</p>
+    <h2 id="s-fit" class={`${h2} mt-3 max-w-3xl`}>
+      From manual to AI-powered, <span class="pp-accent">the right way</span>
+    </h2>
+    <JourneyDiagram
+      class="mt-10"
+      title="How the three programs fit"
+      start={M2A_START}
+      steps={FIT_STEPS}
+      result={M2A_RESULT}
+      bar={FIT_BAR}
+    />
+    <h3 class="mt-16 font-heading text-2xl md:text-[1.75rem] font-bold text-[#10241C]">Which one fits you?</h3>
+    <div class="mt-6">
+      <FitTable placement="home_fit" />
+    </div>
+    <div class="mt-14 md:mt-16 rounded-3xl bg-white border border-[#E6E6E1] p-6 md:p-10">
+      <h3 class="font-heading text-xl md:text-2xl font-bold text-[#10241C]">What you can hold me to</h3>
+      <ul class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 m-0 p-0 list-none">
+        {
+          RULES.map((r) => (
+            <li class="flex gap-3">
+              <Icon name="tabler:circle-check" class="w-6 h-6 shrink-0 text-[#0E7A3A]" aria-hidden="true" />
+              <div>
+                <p class="font-semibold text-[#10241C]">{r.t}</p>
+                <p class="mt-1 text-[15.5px] leading-relaxed text-[#3E4A44]">{r.b}</p>
+              </div>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
 <!-- The 2-minute AI check, with its first question live -->
 <section class="bg-white py-20 md:py-28" aria-labelledby="s-check">
   <div class={`${wrap} grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-16 items-center`}>
     <div>
-      <h2 id="s-check" class={h2}>
-        Where should AI start in your business? <span class="text-[#0E7A3A]">Find out in 2 minutes.</span>
+      <p class="pp-eyebrow">Free self-check</p>
+      <h2 id="s-check" class={`${h2} mt-3`}>
+        Where should AI start in your organization? <span class="text-[#0E7A3A]">Find out in 2 minutes.</span>
       </h2>
       <p class={`mt-5 ${lead}`}>
         Answer 8 quick questions. You see your score right away, and I send you my readout: what to fix first, and where
@@ -197,46 +221,28 @@ const STORY = [
   </div>
 </section>
 
-<!-- How I work: Manual → AI in first person -->
-<section class="bg-[#F7F7F3] py-20 md:py-28" aria-labelledby="s-steps">
+<!-- Start free -->
+<section class="bg-[#F7F7F3] py-20 md:py-28" aria-labelledby="s-free">
   <div class={wrap}>
-    <h2 id="s-steps" class={`${h2} max-w-2xl`}>How I’ll work with you</h2>
-    <p class={`mt-5 max-w-2xl ${lead}`}>
-      I call it Manual → AI: four steps from manual work to AI-powered operations. You choose how far we go.
-    </p>
-    <ol class="mt-12 grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10 m-0 p-0 list-none">
+    <p class="pp-eyebrow">Start free</p>
+    <h2 id="s-free" class={`${h2} mt-3 max-w-3xl`}>
+      Three free ways in. <span class="pp-accent">None is required.</span>
+    </h2>
+    <ul class="mt-12 grid md:grid-cols-3 gap-5 m-0 p-0 list-none">
       {
-        STEPS.map((s, i) => (
-          <li class="border-t border-[#D5D8D2] pt-5">
-            <p class={label}>Step {i + 1}</p>
-            <h3 class="mt-1 text-2xl font-bold text-[#10241C]">{s.t}</h3>
-            <p class="mt-3 text-[17px] leading-relaxed text-[#3E4A44]">{s.b}</p>
-            <p class="mt-3 text-[15.5px] leading-relaxed text-[#26352E]">
-              <span class="font-semibold text-[#004C25]">You get:</span> {s.g}
-            </p>
+        FREE_WAYS.map((f) => (
+          <li class="pp-card-edge flex flex-col p-6">
+            <Icon name={f.icon} class="w-8 h-8 text-[#004C25]" aria-hidden="true" />
+            <h3 class="mt-4 text-xl font-extrabold text-[#10241C]">{f.title}</h3>
+            <p class="mt-1 text-sm font-semibold text-[#754000]">{f.forWho}</p>
+            <p class="mt-3 text-[16px] leading-relaxed text-[#3E4A44] flex-1">{f.line}</p>
+            <a href={f.href} data-event={f.event} data-placement="home_free" class="pp-text-link mt-5">
+              {f.cta} <Icon name="tabler:arrow-right" class="w-4 h-4" aria-hidden="true" />
+            </a>
           </li>
         ))
       }
-    </ol>
-    <a href="/manual-to-ai" class="pp-text-link mt-10"
-      >See the full program <Icon name="tabler:arrow-right" class="w-4 h-4" aria-hidden="true" /></a
-    >
-    <div class="mt-14 md:mt-16 rounded-3xl bg-white border border-[#E6E6E1] p-6 md:p-10">
-      <h3 class="font-heading text-xl md:text-2xl font-bold text-[#10241C]">What you can hold me to</h3>
-      <ul class="mt-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-6 m-0 p-0 list-none">
-        {
-          RULES.map((r) => (
-            <li class="flex gap-3">
-              <Icon name="tabler:circle-check" class="w-6 h-6 shrink-0 text-[#0E7A3A]" aria-hidden="true" />
-              <div>
-                <p class="font-semibold text-[#10241C]">{r.t}</p>
-                <p class="mt-1 text-[15.5px] leading-relaxed text-[#3E4A44]">{r.b}</p>
-              </div>
-            </li>
-          ))
-        }
-      </ul>
-    </div>
+    </ul>
   </div>
 </section>
 
@@ -252,7 +258,7 @@ const STORY = [
       loading="lazy"
     />
     <div>
-      <p class={label}>35th Mindanao Business Conference, August 2026</p>
+      <p class="pp-eyebrow">Proof · 35th Mindanao Business Conference, August 2026</p>
       <h2 id="s-proof" class={`mt-2 ${h2}`}>898 guests. One check-in system.</h2>
       <p class={`mt-5 ${lead}`}>
         The organizers planned manual registration. I saw where it would break on day one. We designed one registration
@@ -313,11 +319,12 @@ const STORY = [
       loading="lazy"
     />
     <div>
-      <h2 id="s-story" class={h2}>I’ve run businesses, not just advised them.</h2>
+      <p class="pp-eyebrow">The founder</p>
+      <h2 id="s-story" class={`${h2} mt-3`}>I’ve run businesses, not just advised them.</h2>
       <p class={`mt-5 ${lead}`}>
         I’m Allan Asuncion. For twenty years I built and ran operations, for US companies in the Philippines and for my
-        own businesses. I know what it feels like when everything waits for you. Now I help owners fix how the work
-        runs, then put AI to work on it.
+        own businesses. I know what it feels like when everything waits for you. Now I help cooperatives and
+        corporations fix how the work runs, put AI to work on it, and train their people to use it well.
       </p>
       <ul class="mt-6 m-0 p-0 list-none space-y-2.5">
         {
@@ -344,26 +351,11 @@ const STORY = [
 <section class="bg-white py-20 md:py-28" aria-labelledby="s-faq">
   <div class={`${wrap} grid lg:grid-cols-[1fr_1.6fr] gap-10 lg:gap-16 items-start`}>
     <div>
-      <h2 id="s-faq" class={h2}>Questions owners ask me</h2>
+      <p class="pp-eyebrow">FAQ</p>
+      <h2 id="s-faq" class={`${h2} mt-3`}>Questions leaders ask me</h2>
       <p class={`mt-5 ${lead}`}>Straight answers, before we ever talk.</p>
     </div>
-    <div class="divide-y divide-[#E6E6E1] border-y border-[#E6E6E1]">
-      {
-        FAQ.map((f) => (
-          <details class="group py-5">
-            <summary class="flex cursor-pointer list-none items-start justify-between gap-6 font-heading text-lg md:text-xl font-semibold text-[#10241C] [&::-webkit-details-marker]:hidden">
-              {f.q}
-              <Icon
-                name="tabler:plus"
-                class="mt-1 w-5 h-5 shrink-0 text-[#0E7A3A] transition-transform group-open:rotate-45"
-                aria-hidden="true"
-              />
-            </summary>
-            <p class="mt-3 pr-10 text-[17px] leading-relaxed text-[#3E4A44]">{f.a}</p>
-          </details>
-        ))
-      }
-    </div>
+    <FaqList items={faqs} />
   </div>
 </section>
 
@@ -375,20 +367,33 @@ const STORY = [
         id="s-cta"
         class="!text-white text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.02em] max-w-2xl"
       >
-        Tell me what’s slowing your business down.
+        {CORE_LINE}
       </h2>
       <p class="mt-5 max-w-2xl text-lg md:text-[1.2rem] leading-relaxed text-[#C9DED2]">
-        Thirty minutes, one-on-one with me, online. You leave with a clear first step, whether or not we work together.
+        Start with a free seminar for your leaders, or a free 30-minute check-up with me. You leave with a clear first
+        step, whether or not we work together.
       </p>
       <div class="mt-8 flex flex-col sm:flex-row gap-3">
-        <a href="/diagnostic" class="btn-bright text-base md:text-lg !px-7">Book a free 30-min check-up</a>
-        <a href="/ai-check" class="btn-ghost-dark !border-white/40 text-base md:text-lg !px-6"
-          >Take the 2-minute check</a
+        <a
+          href={SEMINAR_URL}
+          data-event="cta_beyond_chatgpt_click"
+          data-placement="home_final"
+          class="btn-bright text-base md:text-lg !px-7">{CTA_M2A.long}</a
+        >
+        <a
+          href={CHECKUP_URL}
+          data-event="checkup_click"
+          data-placement="home_final"
+          class="btn-ghost-dark !border-white/40 text-base md:text-lg !px-6">{CTA_M2A.checkup}</a
         >
       </div>
-      <p class="mt-6 text-[15px] text-[#A9C7B8]">
-        For a board or leadership team: <a href="/beyond-chatgpt" class="underline underline-offset-4 text-white"
-          >book a free Beyond ChatGPT seminar</a
+      <p class="mt-6 text-[15px] text-[#BFD8CC]">
+        For a team training inquiry, see the <a
+          href={ACADEMY_URL}
+          data-event="offering_card_click"
+          data-offering="ai_leap_academy"
+          data-placement="home_final"
+          class="underline underline-offset-4 text-white">AI LEAP Academy</a
         >.
       </p>
     </div>

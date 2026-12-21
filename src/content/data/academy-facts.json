@@ -13,7 +13,12 @@
     "hoursPerMonth": 176,
     "enrollEmail": "admin@promdipreneur.com",
     "tracks": [
-      { "id": "foundation", "name": "Essential AI Fluency", "label": "Foundation", "note": "Taken once, before both tracks" },
+      {
+        "id": "foundation",
+        "name": "Essential AI Fluency",
+        "label": "Foundation",
+        "note": "Taken once, before both tracks"
+      },
       { "id": "chatgpt", "name": "ChatGPT at Work", "label": "Track 1", "note": "12 modules" },
       { "id": "claude", "name": "Claude at Work", "label": "Track 2", "note": "10 modules" }
     ],
