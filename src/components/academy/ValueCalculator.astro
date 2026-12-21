@@ -142,5 +142,7 @@ const field =
     form.addEventListener('input', () => update(true));
     update(false);
   };
+  // After a view transition this module can run after astro:page-load has fired, so also init now (guarded).
+  init();
   document.addEventListener('astro:page-load', init);
 </script>

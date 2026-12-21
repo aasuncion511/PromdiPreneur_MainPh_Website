@@ -491,19 +491,19 @@ const band = 'py-20 md:py-28';
         >
           Who it’s for
         </h2>
-        <dl class="mt-8 space-y-6">
+        <ul class="mt-8 space-y-6 m-0 p-0 list-none">
           {
             WHO.map((w) => (
-              <div class="flex gap-4">
+              <li class="flex gap-4">
                 <Icon name={w.icon} class="w-7 h-7 shrink-0 text-[#5FD68B]" aria-hidden="true" />
                 <div>
-                  <dt class="font-heading text-lg font-extrabold text-white">{w.t}</dt>
-                  <dd class="m-0 mt-1 text-[16.5px]">{w.d}</dd>
+                  <h3 class="font-heading text-lg font-extrabold !text-white">{w.t}</h3>
+                  <p class="m-0 mt-1 text-[16.5px]">{w.d}</p>
                 </div>
-              </div>
+              </li>
             ))
           }
-        </dl>
+        </ul>
       </div>
     </div>
   </section>

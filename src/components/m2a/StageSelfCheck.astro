@@ -78,5 +78,7 @@ import { SELF_CHECK, CHECKUP_URL, CTA_M2A, BPI_URL } from '~/data/offers';
       window.ppTrack?.('stage_selfcheck_complete', { stage, placement: 'ai_leap' });
     });
   }
+  // After a view transition this module can run after astro:page-load has fired, so also init now (guarded).
+  initSelfCheck();
   document.addEventListener('astro:page-load', initSelfCheck);
 </script>

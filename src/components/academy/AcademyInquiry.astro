@@ -221,5 +221,7 @@ const req = '<span class="text-[#a3261b]" aria-hidden="true">*</span>';
       done.focus();
     });
   };
+  // After a view transition this module can run after astro:page-load has fired, so also init now (guarded).
+  init();
   document.addEventListener('astro:page-load', init);
 </script>
