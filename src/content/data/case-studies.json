@@ -1,0 +1,67 @@
+[
+  {
+    "id": "minbizcon",
+    "order": 1,
+    "label": "Official digital check-in partner, 2026",
+    "title": "35th Mindanao Business Conference",
+    "summary": "We spotted the risk in a manual registration plan, then designed and ran QR registration, daily check-in scans, and attendance and payment reconciliation for 898 participants.",
+    "steps": [
+      { "label": "Diagnose", "text": "found where a manual plan would break on the day." },
+      { "label": "Standardize", "text": "one registration flow and one check-in routine for the team." },
+      { "label": "Automate", "text": "QR passes, daily scans and reconciliation on Google tools." }
+    ],
+    "stat": "898",
+    "statLine": "participants checked in digitally at the 35th Mindanao Business Conference",
+    "kind": "client"
+  },
+  {
+    "id": "socri",
+    "order": 2,
+    "label": "Client, live",
+    "title": "Socri Private Resort",
+    "summary": "Website, availability calendar and booking requests.",
+    "steps": [],
+    "link": "socri",
+    "linkText": "socriresort.com",
+    "kind": "client"
+  },
+  {
+    "id": "freshstart",
+    "order": 3,
+    "label": "Our own company, live",
+    "title": "Fresh Start Cleaning Services",
+    "summary": "The live test bed for our systems: inquiries, quotes, crews and follow-up on one system. Every workflow we recommend runs here first.",
+    "steps": [],
+    "link": "freshStartSite",
+    "linkText": "freshstartclean.shop",
+    "kind": "own"
+  },
+  {
+    "id": "5linx",
+    "order": 10,
+    "label": "Operations built from scratch",
+    "title": "5LINX Mabuhay",
+    "summary": "Pioneered the company's first Asian operation. The 2015 launch reached 4.5 million pesos in gross sales in 2 months.",
+    "note": "Founder-reported gross sales, not profit.",
+    "steps": [],
+    "kind": "track"
+  },
+  {
+    "id": "javita",
+    "order": 11,
+    "label": "Operations built from scratch",
+    "title": "Javita Philippines",
+    "summary": "Importation, distribution, warehousing and SOPs for a US company's Philippine operation.",
+    "steps": [],
+    "kind": "track"
+  },
+  {
+    "id": "mcm",
+    "order": 12,
+    "label": "Operations built from scratch",
+    "title": "MCM Global Solutions",
+    "summary": "B2B bills payment and travel platform, with API deals with Bayad Center, Globe and Via Philippines.",
+    "steps": [],
+    "kind": "track"
+  }
+]

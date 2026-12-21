@@ -1,0 +1,84 @@
+---
+/**
+ * Academy seats (handoff v2.4 §5.4 section 10, with Allan's 21 Dec 2026 decision: no prices anywhere on the site).
+ * Shows what one seat includes and what isn't included; seats and dates are confirmed by email.
+ */
+import { Icon } from 'astro-icon/components';
+export interface Props {
+  accessDays: number;
+  accessMonths: number;
+  inclusions: { text: string; status: 'available' | 'planned' }[];
+  notIncluded: string[];
+}
+const { accessDays, accessMonths, inclusions, notIncluded } = Astro.props;
+---
+
+<div class="grid lg:grid-cols-[1.35fr_1fr] gap-5">
+  <article
+    class="rounded-3xl bg-white border-2 border-[#004C25] p-7 md:p-9 shadow-[0_18px_40px_-24px_rgba(0,76,37,.45)]"
+  >
+    <p class="font-heading text-sm font-bold uppercase tracking-wide text-[#754000]">AI LEAP Academy · both tracks</p>
+    <p class="mt-3 font-heading text-3xl md:text-4xl font-extrabold text-[#004C25] tracking-tight">
+      One seat per employee
+    </p>
+    <p class="mt-2 text-lg text-[#3E4A44]">
+      {accessMonths} months ({accessDays} days) of access · both tracks included
+    </p>
+    <h3 class="mt-7 font-heading font-bold text-[#10241C]">Every seat includes</h3>
+    <ul class="mt-3 grid sm:grid-cols-2 gap-x-6 gap-y-2.5 m-0 p-0 list-none">
+      {
+        inclusions.map((i) => (
+          <li class="flex gap-2.5 text-[15.5px]">
+            <Icon name="tabler:check" class="w-5 h-5 mt-0.5 shrink-0 text-[#0E7A3A]" aria-hidden="true" />
+            <span>
+              {i.text}
+              {i.status === 'planned' && (
+                <span class="ml-1.5 rounded-full bg-[#EDE6D8] text-[#4d3300] text-xs font-bold px-2 py-0.5">
+                  Coming soon
+                </span>
+              )}
+            </span>
+          </li>
+        ))
+      }
+    </ul>
+    <a
+      href="#inquire"
+      data-event="cta_academy_inquiry_click"
+      data-placement="academy_seats"
+      class="btn-primary mt-8 w-full sm:w-auto !px-8">Ask about seats</a
+    >
+  </article>
+
+  <div class="flex flex-col gap-5">
+    <article class="rounded-3xl bg-[#004C25] text-[#BFD8CC] p-7 md:p-8">
+      <h3 class="!text-white font-heading text-2xl font-extrabold">Enrolling a team?</h3>
+      <p class="mt-3 text-lg">
+        Tell us how many employees you want to enroll and when. We reply within one business day with seats and dates.
+      </p>
+      <a
+        href="#inquire"
+        data-event="cta_academy_inquiry_click"
+        data-placement="academy_team_seats"
+        class="btn-bright mt-6 w-full sm:w-auto !px-7">Send your headcount</a
+      >
+    </article>
+    <article class="rounded-3xl bg-[#F7F7F3] border border-[#E6E6E1] p-7">
+      <h3 class="font-heading text-lg font-extrabold text-[#10241C]">Not included</h3>
+      <ul class="mt-3 space-y-1.5 m-0 p-0 list-none text-[15px]">
+        {
+          notIncluded.map((n) => (
+            <li class="flex gap-2">
+              <Icon name="tabler:minus" class="w-4 h-4 mt-1 shrink-0 text-[#754000]" aria-hidden="true" />
+              {n}
+            </li>
+          ))
+        }
+      </ul>
+      <p class="mt-3 text-[15px] text-[#4A564F]">Custom labs and workshops can be scoped separately.</p>
+    </article>
+  </div>
+</div>
+<p class="mt-5 text-[15px] text-[#4A564F] max-w-3xl">
+  Can be combined with Business Process Improvement or the AI LEAP Program.
+</p>

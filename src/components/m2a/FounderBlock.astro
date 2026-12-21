@@ -21,7 +21,7 @@ const { placement = 'founder' } = Astro.props as { placement?: string };
       id="founder-title"
       class="text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.02em] text-[#10241C]"
     >
-      Led by <span class="text-[#3d8a2a]">{FOUNDER.name}</span>
+      Led by <span class="text-[#0E7A3A]">{FOUNDER.name}</span>
     </h2>
     <p class="mt-2 text-[15.5px] text-[#4A564F]">{FOUNDER.role} · {FOUNDER.years}</p>
     <blockquote class="m-0 mt-6">
@@ -31,7 +31,7 @@ const { placement = 'founder' } = Astro.props as { placement?: string };
       {
         FOUNDER.proof.map((line) => (
           <li class="flex items-start gap-3 text-[16.5px] text-[#26352E]">
-            <span class="mt-[9px] w-2 h-2 shrink-0 rounded-full bg-[#6CC24A]" aria-hidden="true" />
+            <span class="mt-[9px] w-2 h-2 shrink-0 rounded-full bg-[#18B957]" aria-hidden="true" />
             <span>{line}</span>
           </li>
         ))

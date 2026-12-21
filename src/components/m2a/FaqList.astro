@@ -1,0 +1,26 @@
+---
+/** FAQ accordion (native <details>, keyboard-operable without script). Items come from the faqs collection. */
+import { Icon } from 'astro-icon/components';
+export interface Props {
+  items: { q: string; a: string }[];
+}
+const { items } = Astro.props;
+---
+
+<div class="divide-y divide-[#E6E6E1] border-y border-[#E6E6E1]">
+  {
+    items.map((f) => (
+      <details class="group py-1">
+        <summary class="flex items-center justify-between gap-6 cursor-pointer list-none py-4 min-h-[56px] font-heading text-lg md:text-xl font-bold text-[#10241C] [&::-webkit-details-marker]:hidden">
+          {f.q}
+          <Icon
+            name="tabler:plus"
+            class="w-6 h-6 shrink-0 text-[#004C25] transition-transform group-open:rotate-45"
+            aria-hidden="true"
+          />
+        </summary>
+        <p class="pb-5 pr-10 text-[17px] leading-relaxed text-[#3E4A44]">{f.a}</p>
+      </details>
+    ))
+  }
+</div>

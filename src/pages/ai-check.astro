@@ -6,9 +6,11 @@ import Layout from '~/layouts/PageLayout.astro';
 import { BRAND } from '~/data/brand';
 import PageHero from '~/components/m2a/PageHero.astro';
 const metadata = {
-  title: 'Is Your Business Ready for AI? Free 2-Minute Check',
+  title: 'Is Your Organization Ready for AI? Free 2-Minute Check | PromdiPreneur',
+  ignoreTitleTemplate: true,
   description:
-    'Eight questions for business owners and managers. See your AI readiness score right away, and get Allan Asuncion’s readout on what to fix first and where AI will pay off.',
+    'Eight questions for owners, managers and leaders. See your AI readiness score right away and the next step that fits: process improvement, AI implementation or training.',
+  openGraph: { images: [{ url: '~/assets/images/og/ai-check.png', width: 1200, height: 630 }] },
 };
 const wrap = 'max-w-[760px] mx-auto px-5 sm:px-8';
 const QUESTIONS = [
@@ -33,17 +35,19 @@ const ANSWERS = [
 
 <Layout metadata={metadata}>
   <PageHero id="check-title">
+    <p class="pp-eyebrow-dark">Free · 2 minutes · No sign-up</p>
     <h1
       id="check-title"
-      class="!text-white text-[2.5rem] sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.025em] leading-[1.06]"
+      class="mt-4 !text-white text-[2.5rem] sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.025em] leading-[1.06]"
     >
       Is your business ready for AI?
     </h1>
     <p class="mt-5 text-lg md:text-xl text-[#D7E6DE] max-w-2xl">
-      Eight questions, about two minutes. Answer for how things run today, not how you want them to run.
+      Eight questions, about two minutes. Answer for how things run today, not how you want them to run. It’s
+      educational, not an audit.
     </p>
   </PageHero>
-  <section class="bg-[#F4F4F0] py-12 md:py-16">
+  <section class="bg-[#F7F7F3] py-12 md:py-16">
     <div class={wrap}>
       <form id="rc" class="rounded-3xl bg-white border border-[#E6E6E1] p-5 md:p-8" novalidate>
         <ol class="grid gap-7 m-0 p-0 list-none">
@@ -52,12 +56,12 @@ const ANSWERS = [
               <li>
                 <fieldset class="m-0 p-0 border-0">
                   <legend class="text-[17px] md:text-lg font-semibold leading-snug text-[#10241C]">
-                    <span class="font-heading text-[#8B5E34] mr-1.5">{i + 1}.</span>
+                    <span class="font-heading text-[#754000] mr-1.5">{i + 1}.</span>
                     {q.q}
                   </legend>
                   <div class="mt-3 grid grid-cols-3 gap-2 sm:gap-3">
                     {ANSWERS.map((a) => (
-                      <label class="flex items-center justify-center min-h-[48px] rounded-xl border border-[#D5D8D2] px-3 cursor-pointer text-[16px] has-[:checked]:border-[#0B3D2E] has-[:checked]:bg-[#EAF3E4] has-[:checked]:font-semibold">
+                      <label class="flex items-center justify-center min-h-[48px] rounded-xl border border-[#D5D8D2] px-3 cursor-pointer text-[16px] has-[:checked]:border-[#004C25] has-[:checked]:bg-[#EAF3E4] has-[:checked]:font-semibold">
                         <input type="radio" name={`q${i}`} value={a.v} class="sr-only" />
                         {a.t}
                       </label>
@@ -77,7 +81,7 @@ const ANSWERS = [
 
       <div
         id="rc-result"
-        class="outline-none hidden mt-8 rounded-3xl bg-[#0B3D2E] p-6 md:p-10 text-[#C9DED2]"
+        class="outline-none hidden mt-8 rounded-3xl bg-[#004C25] p-6 md:p-10 text-[#C9DED2]"
         tabindex="-1"
         aria-live="polite"
       >
@@ -85,8 +89,22 @@ const ANSWERS = [
         <p class="mt-1 font-heading text-[3.5rem] leading-none font-bold text-white tabular-nums">
           <span data-score></span><span class="text-2xl text-[#A9C7B8]"> / 16</span>
         </p>
-        <p class="mt-4 font-heading text-2xl font-bold text-[#6CC24A]" data-band></p>
+        <p class="mt-4 font-heading text-2xl font-bold text-[#5FD68B]" data-band></p>
         <p class="mt-3 text-lg leading-relaxed" data-advice></p>
+        <div class="mt-6 rounded-2xl border border-[#2C5E4C] p-5">
+          <p class="text-sm font-semibold uppercase tracking-[0.12em] text-[#E2C29B]">Recommended next step</p>
+          <p class="mt-2 text-lg text-white" data-rec></p>
+          <div class="mt-4 flex flex-col sm:flex-row flex-wrap gap-3" data-rec-links></div>
+          <p class="mt-4 text-[15.5px]">
+            Want your people trained to use AI well? <a
+              href="/ai-leap-academy"
+              data-event="offering_card_click"
+              data-offering="ai_leap_academy"
+              data-placement="ai_check_result"
+              class="font-semibold text-white underline underline-offset-4">See the AI LEAP Academy</a
+            >.
+          </p>
+        </div>
 
         <ul class="mt-8 grid gap-4 m-0 p-0 list-none" data-areas></ul>
 
@@ -118,7 +136,7 @@ const ANSWERS = [
           <p class="mt-4 text-[14.5px] text-[#4A564F]">
             Rather talk it through? <a
               href="/diagnostic"
-              class="text-[#0B3D2E] font-semibold underline underline-offset-4">Book a free 30-min check-up</a
+              class="text-[#004C25] font-semibold underline underline-offset-4">Book a free 30-min check-up</a
             > and bring your score.
           </p>
         </div>
@@ -128,21 +146,41 @@ const ANSWERS = [
 </Layout>
 
 <script define:vars={{ QUESTIONS, EMAIL: BRAND.email }}>
+  // Bands are Allan's live readout bands (0–6 / 7–11 / 12–16), mapped to offerings per handoff v2.4 §5.6.
+  const L = {
+    bpi: {
+      href: '/business-process-improvement',
+      t: 'See Process Improvement',
+      offering: 'business_process_improvement',
+    },
+    leap: { href: '/ai-leap', t: 'See the AI LEAP Program', offering: 'ai_leap_program' },
+    checkup: { href: '/diagnostic', t: 'Free 30-min check-up', event: 'checkup_click' },
+    seminar: { href: '/beyond-chatgpt', t: 'Book Beyond ChatGPT', event: 'cta_beyond_chatgpt_click' },
+  };
   const BANDS = [
     {
       max: 6,
+      key: 'fix_first',
+      rec: 'Fix the process first. Start with Business Process Improvement and a free check-up.',
+      links: [L.bpi, L.checkup],
       name: 'Fix the foundation first',
       advice:
         'AI would speed up the confusion you have today. Start by taking yourself out of the daily loop and getting one way of working everywhere. That is where the quick wins are.',
     },
     {
       max: 11,
+      key: 'close',
+      rec: 'You’re close. Fix the gaps, then add AI. A free check-up helps you choose between Process Improvement and the AI LEAP Program.',
+      links: [L.checkup, L.bpi, L.leap],
       name: 'Ready in parts',
       advice:
         'Some of your business is ready for automation now and some is not. Automate the parts that already run the same way every time, and fix the rest in parallel.',
     },
     {
       max: 16,
+      key: 'ready',
+      rec: 'Your processes look ready for AI. See the AI LEAP Program, and book Beyond ChatGPT for your leaders.',
+      links: [L.leap, L.seminar],
       name: 'Ready to put AI to work',
       advice:
         'Your processes are solid enough for AI to pay off. Next: pick the two or three projects with the clearest return and train your team to run them.',
@@ -167,19 +205,28 @@ const ANSWERS = [
     box.querySelector('[data-score]').textContent = String(score);
     box.querySelector('[data-band]').textContent = band.name;
     box.querySelector('[data-advice]').textContent = band.advice;
+    box.querySelector('[data-rec]').textContent = band.rec;
+    box.querySelector('[data-rec-links]').innerHTML = band.links
+      .map(
+        (l, i) =>
+          `<a href="${l.href}" class="${i === 0 ? 'btn-bright' : 'btn-ghost-dark'}" data-placement="ai_check_result" ${
+            l.offering ? `data-event="offering_card_click" data-offering="${l.offering}"` : `data-event="${l.event}"`
+          }${l.href === '/diagnostic' ? ' data-astro-reload' : ''}>${l.t}</a>`
+      )
+      .join('');
     const areas = {};
     QUESTIONS.forEach((q, i) => (areas[q.area] = (areas[q.area] || 0) + answers[i]));
     box.querySelector('[data-areas]').innerHTML = Object.entries(areas)
       .map(([name, v]) => {
         const lvl = v <= 1 ? 0 : v <= 2 ? 1 : 2;
         const pct = Math.round((v / 4) * 100);
-        return `<li><div class="flex justify-between gap-4 text-[15.5px]"><span class="font-semibold text-white">${name}</span><span>${AREA_NOTE[name][lvl]}</span></div><div class="mt-2 h-2 rounded-full bg-[#14513D]"><div class="h-full rounded-full ${lvl === 0 ? 'bg-[#C98A4B]' : 'bg-[#6CC24A]'}" style="width:${Math.max(pct, 6)}%"></div></div></li>`;
+        return `<li><div class="flex justify-between gap-4 text-[15.5px]"><span class="font-semibold text-white">${name}</span><span>${AREA_NOTE[name][lvl]}</span></div><div class="mt-2 h-2 rounded-full bg-[#14513D]"><div class="h-full rounded-full ${lvl === 0 ? 'bg-[#C98A4B]' : 'bg-[#18B957]'}" style="width:${Math.max(pct, 6)}%"></div></div></li>`;
       })
       .join('');
     box.classList.remove('hidden');
     box.focus();
     last = { score, band: band.name, answers };
-    window.ppTrack?.('ai_check_complete', { score, placement: 'ai_check' });
+    window.ppTrack?.('ai_check_complete', { band: band.key, placement: 'ai_check' });
   };
   form.addEventListener('submit', (e) => {
     e.preventDefault();
@@ -209,7 +256,7 @@ const ANSWERS = [
       ...lines,
     ].join('\n');
     const subject = `AI check readout request${company ? `: ${company}` : ''}`;
-    window.ppTrack?.('ai_check_readout_request', { score: last.score, placement: 'ai_check' });
+    window.ppTrack?.('ai_check_readout_request', { placement: 'ai_check' });
     location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   });
   // Arriving from the homepage card: ?q0=2 pre-selects the first answer.

@@ -12,6 +12,7 @@ import SiteVerification from '~/components/common/SiteVerification.astro';
 import Analytics from '~/components/common/Analytics.astro';
 import BasicScripts from '~/components/common/BasicScripts.astro';
 import Tracking from '~/components/promdi/Tracking.astro';
+import { ClientRouter } from 'astro:transitions';
 
 import type { MetaData as MetaDataType } from '~/types';
 
@@ -34,6 +35,18 @@ const { textDirection } = I18N;
     <SiteVerification />
     <Analytics />
     <slot name="head" />
+    <!-- Handoff v2.4 §7A item 5: subtle cross-fade between pages. Astro skips the animation under
+         prefers-reduced-motion; the CSS below makes sure of it. -->
+    <ClientRouter fallback="swap" />
+    <style is:global>
+      @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(*),
+        ::view-transition-old(*),
+        ::view-transition-new(*) {
+          animation: none !important;
+        }
+      }
+    </style>
   </head>
 
   <body class="antialiased text-default bg-page tracking-tight">
@@ -41,5 +54,16 @@ const { textDirection } = I18N;
 
     <BasicScripts />
     <Tracking />
+    <script is:inline>
+      // /diagnostic embeds the Google Calendar booking page: always load it with a full page load.
+      (() => {
+        const mark = () =>
+          document
+            .querySelectorAll('a[href="/diagnostic"], a[href^="/diagnostic#"], a[href^="/diagnostic?"]')
+            .forEach((a) => a.setAttribute('data-astro-reload', ''));
+        mark();
+        document.addEventListener('astro:page-load', mark);
+      })();
+    </script>
   </body>
 </html>

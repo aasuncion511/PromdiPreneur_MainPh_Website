@@ -140,7 +140,7 @@ const opt = '<span class="font-normal text-muted">(optional)</span>';
         {
           FORMATS.map((f) => (
             <label class="inline-flex items-center gap-2 min-h-[44px]">
-              <input type="radio" name="format" value={f} class="w-5 h-5 accent-[#0B3D2E]" />
+              <input type="radio" name="format" value={f} class="w-5 h-5 accent-[#004C25]" />
               {f}
             </label>
           ))
@@ -170,12 +170,12 @@ const opt = '<span class="font-normal text-muted">(optional)</span>';
         name="consent"
         type="checkbox"
         required
-        class="w-5 h-5 mt-0.5 accent-[#0B3D2E] shrink-0"
+        class="w-5 h-5 mt-0.5 accent-[#004C25] shrink-0"
         aria-describedby="s-consent-err"
       />
       <span
         >{CONSENT_TEXT.replace(' Privacy Policy.', '')}
-        <a href="/privacy#beyond-chatgpt" class="underline text-[#0B3D2E]">Privacy Policy</a>. *</span
+        <a href="/privacy#beyond-chatgpt" class="underline text-[#004C25]">Privacy Policy</a>. *</span
       >
     </label>
     <p id="s-consent-err" class="pp-err hidden text-sm text-[#a3261b] mt-1 font-medium"></p>
@@ -203,7 +203,7 @@ const opt = '<span class="font-normal text-muted">(optional)</span>';
   </div>
 </form>
 
-<div id="pp-seminar-thanks" class="hidden rounded-2xl bg-[#0B3D2E] text-[#BFD8CC] p-6 md:p-8" tabindex="-1">
+<div id="pp-seminar-thanks" class="hidden rounded-2xl bg-[#004C25] text-[#BFD8CC] p-6 md:p-8" tabindex="-1">
   <h3 class="!text-white text-2xl font-extrabold">Thank you.</h3>
   <p class="mt-3 text-lg">We’ll reply within one business day to confirm fit, date and format.</p>
   <p class="mt-4">
@@ -212,7 +212,7 @@ const opt = '<span class="font-normal text-muted">(optional)</span>';
       href={CHECKUP_URL}
       data-event="checkup_click"
       data-placement="seminar_thanks"
-      class="font-semibold text-[#6CC24A] underline underline-offset-4">Book a free 30-minute check-up</a
+      class="font-semibold text-[#5FD68B] underline underline-offset-4">Book a free 30-minute check-up</a
     >.
   </p>
 </div>

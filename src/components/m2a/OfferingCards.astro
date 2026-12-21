@@ -1,0 +1,74 @@
+---
+/** Three programs, one approach (handoff v2.4 §5.1 section 4). Equal weight; the Academy price comes from the collection. */
+import { Icon } from 'astro-icon/components';
+import { getAcademy } from '~/lib/academy';
+import { ACADEMY_URL, BPI_URL, LEAP_URL } from '~/data/offers';
+export interface Props {
+  placement: string;
+}
+const { placement } = Astro.props;
+const a = await getAcademy();
+const CARDS = [
+  {
+    n: '01',
+    offering: 'business_process_improvement',
+    title: 'Business Process Improvement',
+    lead: 'Fix how the work runs.',
+    body: 'Diagnose, standardize, and get a clear roadmap, ISO 9001 aligned.',
+    best: 'inconsistent branches, late reports, work that depends on a few people.',
+    cta: 'See Process Improvement',
+    href: BPI_URL,
+    icon: 'tabler:route',
+  },
+  {
+    n: '02',
+    offering: 'ai_leap_program',
+    title: 'AI LEAP Program',
+    lead: 'Put AI to work, safely.',
+    body: 'Learn, Equip, Automate, Partner: we implement AI in your workflows with a person in control.',
+    best: 'organizations with solid processes that want AI doing real work.',
+    cta: 'See the AI LEAP Program',
+    href: LEAP_URL,
+    icon: 'tabler:stairs-up',
+  },
+  {
+    n: '03',
+    offering: 'ai_leap_academy',
+    title: 'AI LEAP Academy',
+    lead: 'Train your people to use AI well.',
+    body: `Recorded ChatGPT and Claude courses with practice, tests and real work tasks. ${a.accessMonths} months of access per employee.`,
+    best: 'HR and L&D teams building AI skills across the workforce.',
+    cta: 'See the Academy',
+    href: ACADEMY_URL,
+    icon: 'tabler:school',
+  },
+];
+---
+
+<ul class="grid md:grid-cols-3 gap-5 m-0 p-0 list-none">
+  {
+    CARDS.map((c) => (
+      <li class="pp-card flex flex-col p-6 md:p-7 border-t-4 !border-t-[#18B957]">
+        <div class="flex items-center justify-between">
+          <Icon name={c.icon} class="w-8 h-8 text-[#004C25]" aria-hidden="true" />
+          <span class="font-heading text-sm font-bold text-[#754000] tabular-nums">{c.n}</span>
+        </div>
+        <h3 class="mt-5 text-2xl font-extrabold leading-tight text-[#10241C]">{c.title}</h3>
+        <p class="mt-2 font-heading text-lg font-bold text-[#0E7A3A]">{c.lead}</p>
+        <p class="mt-3 text-[16.5px] leading-relaxed text-[#3E4A44]">{c.body}</p>
+        <p class="mt-4 pt-4 border-t border-[#E6E6E2] text-[15.5px] leading-relaxed text-[#26352E] flex-1">
+          <span class="font-semibold text-[#004C25]">Best for:</span> {c.best}
+        </p>
+        <a
+          href={c.href}
+          data-event="offering_card_click"
+          data-offering={c.offering}
+          data-placement={placement}
+          class="btn-primary mt-6 self-start"
+        >
+          {c.cta}
+        </a>
+      </li>
+    ))
+  }
+</ul>

@@ -1,0 +1,309 @@
+---
+import PageHero from '~/components/m2a/PageHero.astro';
+import { Icon } from 'astro-icon/components';
+import Layout from '~/layouts/PageLayout.astro';
+import JourneyDiagram from '~/components/m2a/JourneyDiagram.astro';
+import StepCards from '~/components/m2a/StepCards.astro';
+import BeforeAfterTable from '~/components/m2a/BeforeAfterTable.astro';
+import CtaBand from '~/components/m2a/CtaBand.astro';
+import ProofCard from '~/components/m2a/ProofCard.astro';
+import FounderBlock from '~/components/m2a/FounderBlock.astro';
+import minbizDesk from '~/assets/images/rebuild/minbizcon-checkin-desk.jpg';
+import coachingPhoto from '~/assets/images/rebuild/allan-coaching-team.jpg';
+import {
+  ACADEMY_URL,
+  AUDITOR_LINE,
+  BPI_BAR,
+  BPI_OPTIONAL,
+  BPI_RESULT,
+  BPI_START,
+  BPI_STEPS,
+  CHECKUP_URL,
+  CORE_LINE,
+  CTA_M2A,
+  LEAP_URL,
+  OUTCOMES,
+  PROBLEM_CARDS,
+  SEMINAR_URL,
+  WHY_ISO,
+} from '~/data/offers';
+
+// Handoff v2.4 §5.2: Offering 1. Built from the former /manual-to-ai page, which now 301s here (scripts/postbuild.mjs).
+const metadata = {
+  title: 'Business Process Improvement | ISO 9001 Aligned | PromdiPreneur',
+  ignoreTitleTemplate: true,
+  description:
+    'Diagnose how work really runs, standardize it across branches, and get a clear roadmap. ISO 9001 aligned, certification optional. For cooperatives and corporations.',
+  openGraph: { images: [{ url: '~/assets/images/og/business-process-improvement.png', width: 1200, height: 630 }] },
+};
+const services = [
+  {
+    name: 'Business Process Improvement',
+    description:
+      'Diagnose, Standardize and Blueprint: make work clear, consistent and controlled, ISO 9001 aligned with certification optional. For cooperatives and corporations.',
+    url: '/business-process-improvement',
+  },
+];
+const EXAMPLE = [
+  { step: 'Diagnose', text: 'Measure today’s loan turnaround, incomplete applications and repeated encoding.' },
+  { step: 'Standardize', text: 'Simplify requirements, assign owners and document the controls.' },
+  {
+    step: 'Blueprint',
+    text: 'Rank where a portal, completeness checks, routing, notifications or a dashboard would help.',
+  },
+  {
+    step: 'Then, if the cooperative chooses',
+    text: 'The AI LEAP Program builds it, staff keep credit evaluation and approval, and the Academy trains the wider team.',
+  },
+];
+const START = [
+  {
+    k: 'Free',
+    title: 'Check-up or Beyond ChatGPT',
+    line: 'A free 30-minute check-up for owners, or a free seminar for your board and leaders.',
+  },
+  { k: 'Then', title: 'A bounded diagnostic', line: 'See how the work really runs, with your starting numbers.' },
+  { k: 'You decide', title: 'How far to go', line: 'Stop after any agreed milestone, or continue.' },
+];
+const wrap = 'max-w-[1120px] mx-auto px-5 sm:px-8';
+const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.02em] text-[#10241C]';
+---
+
+<Layout metadata={metadata} services={services}>
+  <PageHero
+    id="bpi-title"
+    photo={coachingPhoto}
+    alt="Allan Asuncion leading a working session with a team around a table"
+    position="55% 40%"
+    full
+  >
+    <p class="pp-eyebrow-dark">Offering 1 · ISO 9001 aligned</p>
+    <h1
+      id="bpi-title"
+      class="mt-4 !text-white text-[2.5rem] sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.025em] leading-[1.06]"
+    >
+      Business Process <span class="pp-accent-dark">Improvement</span>
+    </h1>
+    <p class="mt-6 text-lg md:text-xl leading-relaxed text-[#D7E6DE]">
+      Make the work clear, consistent and controlled, so it runs well even when key people step away.
+    </p>
+    <p class="mt-3 font-heading text-2xl font-extrabold text-[#5FD68B]">{CORE_LINE}</p>
+    <div id="hero-ctas" class="mt-9 flex flex-col sm:flex-row sm:flex-wrap gap-3">
+      <a
+        href={CHECKUP_URL}
+        data-event="checkup_click"
+        data-placement="bpi_hero"
+        class="btn-bright text-lg !px-7 sm:whitespace-nowrap">{CTA_M2A.checkup}</a
+      >
+      <a
+        href={SEMINAR_URL}
+        data-event="cta_beyond_chatgpt_click"
+        data-placement="bpi_hero"
+        class="btn-ghost-dark text-lg !px-7 sm:whitespace-nowrap">{CTA_M2A.short}</a
+      >
+    </div>
+  </PageHero>
+
+  <!-- 2. The problem -->
+  <section class="bg-[#F7F7F3] py-20 md:py-28" aria-labelledby="problem-title">
+    <div class={wrap}>
+      <p class="pp-eyebrow">The problem</p>
+      <h2 id="problem-title" class={`${h2} mt-3 max-w-3xl`}>
+        Most processes <span class="pp-accent">aren’t ready for AI yet</span>
+      </h2>
+      <div class="mt-10 grid md:grid-cols-2 gap-4">
+        <div class="rounded-2xl bg-[#eef6e8] border-2 border-[#18B957] p-6 md:p-8">
+          <h3 class="text-2xl font-extrabold">{PROBLEM_CARDS.good.title}</h3>
+          <p class="mt-2 text-lg">{PROBLEM_CARDS.good.line}</p>
+        </div>
+        <div class="rounded-2xl bg-[#EDE6D8] border-2 border-[#c9b48f] p-6 md:p-8">
+          <h3 class="text-2xl font-extrabold">{PROBLEM_CARDS.bad.title}</h3>
+          <p class="mt-2 text-lg">{PROBLEM_CARDS.bad.line}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 + 4. Three steps diagram and what each step gives you -->
+  <section class="bg-white py-20 md:py-28" aria-labelledby="journey-title">
+    <div class={wrap}>
+      <p class="pp-eyebrow">How it works</p>
+      <h2 id="journey-title" class={`${h2} mt-3`}>
+        Diagnose. Standardize. <span class="pp-accent">Blueprint.</span>
+      </h2>
+      <div class="mt-10">
+        <JourneyDiagram
+          title="Business Process Improvement"
+          start={BPI_START}
+          steps={BPI_STEPS}
+          result={BPI_RESULT}
+          bar={BPI_BAR}
+        />
+      </div>
+      <h3 class="mt-16 font-heading text-2xl font-extrabold text-[#10241C]">What each step gives you</h3>
+      <div class="mt-6">
+        <StepCards steps={[...BPI_STEPS, BPI_OPTIONAL]} />
+      </div>
+      <p class="mt-6 text-[16px] text-[#3E4A44]">
+        You can stop after any agreed milestone. Moving to the AI LEAP Program is optional.
+      </p>
+    </div>
+  </section>
+
+  <!-- 5. Five outcomes -->
+  <section class="bg-[#F7F7F3] py-20 md:py-28" aria-labelledby="outcomes-title">
+    <div class={wrap}>
+      <p class="pp-eyebrow">Outcomes</p>
+      <h2 id="outcomes-title" class={`${h2} mt-3`}>Five things <span class="pp-accent">you can see</span></h2>
+      <ul class="mt-10 grid sm:grid-cols-2 lg:grid-cols-5 gap-4 m-0 p-0 list-none">
+        {
+          OUTCOMES.map((o) => (
+            <li class="pp-card-edge p-5">
+              <Icon name={o.icon} class="w-7 h-7 text-[#004C25]" aria-hidden="true" />
+              <h3 class="mt-3 text-xl font-extrabold">{o.title}</h3>
+              <p class="mt-1.5 text-[15px]">{o.line}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <!-- 6. Before and after -->
+  <section class="bg-white py-20 md:py-28" aria-labelledby="ba-title">
+    <div class={wrap}>
+      <p class="pp-eyebrow">Before and after</p>
+      <h2 id="ba-title" class={`${h2} mt-3 mb-10`}>
+        From manual to AI-powered, <span class="pp-accent">the right way</span>
+      </h2>
+      <BeforeAfterTable />
+    </div>
+  </section>
+
+  <!-- 7. Why ISO 9001 -->
+  <section class="bg-[#F7F7F3] py-20 md:py-28" aria-labelledby="iso-title">
+    <div class={wrap}>
+      <p class="pp-eyebrow">The standard</p>
+      <h2 id="iso-title" class={`${h2} mt-3`}>Why <span class="pp-accent">ISO 9001</span></h2>
+      <div class="mt-10 grid md:grid-cols-3 gap-8">
+        {
+          WHY_ISO.map((w) => (
+            <div class="border-t-2 border-[#18B957] pt-4">
+              <h3 class="text-xl font-extrabold">{w.title}</h3>
+              <p class="mt-2">{w.line}</p>
+            </div>
+          ))
+        }
+      </div>
+      <div class="mt-10 rounded-2xl bg-[#004C25] text-[#BFD8CC] p-6 md:p-8">
+        <p class="text-lg"><strong class="text-white">{AUDITOR_LINE}</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Illustrative example -->
+  <section class="bg-white py-20 md:py-28" aria-labelledby="example-title">
+    <div class={wrap}>
+      <p class="pp-eyebrow">Illustrative example</p>
+      <h2 id="example-title" class={`${h2} mt-3`}>A cooperative <span class="pp-accent">loan process</span></h2>
+      <ol class="mt-10 grid md:grid-cols-4 gap-4 m-0 p-0 list-none">
+        {
+          EXAMPLE.map((e, i) => (
+            <li
+              class:list={[
+                'p-5',
+                i < 3 ? 'pp-card-edge' : 'rounded-2xl bg-[#F7F7F3] border border-dashed border-[#c9d0c6]',
+              ]}
+            >
+              <p class="font-heading text-lg font-extrabold text-[#004C25]">
+                {i < 3 ? `${i + 1}. ` : ''}
+                {e.step}
+              </p>
+              <p class="mt-2 text-[15.5px]">{e.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+      <p class="mt-6 text-[15px] italic text-[#4A564F]">
+        Illustrative example. Targets are agreed after we measure your baseline. Results are never guaranteed.
+      </p>
+    </div>
+  </section>
+
+  <!-- 9. Next-offering bands -->
+  <section class="bg-white pb-12" aria-label="Other programs">
+    <div class={`${wrap} grid md:grid-cols-2 gap-4`}>
+      <div class="pp-card-edge p-6 md:p-8 flex flex-col">
+        <h2 class="text-2xl md:text-3xl font-extrabold">Ready for AI next?</h2>
+        <p class="mt-2 text-lg flex-1">
+          The AI LEAP Program puts AI to work in your processes, with people in control.
+        </p>
+        <a
+          href={LEAP_URL}
+          data-event="offering_card_click"
+          data-offering="ai_leap_program"
+          data-placement="bpi_next_band"
+          class="btn-primary mt-5 self-start">See the AI LEAP Program</a
+        >
+      </div>
+      <div class="pp-card-edge p-6 md:p-8 flex flex-col">
+        <h2 class="text-2xl md:text-3xl font-extrabold">Need your people trained?</h2>
+        <p class="mt-2 text-lg flex-1">The AI LEAP Academy builds ChatGPT and Claude skills across your workforce.</p>
+        <a
+          href={ACADEMY_URL}
+          data-event="offering_card_click"
+          data-offering="ai_leap_academy"
+          data-placement="bpi_next_band"
+          class="btn-primary mt-5 self-start">See the Academy</a
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- 10. How to start -->
+  <section class="bg-[#F7F7F3] py-20 md:py-28" aria-labelledby="start-title">
+    <div class={wrap}>
+      <p class="pp-eyebrow">Getting started</p>
+      <h2 id="start-title" class={`${h2} mt-3`}>How to <span class="pp-accent">start</span></h2>
+      <ol class="mt-10 grid md:grid-cols-3 gap-4 m-0 p-0 list-none">
+        {
+          START.map((s) => (
+            <li class="pp-card p-6">
+              <p class="font-heading text-sm font-bold text-[#754000]">{s.k}</p>
+              <h3 class="mt-1 text-xl font-extrabold">{s.title}</h3>
+              <p class="mt-2">{s.line}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="bg-white py-20 md:py-28" aria-labelledby="bpi-proof-title">
+    <div class={wrap}>
+      <p class="pp-eyebrow">Proof</p>
+      <h2 id="bpi-proof-title" class={`${h2} mt-3`}>Systems we’ve <span class="pp-accent">built and run</span></h2>
+      <div class="mt-10">
+        <ProofCard
+          layout="row"
+          title="35th Mindanao Business Conference"
+          badge="Official digital check-in partner, 2026"
+          body="Spotted the risk in a manual registration plan, then designed and ran QR registration, daily check-in scans, and attendance and payment reconciliation for 898 participants."
+          img={{
+            src: minbizDesk,
+            alt: 'The registration team checking guests in on laptops at the 35th Mindanao Business Conference',
+          }}
+          placement="bpi_proof"
+        />
+      </div>
+      <a href="/our-work" class="pp-text-link mt-6"
+        >See all our work <Icon name="tabler:arrow-right" class="w-4 h-4" aria-hidden="true" /></a
+      >
+      <div class="mt-14 md:mt-20 pt-14 md:pt-20 border-t border-[#e7eae4]">
+        <FounderBlock placement="bpi_proof" />
+      </div>
+    </div>
+  </section>
+
+  <CtaBand placement="bpi_final" />
+</Layout>

@@ -1,0 +1,114 @@
+[
+  {
+    "id": "home-software",
+    "page": "home",
+    "order": 1,
+    "q": "Do we need to buy new software?",
+    "a": "Usually not at the start. I begin with the tools you already have, like Google Workspace, Excel, Messenger or your current system, and recommend new software only where it clearly pays for itself."
+  },
+  {
+    "id": "home-everything",
+    "page": "home",
+    "order": 3,
+    "q": "Do we have to buy everything?",
+    "a": "No. Each program stands on its own. Many clients start with one and add another later."
+  },
+  {
+    "id": "home-difference",
+    "page": "home",
+    "order": 4,
+    "q": "What's the difference between the AI LEAP Program and the AI LEAP Academy?",
+    "a": "The Program is implementation: we put AI to work in your processes and train the people who run it. The Academy is training: your employees build general ChatGPT and Claude skills they can use in any task."
+  },
+  {
+    "id": "home-results",
+    "page": "home",
+    "order": 5,
+    "q": "What results can we expect?",
+    "a": "I don't promise numbers I can't measure. We record your starting numbers first, so you can see the before and after for yourself."
+  },
+  {
+    "id": "home-data",
+    "page": "home",
+    "order": 6,
+    "q": "Is our data safe if we use AI?",
+    "a": "Setting the rules is part of the work: what data may go into AI tools, who checks the output, and which tools are approved. Nothing goes live without your sign-off."
+  },
+  {
+    "id": "home-iso",
+    "page": "home",
+    "order": 7,
+    "q": "Do we need ISO 9001 certification?",
+    "a": "No. The method follows ISO 9001 practices because they work, and certification is optional. If you want it, readiness is reviewed by a licensed Lead Auditor, and an independent certification body makes the decision."
+  },
+  {
+    "id": "home-location",
+    "page": "home",
+    "order": 8,
+    "q": "Do you only work in Cagayan de Oro?",
+    "a": "I'm based in Cagayan de Oro and work with organizations across Mindanao and the rest of the Philippines, on-site or online."
+  },
+  {
+    "id": "ac-account",
+    "page": "academy",
+    "order": 1,
+    "q": "Do employees need a paid ChatGPT or Claude account?",
+    "a": "No for most lessons. Some advanced features need a paid plan. Each lesson shows what it needs and a free alternative where one exists. Subscriptions are not included."
+  },
+  {
+    "id": "ac-length",
+    "page": "academy",
+    "order": 2,
+    "q": "How long do they have?",
+    "a": "Six months (180 days) from the day access starts. It's self-paced, so they can finish earlier."
+  },
+  {
+    "id": "ac-consulting",
+    "page": "academy",
+    "order": 3,
+    "q": "Do we need to buy consulting first?",
+    "a": "No. The Academy stands on its own."
+  },
+  {
+    "id": "ac-progress",
+    "page": "academy",
+    "order": 4,
+    "q": "Will we see how our people are doing?",
+    "a": "Your authorized HR contact gets progress reports, once released. Individual scores are shared only with that contact."
+  },
+  {
+    "id": "ac-cert",
+    "page": "academy",
+    "order": 5,
+    "q": "Is the certificate an official OpenAI or Anthropic certification?",
+    "a": "No. It's a PromdiPreneur certificate of completion."
+  },
+  {
+    "id": "ac-transfer",
+    "page": "academy",
+    "order": 6,
+    "q": "Can we move a seat to another employee?",
+    "a": "No. Each seat belongs to one named employee for the full 6 months of access. To add people, add seats."
+  },
+  {
+    "id": "ac-renew",
+    "page": "academy",
+    "order": 7,
+    "q": "Does it renew automatically?",
+    "a": "No. Renewal is always your choice."
+  },
+  {
+    "id": "ac-systems",
+    "page": "academy",
+    "order": 8,
+    "q": "Can you train our people on our own systems?",
+    "a": "Yes, as a separate project or as part of an AI LEAP Program implementation."
+  },
+  {
+    "id": "ac-data",
+    "page": "academy",
+    "order": 9,
+    "q": "Is our company data used in the course?",
+    "a": "No. All practice uses sample data."
+  }
+]

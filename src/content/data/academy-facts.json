@@ -1,0 +1,107 @@
+[
+  {
+    "id": "academy",
+    "name": "AI LEAP Academy",
+    "accessDays": 180,
+    "accessMonths": 6,
+    "enrollEmail": "admin@promdipreneur.com",
+    "tracks": [
+      {
+        "id": "foundation",
+        "name": "Essential AI Fluency",
+        "label": "Foundation",
+        "note": "Taken once, before both tracks"
+      },
+      {
+        "id": "chatgpt",
+        "name": "ChatGPT at Work",
+        "label": "Track 1",
+        "note": "12 modules"
+      },
+      {
+        "id": "claude",
+        "name": "Claude at Work",
+        "label": "Track 2",
+        "note": "10 modules"
+      }
+    ],
+    "inclusions": [
+      {
+        "text": "Essential AI Fluency foundation",
+        "status": "available"
+      },
+      {
+        "text": "ChatGPT at Work",
+        "status": "available"
+      },
+      {
+        "text": "Claude at Work",
+        "status": "available"
+      },
+      {
+        "text": "Recorded lessons and screen demonstrations",
+        "status": "available"
+      },
+      {
+        "text": "Downloadable practice files",
+        "status": "available"
+      },
+      {
+        "text": "Prompt and verification templates",
+        "status": "available"
+      },
+      {
+        "text": "Quizzes and practical tasks",
+        "status": "available"
+      },
+      {
+        "text": "Role-based labs",
+        "status": "available"
+      },
+      {
+        "text": "Course updates during your access period",
+        "status": "available"
+      },
+      {
+        "text": "Certificate of Completion per track",
+        "status": "available"
+      },
+      {
+        "text": "Progress reports for HR",
+        "status": "available"
+      }
+    ],
+    "notIncluded": [
+      "ChatGPT or Claude subscriptions",
+      "Training on your company's own systems (covered in implementation projects)",
+      "Company-specific content or custom labs",
+      "On-site workshops",
+      "Live one-on-one coaching",
+      "Official vendor certification",
+      "ISO certification"
+    ],
+    "rubric": [
+      {
+        "label": "Accuracy and completeness against the source",
+        "points": 30
+      },
+      {
+        "label": "Choosing the right task and giving clear instructions",
+        "points": 20
+      },
+      {
+        "label": "Checking and correcting the AI's work",
+        "points": 25
+      },
+      {
+        "label": "Protecting data and following approvals",
+        "points": 15
+      },
+      {
+        "label": "Clear, reusable presentation",
+        "points": 10
+      }
+    ],
+    "passMark": 80
+  }
+]

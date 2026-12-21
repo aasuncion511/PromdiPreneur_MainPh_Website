@@ -44,7 +44,17 @@ const anyAnalytics = Boolean(config.ga4 || config.umamiSrc);
 <script is:inline define:vars={{ config }}>
   (() => {
     const UTM = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
-    const ALLOWED = ['placement', 'link_destination', 'form', 'error_type', 'suggested_stage'];
+    // Handoff v2.4 §7A item 4: band / stage / offering are coarse labels, never personal data.
+    const ALLOWED = [
+      'placement',
+      'link_destination',
+      'form',
+      'error_type',
+      'suggested_stage',
+      'band',
+      'stage',
+      'offering',
+    ];
     const safely = (fn, fallback = null) => {
       try {
         return fn();
@@ -68,20 +78,21 @@ const anyAnalytics = Boolean(config.ga4 || config.umamiSrc);
     }
     window.ppAttribution = () => touch;
 
-    // Forward approved UTM keys; the destination's own parameters always win.
-    document.querySelectorAll('a[data-forward-utm]').forEach((a) =>
-      safely(() => {
-        const dest = new URL(a.href);
-        let changed = false;
-        UTM.forEach((k) => {
-          if (touch[k] && !dest.searchParams.has(k)) {
-            dest.searchParams.set(k, touch[k]);
-            changed = true;
-          }
-        });
-        if (changed) a.href = dest.toString();
-      })
-    );
+    // Forward approved UTM keys; the destination's own parameters always win. Re-run after view transitions.
+    const forwardUtm = () =>
+      document.querySelectorAll('a[data-forward-utm]').forEach((a) =>
+        safely(() => {
+          const dest = new URL(a.href);
+          let changed = false;
+          UTM.forEach((k) => {
+            if (touch[k] && !dest.searchParams.has(k)) {
+              dest.searchParams.set(k, touch[k]);
+              changed = true;
+            }
+          });
+          if (changed) a.href = dest.toString();
+        })
+      );
 
     // Consent + loaders.
     const KEY = 'pp-analytics-consent';
@@ -131,23 +142,32 @@ const anyAnalytics = Boolean(config.ga4 || config.umamiSrc);
       (window.ppEventLog = window.ppEventLog || []).push([name, safe]); // QA only; never sent anywhere
     };
 
-    const banner = document.getElementById('pp-consent');
-    // (load() is only called below, after ppTrack is defined.)
-    const settings = document.querySelector('[data-open-consent]');
-    if (banner) {
-      settings?.classList.remove('hidden');
+    // Consent banner. Delegated listeners + a sync on astro:page-load, because view transitions swap the body.
+    const syncBanner = () => {
+      const banner = document.getElementById('pp-consent');
+      if (!banner) return;
+      document.querySelector('[data-open-consent]')?.classList.remove('hidden');
+      banner.classList.toggle('hidden', consent() !== null);
       if (consent() === 'granted') load();
-      else if (consent() === null) banner.classList.remove('hidden');
-      banner.addEventListener('click', (e) => {
-        const btn = e.target.closest && e.target.closest('[data-consent]');
-        if (!btn) return;
-        const choice = btn.getAttribute('data-consent');
-        safely(() => localStorage.setItem(KEY, choice));
-        banner.classList.add('hidden');
-        if (choice === 'granted') load();
-      });
-      settings?.addEventListener('click', () => banner.classList.remove('hidden'));
-    }
+    };
+    document.addEventListener('click', (e) => {
+      if (e.target.closest && e.target.closest('[data-open-consent]')) {
+        document.getElementById('pp-consent')?.classList.remove('hidden');
+        return;
+      }
+      const btn = e.target.closest && e.target.closest('#pp-consent [data-consent]');
+      if (!btn) return;
+      const choice = btn.getAttribute('data-consent');
+      safely(() => localStorage.setItem(KEY, choice));
+      document.getElementById('pp-consent')?.classList.add('hidden');
+      if (choice === 'granted') load();
+    });
+    const onPage = () => {
+      forwardUtm();
+      syncBanner();
+    };
+    onPage();
+    document.addEventListener('astro:page-load', onPage);
 
     // Click tracking: outbound links rendered by TrackedLink, plus internal CTAs with data-track.
     // Addendum 1 (Allan, 2026-11-01): "Start My Discovery" links carry discovery_start_click (via TrackedLink); any

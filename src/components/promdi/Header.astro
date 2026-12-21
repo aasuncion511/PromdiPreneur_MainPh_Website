@@ -7,78 +7,58 @@ import { getPermalink, trimSlash } from '~/utils/permalinks';
 
 const current = `/${trimSlash(new URL(Astro.url).pathname)}`;
 const isActive = (href?: string) =>
-  !!href && (trimSlash(href) === '' ? current === '/' : current.startsWith(`/${trimSlash(href)}`));
+  !!href &&
+  (trimSlash(href) === ''
+    ? current === '/'
+    : current === `/${trimSlash(href)}` || current.startsWith(`/${trimSlash(href)}/`));
 ---
 
-<header id="site-header" class="sticky top-0 z-40 bg-white border-b border-[#E3E6DF]">
-  <!-- Rebuild v1 §4: nav + small "Free 30-min check-up" link + Messenger icon + primary Beyond ChatGPT button. -->
+<header id="site-header" class="sticky top-0 z-40 bg-[#003A1C] border-b border-white/10">
+  <!-- Handoff v2.4 §4: nav + small "Free 30-min check-up" link + Messenger icon + primary Beyond ChatGPT button. -->
   <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 lg:h-[72px] flex items-center gap-2 sm:gap-3">
-    <a href={getPermalink('/')} class="flex items-center min-h-[48px] shrink-0">
-      <Logo height={40} />
+    <a
+      href={getPermalink('/')}
+      class="flex items-center min-h-[48px] shrink-0 rounded-xl bg-white px-2.5 py-1 shadow-[0_1px_0_rgba(0,0,0,0.15)]"
+    >
+      <!-- Brand rule: the official logo sits on a light plate on dark backgrounds, never recoloured. -->
+      <Logo height={36} showRole={false} />
     </a>
 
-    <nav aria-label="Main" class="hidden xl:block ml-auto">
-      <ul class="flex items-center gap-1 font-heading font-semibold text-[0.92rem] text-primary">
+    <nav aria-label="Main" class="hidden lg:block ml-auto">
+      <ul
+        class="flex items-center gap-0 xl:gap-0.5 font-heading font-semibold text-[0.84rem] xl:text-[0.9rem] text-white/80"
+      >
         {
-          headerData.links.map((l) =>
-            'links' in l && l.links ? (
-              <li class="relative pp-dd">
-                <button
-                  type="button"
-                  class="pp-dd__btn inline-flex items-center gap-1 min-h-[44px] px-3 rounded-full hover:bg-black/5"
-                  aria-expanded="false"
-                  aria-haspopup="true"
-                >
-                  {l.text}
-                  <Icon name="tabler:chevron-down" class="w-4 h-4" />
-                </button>
-                <ul class="pp-dd__menu hidden absolute right-0 mt-1 min-w-[220px] rounded-xl bg-white shadow-xl border border-black/5 p-2">
-                  {l.links.map((s) => (
-                    <li>
-                      <a
-                        href={s.href}
-                        class:list={[
-                          'block rounded-lg px-3 py-2.5 hover:bg-green-50',
-                          { 'text-primary': isActive(s.href) },
-                        ]}
-                        aria-current={isActive(s.href) ? 'page' : undefined}
-                      >
-                        {s.text}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            ) : (
-              <li>
-                <a
-                  href={l.href}
-                  class:list={[
-                    'inline-flex items-center min-h-[44px] px-3 rounded-full hover:bg-black/5',
-                    { 'bg-black/5 text-primary': isActive(l.href) },
-                  ]}
-                  aria-current={isActive(l.href) ? 'page' : undefined}
-                >
-                  {l.text}
-                </a>
-              </li>
-            )
-          )
+          headerData.links.map((l) => (
+            <li>
+              <a
+                href={l.href}
+                class:list={[
+                  'inline-flex items-center min-h-[44px] px-2 xl:px-3 rounded-full hover:bg-white/10 hover:text-white whitespace-nowrap transition-colors',
+                  { 'bg-white/15 !text-white': isActive(l.href) },
+                ]}
+                aria-current={isActive(l.href) ? 'page' : undefined}
+              >
+                {l.text}
+              </a>
+            </li>
+          ))
         }
       </ul>
     </nav>
 
     <a
       href={headerData.checkup.href}
-      data-event="ai_check_start"
+      data-event={headerData.checkup.event}
       data-placement="header"
-      class="hidden xl:inline-flex items-center min-h-[44px] ml-2 px-2 text-sm font-semibold text-[#0B3D2E] underline underline-offset-4 decoration-[#8B5E34]/60 hover:decoration-[#0B3D2E] whitespace-nowrap"
+      data-astro-reload
+      class="hidden xl:inline-flex items-center min-h-[44px] ml-2 px-2 text-sm font-semibold text-white underline underline-offset-4 decoration-[#5FD68B]/70 hover:decoration-[#5FD68B] whitespace-nowrap"
       >{headerData.checkup.text}</a
     >
     <TrackedLink
       dest="messenger"
       placement="header"
-      class="hidden sm:inline-grid place-items-center w-11 h-11 ml-auto xl:ml-1 rounded-full text-[#0B3D2E] hover:bg-black/5"
+      class="hidden sm:inline-grid lg:hidden xl:inline-grid place-items-center w-11 h-11 ml-auto xl:ml-1 rounded-full text-white hover:bg-white/10"
       ariaLabel="Message us on Messenger"
     >
       <Icon name="tabler:brand-messenger" class="w-6 h-6" aria-hidden="true" />
@@ -87,7 +67,7 @@ const isActive = (href?: string) =>
       href={headerData.cta.href}
       data-event={headerData.cta.event}
       data-placement="header"
-      class="btn-bright hidden sm:inline-flex sm:ml-1 !py-2.5 !px-3.5 sm:!px-5 text-[0.8rem] sm:text-sm whitespace-nowrap"
+      class="btn-bright hidden sm:inline-flex sm:ml-1 lg:ml-3 xl:ml-1 !py-2.5 !px-3.5 sm:!px-5 text-[0.8rem] sm:text-sm whitespace-nowrap"
     >
       <span class="sm:hidden">{headerData.cta.short}</span><span class="hidden sm:inline">{headerData.cta.text}</span>
     </a>
@@ -95,7 +75,7 @@ const isActive = (href?: string) =>
     <button
       type="button"
       id="pp-menu-toggle"
-      class="xl:hidden inline-grid place-items-center w-12 h-12 ml-auto sm:ml-0 rounded-xl border border-black/10 bg-white text-primary"
+      class="lg:hidden inline-grid place-items-center w-12 h-12 ml-auto sm:ml-0 rounded-xl border border-white/25 bg-transparent text-white hover:bg-white/10"
       aria-expanded="false"
       aria-controls="pp-mobile-nav"
     >
@@ -105,87 +85,72 @@ const isActive = (href?: string) =>
     </button>
   </div>
 
-  <div id="pp-mobile-nav" class="xl:hidden border-t border-black/5 bg-white" hidden>
+  <div id="pp-mobile-nav" class="lg:hidden border-t border-white/10 bg-[#003A1C]" hidden>
     <nav aria-label="Mobile" class="max-w-7xl mx-auto px-4 sm:px-6 pb-6 max-h-[calc(100dvh-64px)] overflow-y-auto">
-      <ul class="font-heading font-semibold text-lg text-primary">
-        {
-          headerData.links.flatMap((l) =>
-            'links' in l && l.links
-              ? l.links.map((s) => (
-                  <li>
-                    <a href={s.href} class="flex items-center min-h-[52px] border-b border-black/5">
-                      {s.text}
-                    </a>
-                  </li>
-                ))
-              : [
-                  <li>
-                    <a href={l.href} class="flex items-center min-h-[52px] border-b border-black/5">
-                      {l.text}
-                    </a>
-                  </li>,
-                ]
-          )
-        }
-      </ul>
       <a
         href={headerData.cta.href}
         data-event={headerData.cta.event}
         data-placement="mobile_nav"
-        class="btn-bright w-full mt-5">{headerData.cta.text}</a
+        class="btn-bright w-full mt-4">{headerData.cta.text}</a
       >
+      <ul class="mt-2 font-heading font-semibold text-lg text-white">
+        {
+          headerData.links.map((l) => (
+            <li>
+              <a
+                href={l.href}
+                class="flex items-center min-h-[52px] border-b border-white/10 aria-[current=page]:text-[#5FD68B]"
+                aria-current={isActive(l.href) ? 'page' : undefined}
+              >
+                {l.text}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
       <a
         href={headerData.checkup.href}
-        data-event="ai_check_start"
+        data-event={headerData.checkup.event}
         data-placement="mobile_nav"
-        class="btn w-full mt-3 bg-white">{headerData.checkup.text}</a
+        data-astro-reload
+        class="btn-ghost-dark w-full mt-5">{headerData.checkup.text}</a
       >
-      <TrackedLink dest="messenger" placement="mobile_nav" class="btn w-full mt-3">Message us on Messenger</TrackedLink>
+      <TrackedLink dest="messenger" placement="mobile_nav" class="btn-ghost-dark w-full mt-3"
+        >Message us on Messenger</TrackedLink
+      >
     </nav>
   </div>
 </header>
 
 <script>
-  const toggle = document.getElementById('pp-menu-toggle');
-  const panel = document.getElementById('pp-mobile-nav');
-  const setOpen = (open: boolean) => {
-    if (!toggle || !panel) return;
-    toggle.setAttribute('aria-expanded', String(open));
-    panel.hidden = !open;
-    toggle.querySelector('.pp-icon-open')?.classList.toggle('hidden', open);
-    toggle.querySelector('.pp-icon-close')?.classList.toggle('hidden', !open);
-    document.body.classList.toggle('overflow-hidden', open);
-    if (open) panel.querySelector<HTMLElement>('a')?.focus();
+  // View transitions (handoff v2.4 §7A item 5): the header is swapped on every navigation, so wire it up on
+  // astro:page-load. Document-level listeners are added once.
+  const init = () => {
+    const toggle = document.getElementById('pp-menu-toggle');
+    const panel = document.getElementById('pp-mobile-nav');
+    if (!toggle || !panel || toggle.dataset.ready) return;
+    toggle.dataset.ready = '1';
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      panel.hidden = !open;
+      toggle.querySelector('.pp-icon-open')?.classList.toggle('hidden', open);
+      toggle.querySelector('.pp-icon-close')?.classList.toggle('hidden', !open);
+      document.body.classList.toggle('overflow-hidden', open);
+      if (open) panel.querySelector<HTMLElement>('a')?.focus();
+    };
+    toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+    panel.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+    document.body.classList.remove('overflow-hidden');
   };
-  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
-    if (toggle?.getAttribute('aria-expanded') === 'true') {
-      setOpen(false);
+    const toggle = document.getElementById('pp-menu-toggle');
+    const panel = document.getElementById('pp-mobile-nav');
+    if (toggle?.getAttribute('aria-expanded') === 'true' && panel) {
+      toggle.click();
       toggle.focus();
     }
-    document.querySelectorAll('.pp-dd__btn[aria-expanded="true"]').forEach((b) => {
-      b.setAttribute('aria-expanded', 'false');
-      b.nextElementSibling?.classList.add('hidden');
-      (b as HTMLElement).focus();
-    });
   });
-  panel?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
-
-  // Desktop dropdown: click/keyboard toggle (not hover-only), closes on outside click or focus leaving.
-  document.querySelectorAll<HTMLElement>('.pp-dd').forEach((dd) => {
-    const btn = dd.querySelector<HTMLButtonElement>('.pp-dd__btn')!;
-    const menu = dd.querySelector<HTMLElement>('.pp-dd__menu')!;
-    const set = (open: boolean) => {
-      btn.setAttribute('aria-expanded', String(open));
-      menu.classList.toggle('hidden', !open);
-    };
-    btn.addEventListener('click', () => set(btn.getAttribute('aria-expanded') !== 'true'));
-    dd.addEventListener('focusout', (e) => {
-      if (!dd.contains(e.relatedTarget as Node)) set(false);
-    });
-    document.addEventListener('click', (e) => {
-      if (!dd.contains(e.target as Node)) set(false);
-    });
-  });
+  document.addEventListener('astro:page-load', init);
+  init();
 </script>

@@ -1,11 +1,16 @@
 ---
-/** JSON-LD (Rebuild v1 §7): Organization on every page, plus optional Service entries. No review/rating schema. */
+/**
+ * JSON-LD (handoff v2.4 §7/§7A item 2): Organization on every page, plus Service entries and any extra nodes a page
+ * passes (Course with Offer, free-offer Service, FAQPage). No review, rating or Event markup.
+ */
 import { BRAND, DESTINATIONS } from '~/data/brand';
+import { POSITIONING } from '~/data/offers';
 import logo from '~/assets/images/brand/promdipreneur-logo-480.webp';
 export interface Props {
   services?: { name: string; description: string; url: string }[];
+  schema?: Record<string, unknown>[];
 }
-const { services = [] } = Astro.props;
+const { services = [], schema = [] } = Astro.props;
 const site = 'https://promdipreneur.com';
 const org = {
   '@type': 'Organization',
@@ -16,6 +21,7 @@ const org = {
   logo: new URL(logo.src, site).href,
   email: BRAND.email,
   slogan: BRAND.slogan,
+  description: POSITIONING,
   address: { '@type': 'PostalAddress', addressLocality: 'Cagayan de Oro', addressCountry: 'PH' },
   sameAs: [DESTINATIONS.linkedin.url, DESTINATIONS.facebook.url].filter(Boolean),
 };
@@ -30,6 +36,7 @@ const graph = [
     areaServed: 'PH',
     audience: { '@type': 'BusinessAudience', name: 'Cooperatives and corporations' },
   })),
+  ...schema,
 ];
 const json = JSON.stringify({ '@context': 'https://schema.org', '@graph': graph });
 ---

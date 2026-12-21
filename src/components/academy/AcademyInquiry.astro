@@ -1,0 +1,226 @@
+---
+/**
+ * Academy inquiry (handoff v2.4 §5.4 section 16, Allan's rule): no GHL form, no signup, no checkout, no automatic
+ * enrollment. The form only helps the visitor write an email to the official address. It is client-side only:
+ * nothing is sent to a server or stored. On submit it validates the required fields and consent, then opens a
+ * prefilled mailto: message. Honeypot filled = do nothing. No Messenger in this section; email is the channel.
+ */
+export interface Props {
+  email: string;
+}
+const { email } = Astro.props;
+const ORG_TYPES = [
+  'Cooperative',
+  'Insurance cooperative',
+  'BPO',
+  'Manufacturing',
+  'Distribution',
+  'Multi-site services',
+  'Other',
+];
+const SEATS = ['1–9', '10–49', '50–99', '100–299', '300+'];
+const TRACKS = ['Both', 'Mostly ChatGPT', 'Mostly Claude', 'Not sure'];
+const STEPS = [
+  `Email us at ${email}`,
+  'We reply within one business day with seats and dates',
+  'We set up access for each named employee',
+];
+const label = 'block font-heading font-bold text-[15px] text-[#10241C]';
+const input = 'pp-field mt-1.5 font-sans font-normal aria-[invalid=true]:border-[#a3261b]';
+const req = '<span class="text-[#a3261b]" aria-hidden="true">*</span>';
+---
+
+<div>
+  <h3 class="font-heading text-lg font-extrabold text-[#10241C]">How enrollment works</h3>
+  <ol class="mt-4 grid sm:grid-cols-2 lg:grid-cols-4 gap-3 m-0 p-0 list-none">
+    {
+      STEPS.map((s, i) => (
+        <li class="rounded-2xl bg-white border border-[#E6E6E1] p-4 flex gap-3">
+          <span class="shrink-0 grid place-items-center w-8 h-8 rounded-full bg-[#004C25] text-white font-heading font-extrabold text-sm">
+            {i + 1}
+          </span>
+          <span class="text-[15px] leading-snug">{s}</span>
+        </li>
+      ))
+    }
+  </ol>
+</div>
+
+<form
+  id="academy-inquiry"
+  class="mt-8 rounded-3xl bg-white border border-[#E6E6E1] p-6 md:p-9 grid md:grid-cols-2 gap-x-6 gap-y-5"
+  novalidate
+  data-email={email}
+>
+  <p class="md:col-span-2 text-[15px] text-[#4A564F]">
+    Fields marked <span class="text-[#a3261b]">*</span> are required.
+  </p>
+  <label class={label}
+    >Full name <Fragment set:html={req} /><input class={input} name="name" autocomplete="name" required /></label
+  >
+  <label class={label}
+    >Job title <Fragment set:html={req} /><input
+      class={input}
+      name="title"
+      autocomplete="organization-title"
+      required
+    /></label
+  >
+  <label class={label}
+    >Organization name <Fragment set:html={req} /><input
+      class={input}
+      name="org"
+      autocomplete="organization"
+      required
+    /></label
+  >
+  <label class={label}
+    >Organization type <Fragment set:html={req} />
+    <select class={input} name="orgType" required>
+      <option value="">Choose one</option>
+      {ORG_TYPES.map((o) => <option>{o}</option>)}
+    </select>
+  </label>
+  <label class={label}
+    >Work email <Fragment set:html={req} /><input
+      class={input}
+      type="email"
+      name="workEmail"
+      autocomplete="email"
+      required
+    /></label
+  >
+  <label class={label}
+    >Mobile number <Fragment set:html={req} /><input
+      class={input}
+      type="tel"
+      name="mobile"
+      autocomplete="tel"
+      inputmode="tel"
+      required
+    /></label
+  >
+  <label class={label}
+    >Number of employees to enroll <Fragment set:html={req} />
+    <select class={input} name="seats" required>
+      <option value="">Choose one</option>
+      {SEATS.map((o) => <option>{o}</option>)}
+    </select>
+  </label>
+  <label class={label}
+    >Track interest
+    <select class={input} name="track">
+      {TRACKS.map((o) => <option>{o}</option>)}
+    </select>
+  </label>
+  <label class={label}>Preferred start month <input class={input} type="month" name="start" /></label>
+  <label class={label}
+    >Who will take it <span class="font-normal text-[#4A564F]">(optional)</span>
+    <input class={input} name="who" placeholder="e.g. admin staff, branch supervisors" />
+  </label>
+  <label class={`${label} md:col-span-2`}
+    >What do you want them to be able to do? <span class="font-normal text-[#4A564F]">(optional)</span>
+    <textarea class={`${input} min-h-[110px]`} name="goal" rows="3"></textarea>
+  </label>
+  <div class="hidden" aria-hidden="true">
+    <label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <label class="md:col-span-2 flex gap-3 items-start text-[15.5px]">
+    <input type="checkbox" name="consent" required class="mt-1 w-5 h-5 shrink-0 accent-[#004C25]" />
+    <span
+      >I agree to PromdiPreneur contacting me about this inquiry, as described in the <a
+        href="/privacy#academy-inquiries"
+        class="underline">Privacy Policy</a
+      >. <span class="text-[#a3261b]" aria-hidden="true">*</span></span
+    >
+  </label>
+  <p
+    id="ai-error"
+    class="md:col-span-2 hidden rounded-xl bg-[#fdecea] text-[#8a2a1d] px-4 py-3 text-[15px]"
+    role="alert"
+  >
+  </p>
+  <div class="md:col-span-2">
+    <button type="submit" class="btn-primary !px-8 text-lg w-full sm:w-auto">Email my inquiry</button>
+    <p class="mt-3 text-[15px] text-[#3E4A44]">
+      This opens your email app with your details filled in. Or write to us directly at <a
+        href={`mailto:${email}?subject=${encodeURIComponent('AI LEAP Academy inquiry')}`}
+        data-event="academy_email_click"
+        data-placement="academy_inquiry"
+        class="font-semibold underline underline-offset-2 text-[#004C25]">{email}</a
+      >.
+    </p>
+  </div>
+  <div
+    id="ai-done"
+    class="md:col-span-2 hidden rounded-2xl bg-[#eaf3e4] border border-[#18B957]/50 p-5 text-[16px]"
+    role="status"
+    tabindex="-1"
+  >
+    <strong class="block font-heading text-[#004C25]">Your email is ready to send.</strong>
+    Once we receive it at {email}, we’ll reply within one business day with seats and dates. We confirm each enrollment
+    by email before access starts.
+  </div>
+</form>
+
+<script>
+  const LABELS: [string, string][] = [
+    ['name', 'Full name'],
+    ['title', 'Job title'],
+    ['org', 'Organization'],
+    ['orgType', 'Organization type'],
+    ['workEmail', 'Work email'],
+    ['mobile', 'Mobile number'],
+    ['seats', 'Employees to enroll'],
+    ['track', 'Track interest'],
+    ['start', 'Preferred start month'],
+    ['who', 'Who will take it'],
+    ['goal', 'What we want them to be able to do'],
+  ];
+  const REQUIRED = ['name', 'title', 'org', 'orgType', 'workEmail', 'mobile', 'seats'];
+  const init = () => {
+    const form = document.getElementById('academy-inquiry') as HTMLFormElement | null;
+    if (!form || form.dataset.ready) return;
+    form.dataset.ready = '1';
+    const err = document.getElementById('ai-error')!;
+    const done = document.getElementById('ai-done')!;
+    const val = (n: string) => String((form.elements.namedItem(n) as HTMLInputElement | null)?.value || '').trim();
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (val('website')) return; // honeypot
+      form.querySelectorAll('[aria-invalid]').forEach((el) => el.removeAttribute('aria-invalid'));
+      const missing = REQUIRED.filter((n) => !val(n));
+      const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('workEmail'));
+      const consent = (form.elements.namedItem('consent') as HTMLInputElement).checked;
+      const problems: string[] = [];
+      if (missing.length)
+        problems.push('Please fill in: ' + missing.map((n) => LABELS.find((l) => l[0] === n)![1]).join(', ') + '.');
+      if (val('workEmail') && !emailOk) problems.push('Please check the work email address.');
+      if (!consent) problems.push('Please tick the consent box.');
+      if (problems.length) {
+        [...missing, ...(emailOk ? [] : ['workEmail']), ...(consent ? [] : ['consent'])].forEach((n) =>
+          (form.elements.namedItem(n) as HTMLElement | null)?.setAttribute('aria-invalid', 'true')
+        );
+        err.textContent = problems.join(' ');
+        err.classList.remove('hidden');
+        (form.querySelector('[aria-invalid="true"]') as HTMLElement | null)?.focus();
+        return;
+      }
+      err.classList.add('hidden');
+      const body =
+        'Hello PromdiPreneur,\n\nWe would like to ask about AI LEAP Academy seats for our team.\n\n' +
+        LABELS.map(([n, l]) => `${l}: ${val(n) || '-'}`).join('\n') +
+        '\n\nConsent: I agree to PromdiPreneur contacting me about this inquiry, as described in the Privacy Policy.\n';
+      const subject = `AI LEAP Academy inquiry: ${val('org')}`;
+      (window as unknown as { ppTrack?: (n: string, p: object) => void }).ppTrack?.('academy_inquiry_submit', {
+        placement: 'academy_inquiry',
+      });
+      window.location.href = `mailto:${form.dataset.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      done.classList.remove('hidden');
+      done.focus();
+    });
+  };
+  // After a view transition this module can run after astro:page-load has fired, so also init now (guarded).
+  init();
+  document.addEventListener('astro:page-load', init);
+</script>

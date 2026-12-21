@@ -1,38 +1,45 @@
 ---
 import { Icon } from 'astro-icon/components';
 import { Image } from 'astro:assets';
-import logoWhite from '~/assets/images/brand/promdipreneur-logo-white-1200.webp';
+import logo from '~/assets/images/brand/promdipreneur-logo-480.webp';
 import TrackedLink from './TrackedLink.astro';
 import { BRAND } from '~/data/brand';
-import { CHECKUP_URL, POSITIONING, SEMINAR_URL } from '~/data/offers';
+import { ACADEMY_URL, AI_CHECK_URL, BPI_URL, CHECKUP_URL, LEAP_URL, POSITIONING, SEMINAR_URL } from '~/data/offers';
 import { getPermalink } from '~/utils/permalinks';
 
 const year = new Date().getFullYear();
 const linkClass = 'pp-footer-link';
+// Handoff v2.4 §4 footer links, in order.
 const LINKS = [
-  { text: 'Manual → AI', href: '/manual-to-ai' },
-  { text: 'AI LEAP', href: '/ai-leap' },
+  { text: 'Process Improvement', href: BPI_URL },
+  { text: 'AI LEAP Program', href: LEAP_URL },
+  { text: 'AI LEAP Academy', href: ACADEMY_URL },
   { text: 'Beyond ChatGPT', href: SEMINAR_URL },
+  { text: 'AI check', href: AI_CHECK_URL },
   { text: 'Our Work', href: '/our-work' },
   { text: 'About', href: '/about' },
   { text: 'Free check-up', href: CHECKUP_URL },
 ];
 ---
 
-<!-- Rebuild v1 §4: white logo, tagline, positioning, program links, contact. No SalesAssist or store links. -->
-<footer class="bg-[#072A20] text-[#BFD8CC] text-[0.95rem]">
+<!-- Handoff v2.4 §4/§6: official logo on a light rounded plate (no official white version supplied yet), tagline,
+     positioning, links, contact, trademark note. No SalesAssist or store links. -->
+<footer class="bg-[#003A1C] text-[#BFD8CC] text-[0.95rem]">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16 grid gap-10 md:grid-cols-12">
     <div class="md:col-span-5">
-      <Image
-        src={logoWhite}
-        alt="PromdiPreneur"
-        widths={[240, 480]}
-        sizes="200px"
-        class="h-[90px] w-auto"
-        loading="lazy"
-      />
+      <span class="inline-block rounded-2xl bg-white px-4 py-3">
+        <Image
+          src={logo}
+          alt="PromdiPreneur"
+          width={175}
+          height={78}
+          widths={[175, 350]}
+          sizes="175px"
+          loading="lazy"
+        />
+      </span>
       <p class="mt-4 font-heading font-bold text-white">{BRAND.fullName}</p>
-      <p class="mt-1 font-heading text-sm font-bold tracking-wide text-[#6CC24A]">{BRAND.slogan}</p>
+      <p class="mt-1 font-heading text-sm font-bold tracking-wide text-[#5FD68B]">{BRAND.slogan}</p>
       <p class="mt-4 max-w-md">{POSITIONING}</p>
     </div>
     <div class="md:col-span-3">
@@ -99,7 +106,8 @@ const LINKS = [
       >
     </p>
   </div>
-  <p class="max-w-7xl mx-auto px-4 sm:px-6 pb-5 text-xs text-[#9fbcae]">
-    ChatGPT is a trademark of OpenAI. PromdiPreneur is not affiliated with OpenAI.
+  <p class="max-w-7xl mx-auto px-4 sm:px-6 pb-5 text-xs text-[#A7CFB9]">
+    ChatGPT is a trademark of OpenAI. Claude is a trademark of Anthropic. PromdiPreneur is not affiliated with or
+    endorsed by OpenAI or Anthropic.
   </p>
 </footer>

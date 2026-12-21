@@ -1,24 +1,38 @@
 /**
- * The ONE offer the site sells (Website Rebuild Handoff v1, 2026-12-19, §2–§3). Exact names; do not rename.
- * Manual → AI is the flagship, AI LEAP its AI-only sub-program, Beyond ChatGPT the free entry seminar.
- * Guardrails (§9): no prices, no promised results, fix-first in all copy, no ISO jargon on the public site.
+ * Offers (Website Update Handoff v2.4, 2026-12-21, §2–§3). Exact names; do not rename.
+ * One flagship (Business Transformation & AI Solutions, ISO 9001 Aligned) made of three paid offerings that clients
+ * buy alone or combined: Business Process Improvement, the AI LEAP Program and the AI LEAP Academy. Plus free ways in.
+ * "Manual → AI" is messaging only, never a program name. Guardrails (§9): the only public price is the Academy's,
+ * and it lives in src/content/data/academy-facts.json. No promised results, fix-first in all copy, no ISO jargon.
  */
 
 export const SEMINAR_URL = '/beyond-chatgpt';
 export const CHECKUP_URL = '/diagnostic';
 
+// Handoff v2.4 §8: exact CTA labels.
 export const CTA_M2A = {
   long: 'Book a free Beyond ChatGPT seminar',
   short: 'Book Beyond ChatGPT',
   checkup: 'Free 30-min check-up',
+  aiCheck: 'Take the 2-minute AI check',
+  academy: 'Ask about seats for your team',
 } as const;
 
+// Handoff v2.4 §2: the paragraph everything comes from. POSITIONING is its one-line form (footer, meta).
 export const POSITIONING =
-  'We take cooperatives and corporations from manual work to AI-powered operations, the right way: fix the process first, then add the AI.';
+  'PromdiPreneur helps cooperatives and corporations fix how work runs, put AI to work safely, and build employees who can use it well.';
+export const POSITIONING_LONG =
+  'PromdiPreneur helps cooperatives and corporations do three things: fix how work runs, put AI to work safely, and build employees who can use it well. Each is a separate program. Choose one, or combine them as you grow. We start the right way: fix it first, then AI.';
+export const FLAGSHIP = 'Business Transformation & AI Solutions, ISO 9001 Aligned';
+export const ACADEMY_URL = '/ai-leap-academy';
+export const ACADEMY_INQUIRE = '/ai-leap-academy#inquire';
+export const BPI_URL = '/business-process-improvement';
+export const LEAP_URL = '/ai-leap';
+export const AI_CHECK_URL = '/ai-check';
 export const CORE_LINE = 'Fix it first. Then AI.';
 export const ISO_FOUNDATION = 'Built on ISO 9001 · the world’s standard for quality';
-export const AUDITOR_LINE = 'Readiness is reviewed by a licensed ISO 9001 Lead Auditor with 15 years in the field.';
-export const NO_PRICE = 'Scoped and quoted in writing';
+export const AUDITOR_LINE =
+  'Readiness is reviewed by a licensed ISO 9001 Lead Auditor. An independent certification body decides certification.';
 
 export interface JourneyCard {
   label: string;
@@ -35,44 +49,118 @@ export interface JourneyStep {
   result?: string;
 }
 
-// ---------- Manual → AI (§3.2) ----------
-export const M2A_START: JourneyCard = {
-  label: 'Today',
-  title: 'Manual',
-  line: 'Work lives in people’s heads. Every branch does it differently.',
-};
-export const M2A_RESULT: JourneyCard = {
-  label: 'Result',
-  title: 'AI-Powered',
-  line: 'Clear, fast, consistent, audit-ready.',
-};
-export const M2A_STEPS: JourneyStep[] = [
+// ---------- How the three fit (§3.5): messaging only ----------
+export const M2A_START: JourneyCard = { label: 'Today', title: 'Manual work', line: '' };
+export const M2A_RESULT: JourneyCard = { label: 'Result', title: 'AI-powered organization', line: '' };
+export const FIT_STEPS: JourneyStep[] = [
+  { key: '1', title: 'Fix the work', line: 'Business Process Improvement', get: '' },
+  { key: '2', title: 'Put AI to work', line: 'AI LEAP Program', get: '' },
+  { key: '3', title: 'Build your people', line: 'AI LEAP Academy', get: '' },
+];
+export const FIT_BAR = 'Start with any one. Combine them as you grow. There’s no fixed order.';
+export const FIT_TABLE = [
   {
-    key: '1',
-    title: 'Review',
-    line: 'See how the business really runs.',
-    get: 'A clear map of your processes, what’s working, what’s leaking time and money, and your starting numbers.',
+    quote: 'Every branch does it differently. Reports are late. Only a few people know how things work.',
+    start: 'Business Process Improvement',
+    href: BPI_URL,
   },
   {
-    key: '2',
-    title: 'Fix',
-    line: 'Make the work simple and the same everywhere.',
-    get: 'Cleaned-up processes, SOPs your people follow, and a clear owner for each task.',
+    quote: 'Our processes are solid. We want AI doing real work in them, safely.',
+    start: 'AI LEAP Program',
+    href: LEAP_URL,
   },
   {
-    key: '3',
-    title: 'Plan',
-    line: 'Pick the AI that will pay off.',
-    get: 'A short list of AI and automation projects, ranked by value, with cost and timeline.',
+    quote: 'Our people already use AI, but nobody trained them to do it well or safely.',
+    start: 'AI LEAP Academy',
+    href: ACADEMY_URL,
   },
   {
-    key: '4',
-    title: 'Automate',
-    line: 'Build it and teach your team.',
-    get: 'Working AI and automation, staff trained to use it, and before-and-after results.',
+    quote: 'Our board wants to understand AI before we decide anything.',
+    start: 'Beyond ChatGPT (free)',
+    href: SEMINAR_URL,
   },
 ];
 
+// ---------- Free ways in (§3.1). None of these is a gate. ----------
+export const FREE_WAYS = [
+  {
+    title: 'Beyond ChatGPT',
+    forWho: 'Boards, CEOs, executives and department heads',
+    line: 'A complimentary 60–90 minute executive AI seminar, on-site or online, for qualified organizations. Incidental expenses are covered by the host.',
+    cta: CTA_M2A.long,
+    href: SEMINAR_URL,
+    event: 'cta_beyond_chatgpt_click',
+    icon: 'tabler:presentation',
+  },
+  {
+    title: '30-minute check-up',
+    forWho: 'Owners and general managers',
+    line: 'A one-on-one online call with Allan. Leave with one clear first step.',
+    cta: CTA_M2A.checkup,
+    href: CHECKUP_URL,
+    event: 'checkup_click',
+    icon: 'tabler:calendar-event',
+  },
+  {
+    title: '2-minute AI check',
+    forWho: 'Anyone, online',
+    line: '8 questions and an instant score out of 16. Educational only, not an audit.',
+    cta: CTA_M2A.aiCheck,
+    href: AI_CHECK_URL,
+    event: 'ai_check_start',
+    icon: 'tabler:checklist',
+  },
+];
+
+// ---------- Offering 1: Business Process Improvement (§3.2) ----------
+export const BPI_START: JourneyCard = {
+  label: 'Today',
+  title: 'Inconsistent',
+  line: 'Every branch and person does it differently.',
+};
+export const BPI_RESULT: JourneyCard = {
+  label: 'Result',
+  title: 'Clear, consistent, controlled',
+  line: 'Work runs well, even when key people step away.',
+};
+export const BPI_BAR = 'ISO 9001 aligned · certification optional';
+export const BPI_STEPS: JourneyStep[] = [
+  {
+    key: '1',
+    title: 'Diagnose',
+    line: 'See how the work really runs.',
+    get: 'A map of the actual process, owners, data and risks, plus your starting numbers. Management approves the findings.',
+  },
+  {
+    key: '2',
+    title: 'Standardize',
+    line: 'Make the work simple and the same everywhere.',
+    get: 'Simplified processes, SOPs your people follow, clear owners, controls and test cases.',
+  },
+  {
+    key: '3',
+    title: 'Blueprint',
+    line: 'Decide what to improve next, and what it will take.',
+    get: 'A ranked roadmap: proposed systems and alternatives, impact, cost, timeline and safeguards.',
+  },
+];
+export const BPI_OPTIONAL: JourneyStep = {
+  key: '+',
+  title: 'ISO 9001 readiness',
+  line: 'Optional. Get ready for certification, if you want it.',
+  get: 'Readiness work reviewed by a licensed ISO 9001 Lead Auditor. An independent certification body decides certification.',
+};
+export const OUTCOMES = [
+  { title: 'Clarity', line: 'The process is written down.', icon: 'tabler:file-text' },
+  { title: 'Consistency', line: 'It is done the same way every time.', icon: 'tabler:repeat' },
+  { title: 'Controls', line: 'Records and accountability.', icon: 'tabler:shield-check' },
+  { title: 'Capability', line: 'A trained team.', icon: 'tabler:users' },
+  {
+    title: 'Readiness',
+    line: 'Evidence ready for review. Readiness is not certification.',
+    icon: 'tabler:clipboard-check',
+  },
+];
 export const STAY_WITH_YOU = [
   { title: 'Train your team', line: 'Hands-on AI and system training.', icon: 'tabler:school' },
   { title: 'Keep improving', line: 'Monthly support and reviews so results don’t slide back.', icon: 'tabler:refresh' },
@@ -83,7 +171,11 @@ export const BEFORE_AFTER: { row: string; before: string; after: string }[] = [
   { row: 'How work is done', before: 'Depends on who is on duty', after: 'One clear way, written down and followed' },
   { row: 'Branches', before: 'Each one does it differently', after: 'Same standard everywhere' },
   { row: 'Reports', before: 'Typed by hand, days late', after: 'Ready on time, with AI doing the routine work' },
-  { row: 'AI', before: 'Staff use it on their own, no rules', after: 'Approved tools, trained people, safe data' },
+  {
+    row: 'AI',
+    before: 'Staff use it on their own, no rules',
+    after: 'Approved tools, trained people, safe data, once the process is ready',
+  },
   { row: 'Audits', before: 'A scramble every time', after: 'Records ready, any day' },
   { row: 'Leaders', before: 'Chasing updates and fixing mistakes', after: 'Leading growth' },
 ];
@@ -106,42 +198,46 @@ export const WHY_ISO = [
   },
 ];
 
-// ---------- AI LEAP (§3.3) ----------
+// ---------- Offering 2: AI LEAP Program (§3.3) ----------
 export const LEAP_START: JourneyCard = {
   label: 'Today',
   title: 'Scattered',
   line: 'AI used here and there, with no rules.',
 };
-export const LEAP_RESULT: JourneyCard = M2A_RESULT;
-export const LEAP_BAR = 'Start at any stage. Stop at any stage.';
+export const LEAP_RESULT: JourneyCard = {
+  label: 'Result',
+  title: 'AI-powered',
+  line: 'AI that keeps working and improving under your control.',
+};
+export const LEAP_BAR = 'Start at the stage that fits. Each stage is scoped in writing with a clear result.';
 export const LEAP_STAGES: JourneyStep[] = [
   {
     key: 'L',
     title: 'Learn',
     line: 'Everyone understands AI and the rules.',
-    get: 'Beyond ChatGPT seminar for leaders, AI basics for staff, and a clear AI use policy.',
+    get: 'Beyond ChatGPT for leaders, AI awareness for a staff group, and an approved AI use policy.',
     result: 'Safe, confident first steps',
   },
   {
     key: 'E',
     title: 'Equip',
-    line: 'Every desk uses AI every day.',
-    get: 'Approved AI tools set up, hands-on workshops by department, and ready-made prompts for each role.',
-    result: 'Hours saved on emails, reports and research',
+    line: 'Teams use approved AI tools at work.',
+    get: 'Approved tools and access set up, role-specific instructions, and hands-on practice.',
+    result: 'Staff who show they can use AI safely in their roles',
   },
   {
     key: 'A',
     title: 'Automate',
-    line: 'Routine work runs by itself.',
-    get: 'A quick check of the process, 1 to 3 AI workflows with a human approval step, and training for the people who run them.',
-    result: 'Faster turnaround, fewer errors',
+    line: 'Routine work runs with AI, and a person approves.',
+    get: 'A readiness and risk check, approved workflows or AI agents with human review, testing, operating instructions and handover.',
+    result: 'Faster turnaround and fewer manual steps, measured against your baseline',
   },
   {
     key: 'P',
     title: 'Partner',
-    line: 'AI becomes part of the team.',
-    get: 'AI assistants across departments and branches, trained AI champions, clear rules and monthly support.',
-    result: 'An organization that runs smarter every month',
+    line: 'AI becomes part of how you run.',
+    get: 'AI champions, monitoring, clear owners and a regular improvement cycle.',
+    result: 'AI that keeps working and improving under your control',
   },
 ];
 
@@ -154,14 +250,15 @@ export const SELF_CHECK = [
 
 export const SAFE_AI = [
   'Approved tools only',
-  'No personal or member data in unapproved AI',
-  'A human approval step on every automation',
-  'A named owner for every AI tool',
-  'Data handling aligned with the Data Privacy Act of 2012 (RA 10173)',
+  'No personal or member data in unapproved AI tools',
+  'A person approves before anything is sent, changed or decided',
+  'A named owner for every AI workflow',
+  'Tested, with a manual fallback',
+  'Aligned with the Data Privacy Act of 2012 (RA 10173)',
 ];
 
 export const FIX_FIRST_RULE =
-  'Before we automate, we check the process. If it’s broken, we fix that one process first.';
+  'Before we automate, we check the process. If it isn’t under control, we fix that process first through Business Process Improvement.';
 
 // ---------- Beyond ChatGPT (§3.1, §5.2) ----------
 export const SEMINAR_SEES = [

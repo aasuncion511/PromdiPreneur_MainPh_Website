@@ -10,22 +10,22 @@ import { BEFORE_AFTER } from '~/data/offers';
     <thead class="hidden md:table-header-group">
       <tr>
         <th scope="col" class="p-4 w-[22%]"><span class="sr-only">Area</span></th>
-        <th scope="col" class="p-4 bg-[#EDE6D8] font-heading text-[#8B5E34] text-sm">Today: Manual</th>
-        <th scope="col" class="p-4 bg-[#0B3D2E] font-heading text-[#6CC24A] text-sm">After: AI-Powered</th>
+        <th scope="col" class="p-4 bg-[#EDE6D8] font-heading text-[#754000] text-sm">Today: Manual</th>
+        <th scope="col" class="p-4 bg-[#004C25] font-heading text-[#5FD68B] text-sm">After: AI-Powered</th>
       </tr>
     </thead>
     <tbody>
       {
         BEFORE_AFTER.map((r) => (
           <tr class="border-t border-[#e7eae4] block md:table-row p-4 md:p-0">
-            <th scope="row" class="block md:table-cell md:p-4 font-heading font-bold text-[#0B3D2E]">
+            <th scope="row" class="block md:table-cell md:p-4 font-heading font-bold text-[#004C25]">
               {r.row}
             </th>
             <td class="block md:table-cell mt-2 md:mt-0 rounded-lg md:rounded-none p-3 md:p-4 bg-[#f6f2e9] text-[#3E4A44]">
-              <span class="md:hidden block font-heading text-sm font-semibold text-[#8B5E34]">Today</span>
+              <span class="md:hidden block font-heading text-sm font-semibold text-[#754000]">Today</span>
               {r.before}
             </td>
-            <td class="block md:table-cell mt-2 md:mt-0 rounded-lg md:rounded-none p-3 md:p-4 bg-[#eaf3e4] text-[#0B3D2E] font-semibold">
+            <td class="block md:table-cell mt-2 md:mt-0 rounded-lg md:rounded-none p-3 md:p-4 bg-[#eaf3e4] text-[#004C25] font-semibold">
               <span class="md:hidden block font-heading text-sm font-semibold text-[#3d6b2a]">After</span>
               {r.after}
             </td>

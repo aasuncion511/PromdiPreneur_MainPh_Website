@@ -3,7 +3,7 @@
 import { CHECKUP_URL, CORE_LINE, CTA_M2A, SEMINAR_URL } from '~/data/offers';
 const {
   title = CORE_LINE,
-  body = 'From manual to AI-powered, in steps your team will understand.',
+  body = 'Start free: a seminar for your leaders, or a 30-minute check-up with Allan.',
   placement = 'final_cta',
 } = Astro.props as { title?: string; body?: string; placement?: string };
 ---
@@ -11,7 +11,7 @@ const {
 <section class="bg-white py-16 md:py-24" aria-labelledby={`cta-${placement}`}>
   <div class="max-w-[1120px] mx-auto px-5 sm:px-8">
     <div
-      class="rounded-3xl bg-[#0B3D2E] px-7 py-10 md:px-14 md:py-14 grid md:grid-cols-[1fr_auto] gap-8 md:gap-12 items-center"
+      class="rounded-3xl bg-[#004C25] px-7 py-10 md:px-14 md:py-14 grid md:grid-cols-[1fr_auto] gap-8 md:gap-12 items-center"
     >
       <div>
         <h2

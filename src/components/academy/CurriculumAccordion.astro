@@ -1,0 +1,71 @@
+---
+/**
+ * Curriculum accordions (handoff v2.4 §5.4 section 5). Reads modules from the academyModules collection. A module
+ * marked status "planned" shows a "Coming soon" badge; every module is "available" today, so no badge renders.
+ * Native <details>: keyboard-operable with no script.
+ */
+interface Mod {
+  order: number;
+  title: string;
+  produce: string;
+  status: 'available' | 'planned';
+}
+export interface Props {
+  groups: { label: string; name: string; note: string; modules: Mod[]; open?: boolean }[];
+}
+const { groups } = Astro.props;
+---
+
+<div class="space-y-3">
+  {
+    groups.map((g) => (
+      <details class="ca group rounded-2xl bg-white border border-[#E6E6E1] overflow-hidden" open={g.open}>
+        <summary class="flex items-center gap-4 cursor-pointer list-none p-5 md:p-6 min-h-[64px] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-[#004C25]">
+          <span class="shrink-0 rounded-full bg-[#18B957] text-[#003A1C] font-heading text-xs font-extrabold uppercase tracking-wide px-3 py-1">
+            {g.label}
+          </span>
+          <span class="flex-1">
+            <span class="block font-heading text-xl md:text-2xl font-extrabold text-[#10241C]">{g.name}</span>
+            <span class="block text-[15px] text-[#4A564F]">
+              {g.note} · {g.modules.length} modules
+            </span>
+          </span>
+          <svg
+            class="w-6 h-6 shrink-0 text-[#004C25] transition-transform group-open:rotate-45"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2.5"
+            aria-hidden="true"
+          >
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </summary>
+        <ol class="m-0 px-5 md:px-6 pb-5 list-none grid md:grid-cols-2 gap-x-8">
+          {g.modules.map((m) => (
+            <li class="py-3.5 border-t border-[#EEF0EA] flex gap-3">
+              <span class="shrink-0 w-7 font-heading font-extrabold text-[#754000]">{m.order}.</span>
+              <span>
+                <span class="font-heading font-bold text-[#10241C]">{m.title}</span>
+                {m.status === 'planned' && (
+                  <span class="ml-2 align-middle rounded-full bg-[#EDE6D8] text-[#4d3300] text-xs font-bold px-2 py-0.5">
+                    Coming soon
+                  </span>
+                )}
+                <span class="block text-[15px] text-[#3E4A44]">
+                  <span class="font-semibold">You’ll produce:</span> {m.produce}
+                </span>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </details>
+    ))
+  }
+</div>
+
+<style>
+  .ca summary::-webkit-details-marker {
+    display: none;
+  }
+</style>

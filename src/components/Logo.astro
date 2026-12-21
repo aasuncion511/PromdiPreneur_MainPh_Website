@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import logo from '~/assets/images/brand/promdipreneur-logo-480.webp';
 import { BRAND } from '~/data/brand';
 
-// Approved salakot + lightbulb lockup, always at its native 480:214 ratio (height drives width).
+// Approved salakot + lightbulb lockup, always at its native 480:215 ratio (height drives width).
 const { height = 44, showRole = true } = Astro.props;
 ---
 
@@ -12,10 +12,10 @@ const { height = 44, showRole = true } = Astro.props;
     src={logo}
     alt={BRAND.name}
     height={height}
-    width={Math.round((480 / 214) * height)}
+    width={Math.round((480 / 215) * height)}
     class="object-contain shrink-0"
     loading="eager"
-    widths={[Math.round((480 / 214) * height), Math.round((480 / 214) * height * 2)]}
+    widths={[Math.round((480 / 215) * height), Math.round((480 / 215) * height * 2)]}
   />
   {
     showRole && (

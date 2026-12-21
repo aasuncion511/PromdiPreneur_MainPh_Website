@@ -1,0 +1,116 @@
+---
+import { Icon } from 'astro-icon/components';
+import { BPI_URL, LEAP_URL, ACADEMY_URL } from '~/data/offers';
+
+/**
+ * "Fix it first. Then AI." shown as a named method: four fix steps, then two AI steps, on a people-first base.
+ * No ™ until the local IPOPHL filing clears.
+ */
+const FIX = [
+  {
+    n: '01',
+    t: 'Understand',
+    b: 'See how the work really runs today, not how the manual says it runs.',
+    icon: 'tabler:eye',
+  },
+  { n: '02', t: 'Simplify', b: 'Remove the steps, approvals and copies that add nothing.', icon: 'tabler:cut' },
+  { n: '03', t: 'Standardize', b: 'One way, written down, done the same in every branch.', icon: 'tabler:list-check' },
+  {
+    n: '04',
+    t: 'Control',
+    b: 'Owners, records and checks, so it stays fixed when people change.',
+    icon: 'tabler:shield-check',
+  },
+];
+const AI = [
+  { n: '05', t: 'Automate', b: 'Add AI and automation only where it pays off and is safe.', icon: 'tabler:bolt' },
+  { n: '06', t: 'Train', b: 'Your people learn to use it well and keep improving it.', icon: 'tabler:school' },
+];
+const wrap = 'max-w-[1120px] mx-auto px-5 sm:px-8';
+---
+
+<section class="bg-white py-20 md:py-28" aria-labelledby="s-method">
+  <div class={wrap}>
+    <p class="pp-eyebrow">The method</p>
+    <h2
+      id="s-method"
+      class="mt-3 max-w-3xl text-3xl md:text-[2.6rem] font-bold tracking-[-0.02em] leading-[1.12] text-[#10241C]"
+    >
+      Fix it first. <span class="pp-accent">Then AI.</span>
+    </h2>
+    <p class="mt-5 max-w-2xl text-lg leading-relaxed text-[#3E4A44]">
+      Six steps, always in this order. AI multiplies whatever it touches, so the work has to be right before it gets
+      faster.
+    </p>
+
+    <div class="mt-14 grid lg:grid-cols-[minmax(0,2fr)_auto_minmax(0,1fr)] gap-4 lg:gap-5 items-stretch">
+      <!-- Phase 1 -->
+      <div class="rounded-3xl bg-[#F7F7F3] border border-[#E6E6E2] p-5 md:p-7">
+        <div class="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
+          <p class="font-heading font-bold text-[#004C25] text-lg">Phase 1 · Fix it first</p>
+          <a
+            href={BPI_URL}
+            class="inline-flex items-center min-h-[44px] text-[15px] font-semibold text-[#0E7A3A] underline underline-offset-4"
+            >Business Process Improvement</a
+          >
+        </div>
+        <ol class="mt-5 grid sm:grid-cols-2 gap-3 m-0 p-0 list-none">
+          {
+            FIX.map((s) => (
+              <li class="rounded-2xl bg-white border border-[#E6E6E2] border-l-4 border-l-[#18B957] p-5">
+                <div class="flex items-center gap-3">
+                  <span class="font-heading text-sm font-bold text-[#754000] tabular-nums">{s.n}</span>
+                  <Icon name={s.icon} class="w-5 h-5 text-[#0E7A3A]" aria-hidden="true" />
+                </div>
+                <h3 class="mt-3 text-xl font-bold text-[#10241C]">{s.t}</h3>
+                <p class="mt-2 text-[16px] leading-relaxed text-[#3E4A44]">{s.b}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+
+      <!-- Hand-off arrow -->
+      <div class="flex items-center justify-center text-[#18B957]" aria-hidden="true">
+        <Icon name="tabler:arrow-narrow-down" class="w-9 h-9 lg:hidden" />
+        <Icon name="tabler:arrow-narrow-right" class="w-10 h-10 hidden lg:block" />
+      </div>
+
+      <!-- Phase 2 -->
+      <div class="rounded-3xl bg-[#004C25] text-white p-5 md:p-7 flex flex-col">
+        <p class="font-heading font-bold text-[#5FD68B] text-lg">Phase 2 · Then AI</p>
+        <p class="mt-1 text-[15px] text-[#BFD8CC]">
+          <a href={LEAP_URL} class="font-semibold text-white underline underline-offset-4">AI LEAP Program</a> and <a
+            href={ACADEMY_URL}
+            class="font-semibold text-white underline underline-offset-4">Academy</a
+          >
+        </p>
+        <ol class="mt-5 grid gap-3 m-0 p-0 list-none flex-1" start="5">
+          {
+            AI.map((s) => (
+              <li class="rounded-2xl bg-white/[0.07] border border-white/15 p-5">
+                <div class="flex items-center gap-3">
+                  <span class="font-heading text-sm font-bold text-[#E2C29B] tabular-nums">{s.n}</span>
+                  <Icon name={s.icon} class="w-5 h-5 text-[#5FD68B]" aria-hidden="true" />
+                </div>
+                <h3 class="mt-3 text-xl font-bold !text-white">{s.t}</h3>
+                <p class="mt-2 text-[16px] leading-relaxed text-[#D7E6DE]">{s.b}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+    </div>
+
+    <!-- Foundation -->
+    <div
+      class="mt-4 rounded-2xl border-2 border-dashed border-[#754000]/35 px-6 py-4 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4"
+    >
+      <Icon name="tabler:users" class="w-6 h-6 text-[#754000] shrink-0" aria-hidden="true" />
+      <p class="text-[16.5px] leading-snug text-[#26352E]">
+        <span class="font-heading font-bold text-[#754000]">The foundation under every step: people first.</span> Your owners
+        and staff are the soul of the business. Then systems. Then AI.
+      </p>
+    </div>
+  </div>
+</section>

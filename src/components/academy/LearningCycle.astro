@@ -1,0 +1,65 @@
+---
+/**
+ * The 7-stage AI LEAP learning cycle (handoff v2.4 §5.4 section 4). HTML/CSS, not an image: a horizontal stepper on
+ * desktop, a vertical list on phones. The bright-green rail is the Academy's one distinct accent (§6).
+ */
+const STAGES = [
+  { t: 'Relate It', d: 'Start from a real workplace problem and the result we want.' },
+  { t: 'Tell Me', d: 'A short, plain explanation: what AI can do here, its limits, and what good looks like.' },
+  {
+    t: 'Show Me',
+    d: 'Watch a real screen demonstration from input to finished output, including a mistake and its fix.',
+  },
+  { t: 'Let Me Do It', d: 'Practise on a different case, using practice files we provide.' },
+  { t: 'Let Me Verify It', d: 'Check the AI’s work: sources, numbers, completeness, privacy and format.' },
+  { t: 'Test Me', d: 'A short quiz and a scored practical task, with feedback and a retake.' },
+  { t: 'Let Me Apply It', d: 'Use the skill on an approved task from your own job, with a before-and-after check.' },
+];
+---
+
+<ol class="lc relative m-0 p-0 list-none grid gap-0 lg:grid-cols-7 lg:gap-3">
+  {
+    STAGES.map((s, i) => (
+      <li class="relative pl-14 pb-7 lg:pl-0 lg:pb-0 lg:pt-14">
+        <span
+          class="lc-dot absolute left-0 top-0 lg:left-0 grid place-items-center w-10 h-10 rounded-full bg-[#18B957] text-[#003A1C] font-heading font-extrabold z-10"
+          aria-hidden="true"
+        >
+          {i + 1}
+        </span>
+        <h3 class="font-heading text-lg font-extrabold text-[#004C25] leading-tight">
+          <span class="sr-only">Stage {i + 1}: </span>
+          {s.t}
+        </h3>
+        <p class="mt-1.5 text-[15px] leading-snug text-[#3E4A44]">{s.d}</p>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  /* The rail: vertical on phones (left of the dots), horizontal on desktop (through the dots). */
+  .lc li::before {
+    content: '';
+    position: absolute;
+    left: 19px;
+    top: 40px;
+    bottom: 0;
+    width: 2px;
+    background: #18b957;
+    opacity: 0.45;
+  }
+  .lc li:last-child::before {
+    display: none;
+  }
+  @media (min-width: 1024px) {
+    .lc li::before {
+      left: 40px;
+      right: -12px;
+      top: 19px;
+      bottom: auto;
+      width: auto;
+      height: 2px;
+    }
+  }
+</style>
