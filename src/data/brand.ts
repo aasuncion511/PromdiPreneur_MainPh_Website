@@ -214,7 +214,8 @@ export const DESTINATIONS: Record<DestinationId, Destination> = {
   discoveryBooking: {
     goId: 'dst_diagnostic_booking', // same id as on the Discovery site
     // Allan, 2026-12-21: his existing Google Calendar appointment schedule (short link
-    // https://calendar.app.google/M7bfaFdkjHmm2RdT6), 30-min Google Meet slots, weekdays 1:00–3:00 PM PH.
+    // https://calendar.app.google/M7bfaFdkjHmm2RdT6), 30-min Google Meet slots, Tue/Thu/Fri 1:00–3:00 PM PH (days changed by Allan 2026-12-21).
+    // PH holidays through 2027 are blocked with private busy events on his calendar.
     // The full schedules URL is used because only it can be embedded (?gv=true is added in diagnostic.astro).
     url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Otg8gBHSwSOQLwxQZkN_3IgKnNwK2zmxWBofMUIYBxDihiS-EkTT3qAMX8mT-CZO8E8p5OCw4',
     label: 'Book a free Business Check-up',
