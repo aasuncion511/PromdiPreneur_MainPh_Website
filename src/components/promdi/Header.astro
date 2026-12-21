@@ -20,15 +20,17 @@ const isActive = (href?: string) =>
       <Logo height={40} showRole={false} />
     </a>
 
-    <nav aria-label="Main" class="hidden xl:block ml-auto">
-      <ul class="flex items-center gap-0.5 font-heading font-semibold text-[0.88rem] text-primary">
+    <nav aria-label="Main" class="hidden lg:block ml-auto">
+      <ul
+        class="flex items-center gap-0 xl:gap-0.5 font-heading font-semibold text-[0.84rem] xl:text-[0.9rem] text-primary"
+      >
         {
           headerData.links.map((l) => (
             <li>
               <a
                 href={l.href}
                 class:list={[
-                  'inline-flex items-center min-h-[44px] px-2.5 rounded-full hover:bg-black/5 whitespace-nowrap',
+                  'inline-flex items-center min-h-[44px] px-2 xl:px-3 rounded-full hover:bg-black/5 whitespace-nowrap',
                   { 'bg-black/5 text-primary': isActive(l.href) },
                 ]}
                 aria-current={isActive(l.href) ? 'page' : undefined}
@@ -52,7 +54,7 @@ const isActive = (href?: string) =>
     <TrackedLink
       dest="messenger"
       placement="header"
-      class="hidden sm:inline-grid place-items-center w-11 h-11 ml-auto xl:ml-1 rounded-full text-[#004C25] hover:bg-black/5"
+      class="hidden sm:inline-grid lg:hidden xl:inline-grid place-items-center w-11 h-11 ml-auto xl:ml-1 rounded-full text-[#004C25] hover:bg-black/5"
       ariaLabel="Message us on Messenger"
     >
       <Icon name="tabler:brand-messenger" class="w-6 h-6" aria-hidden="true" />
@@ -61,7 +63,7 @@ const isActive = (href?: string) =>
       href={headerData.cta.href}
       data-event={headerData.cta.event}
       data-placement="header"
-      class="btn-bright hidden sm:inline-flex sm:ml-1 !py-2.5 !px-3.5 sm:!px-5 text-[0.8rem] sm:text-sm whitespace-nowrap"
+      class="btn-bright hidden sm:inline-flex sm:ml-1 lg:ml-3 xl:ml-1 !py-2.5 !px-3.5 sm:!px-5 text-[0.8rem] sm:text-sm whitespace-nowrap"
     >
       <span class="sm:hidden">{headerData.cta.short}</span><span class="hidden sm:inline">{headerData.cta.text}</span>
     </a>
@@ -69,7 +71,7 @@ const isActive = (href?: string) =>
     <button
       type="button"
       id="pp-menu-toggle"
-      class="xl:hidden inline-grid place-items-center w-12 h-12 ml-auto sm:ml-0 rounded-xl border border-black/10 bg-white text-primary"
+      class="lg:hidden inline-grid place-items-center w-12 h-12 ml-auto sm:ml-0 rounded-xl border border-black/10 bg-white text-primary"
       aria-expanded="false"
       aria-controls="pp-mobile-nav"
     >
@@ -79,7 +81,7 @@ const isActive = (href?: string) =>
     </button>
   </div>
 
-  <div id="pp-mobile-nav" class="xl:hidden border-t border-black/5 bg-white" hidden>
+  <div id="pp-mobile-nav" class="lg:hidden border-t border-black/5 bg-white" hidden>
     <nav aria-label="Mobile" class="max-w-7xl mx-auto px-4 sm:px-6 pb-6 max-h-[calc(100dvh-64px)] overflow-y-auto">
       <a
         href={headerData.cta.href}
