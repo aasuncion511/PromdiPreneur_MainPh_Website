@@ -13,13 +13,15 @@ export interface Props {
   fields: string[];
   placement: string;
   intro?: string;
+  /** Drop the card surface when the parent is already a card (avoids a card inside a card). */
+  flat?: boolean;
 }
-const { subject, fields, placement, intro } = Astro.props;
+const { subject, fields, placement, intro, flat = false } = Astro.props;
 const body = `Hello PromdiPreneur team,\n\n${fields.map((f) => `${f} `).join('\n')}\n\nThank you.`;
 const href = `mailto:${BRAND.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 ---
 
-<div class="rounded-2xl border border-[#e7eae4] bg-[#F7F7F3] p-6 md:p-8" data-request-by-email>
+<div class={flat ? '' : 'rounded-2xl border border-[#e7eae4] bg-[#F7F7F3] p-6 md:p-8'} data-request-by-email>
   {intro && <p class="text-lg">{intro}</p>}
   <p class={intro ? 'mt-4 font-semibold' : 'font-semibold'}>Please include:</p>
   <ul class="mt-3 grid gap-2 sm:grid-cols-2 text-[15px]">

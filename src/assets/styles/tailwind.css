@@ -104,6 +104,11 @@ h3 {
   @apply font-heading text-primary;
   text-wrap: balance;
 }
+p,
+li {
+  /* Pulls a word down beside a lone last word (no one-word orphan lines). */
+  text-wrap: pretty;
+}
 :focus-visible {
   /* Two-tone ring: the green shows on dark sections, the dark ring on light ones (WCAG 2.4.7 / 1.4.11). */
   outline: 3px solid #18b957;

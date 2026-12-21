@@ -48,7 +48,9 @@ const meta: MetaData = preview ? { ...metadata, robots: { index: false, follow: 
       </div>
     )
   }
-  <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn-primary"
+  <a
+    href="#main"
+    class="fixed top-3 left-3 z-50 btn-primary -translate-y-[200%] focus:translate-y-0 transition-transform"
     >Skip to content</a
   >
   <Header transition:animate="none" />
