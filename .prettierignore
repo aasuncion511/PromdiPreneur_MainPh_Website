@@ -4,3 +4,4 @@ node_modules
 .changeset
 .claude
 .impeccable
+docs/lighthouse-v2.4
