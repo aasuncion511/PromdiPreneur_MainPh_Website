@@ -5,7 +5,7 @@ import RequestByEmail from '~/components/m2a/RequestByEmail.astro';
 import TrackedLink from '~/components/promdi/TrackedLink.astro';
 import { DESTINATIONS, FEATURES } from '~/data/brand';
 
-// Addendum 1 (Allan, 2026-11-01): the free 30-minute Business Systems Diagnostic with Allan, weekdays 1:30–3:30 PM
+// Addendum 1 (Allan, 2026-11-01): the free 30-minute Business Systems Diagnostic with Allan, weekdays 1:00–3:00 PM (updated 2026-12-21 to match the live schedule)
 // (Philippine time). /discovery redirects here. It embeds the Google Calendar appointment schedule only when
 // FEATURES.bookingLive is true and the link is set (src/data/brand.ts); until then it shows the email request form,
 // never a fake booking widget. GoHighLevel removed 2026-12-19.
@@ -14,7 +14,7 @@ const metadata = {
   title: 'Book a Free 30-Minute Check-up | PromdiPreneur',
   ignoreTitleTemplate: true,
   description:
-    'For owners and general managers. Tell me where work gets stuck, and I’ll recommend one first step. Free 30-minute call, weekdays 1:30–3:30 PM (PH time).',
+    'For owners and general managers. Tell me where work gets stuck, and I’ll recommend one first step. Free 30-minute call, weekdays 1:00–3:00 PM (PH time).',
   robots: { index: false, follow: true },
   openGraph: { images: [{ url: '~/assets/images/og/diagnostic.png', width: 1200, height: 630 }] },
 };
@@ -45,7 +45,7 @@ const expect = [
         </p>
         <ul class="mt-5 flex flex-wrap gap-2 text-sm font-semibold text-[#004C25]">
           <li class="rounded-full bg-[#eaf3e4] px-3 py-1.5">30 minutes</li>
-          <li class="rounded-full bg-[#eaf3e4] px-3 py-1.5">Weekdays, 1:30–3:30 PM (PH time)</li>
+          <li class="rounded-full bg-[#eaf3e4] px-3 py-1.5">Weekdays, 1:00–3:00 PM (PH time)</li>
           <li class="rounded-full bg-[#eaf3e4] px-3 py-1.5">Free</li>
         </ul>
         <h2 class="mt-8 text-lg font-bold">What to expect</h2>
@@ -80,7 +80,7 @@ const expect = [
             <>
               <h2 class="text-2xl font-bold">Pick a time</h2>
               <p class="mt-1 mb-5 text-muted">
-                Weekdays, 1:30–3:30 PM (PH time), on Google Meet. You’ll get a confirmation and a reminder by email.
+                Weekdays, 1:00–3:00 PM (PH time), on Google Meet. Google emails you a confirmation with the Meet link.
               </p>
               {/* Google Calendar appointment schedule, embedded as-is (Google's own booking page). */}
               <iframe
@@ -102,7 +102,7 @@ const expect = [
             <>
               <h2 class="text-2xl font-bold">Request your Business Check-up</h2>
               <p class="mt-1 mb-5 text-muted">
-                Send us a short note and we’ll reply with a weekday slot between 1:30 and 3:30 PM (PH time), on Google
+                Send us a short note and we’ll reply with a weekday slot between 1:00 and 3:00 PM (PH time), on Google
                 Meet.
               </p>
               <RequestByEmail

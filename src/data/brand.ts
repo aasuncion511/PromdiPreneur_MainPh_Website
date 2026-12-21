@@ -213,16 +213,15 @@ export const DESTINATIONS: Record<DestinationId, Destination> = {
   },
   discoveryBooking: {
     goId: 'dst_diagnostic_booking', // same id as on the Discovery site
-    // Allan, 2026-12-19: GoHighLevel removed from the website. Bookings move to a Google Calendar appointment
-    // schedule ("Free 30-min Business Check-up", weekdays 1:30–3:30 PM PH). Paste its booking-page link here
-    // (https://calendar.app.google/... or https://calendar.google.com/calendar/appointments/schedules/...) and set
-    // FEATURES.bookingLive = true. Until then /diagnostic shows the email request form instead of a calendar.
-    url: null,
+    // Allan, 2026-12-21: his existing Google Calendar appointment schedule (short link
+    // https://calendar.app.google/M7bfaFdkjHmm2RdT6), 30-min Google Meet slots, weekdays 1:00–3:00 PM PH.
+    // The full schedules URL is used because only it can be embedded (?gv=true is added in diagnostic.astro).
+    url: 'https://calendar.google.com/calendar/appointments/schedules/AcZssZ1Otg8gBHSwSOQLwxQZkN_3IgKnNwK2zmxWBofMUIYBxDihiS-EkTT3qAMX8mT-CZO8E8p5OCw4',
     label: 'Book a free Business Check-up',
     event: 'diagnostic_booking_click',
     kind: 'google-calendar',
     forwardUtm: false,
-    status: 'pending',
+    status: 'verified',
   },
   discovery: {
     // Addendum 1 §2 (Allan, 2026-11-01): the free ~5-minute online Business Discovery lives on the Discovery site.
@@ -269,5 +268,5 @@ export const FEATURES = {
    */
   ebookLive: false,
   /** Google Calendar booking page verified and its URL set in DESTINATIONS.discoveryBooking. */
-  bookingLive: false,
+  bookingLive: true,
 } as const;
