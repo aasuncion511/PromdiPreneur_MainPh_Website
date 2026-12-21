@@ -97,9 +97,14 @@ writeFileSync(
     '/contact  /diagnostic  301',
     // Addendum 1: "Discovery" is now the online questionnaire; the 30-min session with Allan is the Diagnostic.
     '/discovery  /diagnostic  301',
-    // Rebuild v1 §4 (Allan, 2026-12-19): the flagship page moved; a short link for the seminar in emails and posts.
-    '/business-improvement  /manual-to-ai  301',
+    // Handoff v2.4 §4: Manual → AI is messaging only now. Every old flagship URL goes straight to the new page
+    // (no redirect chain). Short links for the seminar and the Academy in emails and posts.
+    '/manual-to-ai  /business-process-improvement  301',
+    '/manual-to-ai/  /business-process-improvement  301',
+    '/business-improvement  /business-process-improvement  301',
+    '/academy  /ai-leap-academy  301',
     '/go/dst_beyond_chatgpt  /beyond-chatgpt  302',
+    '/go/dst_academy  /ai-leap-academy  302',
     // Addendum 1 §3: outbound /go/<destination_id> links (302 so a destination can change without cache problems).
     ...goRedirects,
     '',

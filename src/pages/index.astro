@@ -38,7 +38,7 @@ const PROOF_FACTS = [
 
 <Layout metadata={metadata} services={services}>
   <!-- 1. Hero: Allan leading a room (historical photo; no client named). Photo fades into forest, copy on the right. -->
-  <section class="relative bg-[#0B3D2E] overflow-hidden" aria-labelledby="hero-title">
+  <section class="relative bg-[#004C25] overflow-hidden" aria-labelledby="hero-title">
     <div class="relative lg:absolute lg:inset-y-0 lg:left-0 lg:w-[56%]">
       <Image
         src={heroPhoto}
@@ -50,17 +50,17 @@ const PROOF_FACTS = [
         fetchpriority="high"
       />
       <div
-        class="hidden lg:block absolute inset-0 bg-gradient-to-l from-[#0B3D2E] from-[10%] via-[#0B3D2E]/75 via-[22%] to-transparent to-[42%]"
+        class="hidden lg:block absolute inset-0 bg-gradient-to-l from-[#004C25] from-[10%] via-[#004C25]/75 via-[22%] to-transparent to-[42%]"
         aria-hidden="true"
       >
       </div>
       <div
-        class="hidden lg:block absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#0B3D2E]/70 to-transparent"
+        class="hidden lg:block absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-[#004C25]/70 to-transparent"
         aria-hidden="true"
       >
       </div>
       <div
-        class="lg:hidden absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#0B3D2E] to-transparent"
+        class="lg:hidden absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#004C25] to-transparent"
         aria-hidden="true"
       >
       </div>
@@ -72,7 +72,7 @@ const PROOF_FACTS = [
           id="hero-title"
           class="mt-3 !text-white text-[2.5rem] sm:text-5xl lg:text-[3.25rem] font-bold tracking-[-0.025em] leading-[1.06]"
         >
-          You know AI can help your business. <span class="text-[#6CC24A]">I’ll show you where to start.</span>
+          You know AI can help your business. <span class="text-[#5FD68B]">I’ll show you where to start.</span>
         </h1>
         <p class="mt-6 text-lg md:text-xl leading-relaxed text-[#D7E6DE]">
           Most owners I meet want AI but don’t know where it fits. Usually the answer isn’t a new tool. It’s fixing how
@@ -89,7 +89,7 @@ const PROOF_FACTS = [
             href="/ai-check"
             data-event="ai_check_start"
             data-placement="home_hero"
-            class="btn-ghost-dark !bg-[#0B3D2E] hover:!bg-[#14513D] text-base md:text-lg !px-6 whitespace-nowrap"
+            class="btn-ghost-dark !bg-[#004C25] hover:!bg-[#14513D] text-base md:text-lg !px-6 whitespace-nowrap"
             >Take the 2-minute AI check</a
           >
         </div>
@@ -104,7 +104,7 @@ const PROOF_FACTS = [
       {
         PROOF_FACTS.map((f) => (
           <li class="py-6 sm:py-8 sm:px-8 first:sm:pl-0 last:sm:pr-0">
-            <p class="font-heading text-3xl md:text-[2.2rem] font-bold tracking-[-0.02em] text-[#0B3D2E] tabular-nums">
+            <p class="font-heading text-3xl md:text-[2.2rem] font-bold tracking-[-0.02em] text-[#004C25] tabular-nums">
               {f.figure}
             </p>
             <p class="mt-1.5 text-[15px] leading-snug text-[#4A564F]">{f.label}</p>

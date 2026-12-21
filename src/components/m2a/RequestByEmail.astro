@@ -19,14 +19,14 @@ const body = `Hello PromdiPreneur team,\n\n${fields.map((f) => `${f} `).join('\n
 const href = `mailto:${BRAND.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 ---
 
-<div class="rounded-2xl border border-[#e7eae4] bg-[#F4F4F0] p-6 md:p-8" data-request-by-email>
+<div class="rounded-2xl border border-[#e7eae4] bg-[#F7F7F3] p-6 md:p-8" data-request-by-email>
   {intro && <p class="text-lg">{intro}</p>}
   <p class={intro ? 'mt-4 font-semibold' : 'font-semibold'}>Please include:</p>
   <ul class="mt-3 grid gap-2 sm:grid-cols-2 text-[15px]">
     {
       fields.map((f) => (
         <li class="flex gap-2">
-          <span aria-hidden="true" class="text-[#6CC24A] font-bold">
+          <span aria-hidden="true" class="text-[#5FD68B] font-bold">
             ✓
           </span>
           {f.replace(/:$/, '')}
@@ -45,7 +45,7 @@ const href = `mailto:${BRAND.email}?subject=${encodeURIComponent(subject)}&body=
     <TrackedLink dest="messenger" placement={placement} class="btn btn-secondary">Message us on Messenger</TrackedLink>
   </div>
   <p class="mt-4 text-sm text-muted">
-    Or write to <a href={`mailto:${BRAND.email}`} class="underline text-[#0B3D2E]">{BRAND.email}</a>. We reply within
+    Or write to <a href={`mailto:${BRAND.email}`} class="underline text-[#004C25]">{BRAND.email}</a>. We reply within
     one business day.
   </p>
 </div>

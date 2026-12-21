@@ -21,7 +21,7 @@ const { title, start, steps, result, bar, captions = true, compact = false, clas
 const summary = `${title}: ${start.label}, ${start.title}. Then ${steps
   .map((s) => `${s.key} ${s.title}`)
   .join(', ')}. ${result.label}: ${result.title}. ${bar.replace(/\.$/, '')}.`;
-const arrow = 'jd-arrow shrink-0 self-center text-[#8B5E34]';
+const arrow = 'jd-arrow shrink-0 self-center text-[#754000]';
 ---
 
 <figure class:list={['jd m-0', className]} data-journey>
@@ -34,8 +34,8 @@ const arrow = 'jd-arrow shrink-0 self-center text-[#8B5E34]';
       ]}
       style="--i:0"
     >
-      <p class="font-heading text-sm font-semibold text-[#8B5E34]">{start.label}</p>
-      <p class="mt-1 font-heading text-lg font-extrabold text-[#0B3D2E]">{start.title}</p>
+      <p class="font-heading text-sm font-semibold text-[#754000]">{start.label}</p>
+      <p class="mt-1 font-heading text-lg font-extrabold text-[#004C25]">{start.title}</p>
       {captions && <p class="mt-1.5 text-[13.5px] leading-snug text-[#3E4A44]">{start.line}</p>}
     </div>
 
@@ -72,10 +72,10 @@ const arrow = 'jd-arrow shrink-0 self-center text-[#8B5E34]';
                 style={`--i:${i + 1}`}
               >
                 <p class="flex items-center gap-2">
-                  <span class="inline-grid place-items-center w-7 h-7 rounded-full bg-[#0B3D2E] text-white font-heading text-sm font-extrabold">
+                  <span class="inline-grid place-items-center w-7 h-7 rounded-full bg-[#004C25] text-white font-heading text-sm font-extrabold">
                     {s.key}
                   </span>
-                  <span class="font-heading text-lg font-extrabold text-[#0B3D2E]">{s.title}</span>
+                  <span class="font-heading text-lg font-extrabold text-[#004C25]">{s.title}</span>
                 </p>
                 {captions && <p class="mt-2 text-[13.5px] leading-snug text-[#3E4A44]">{s.line}</p>}
               </li>
@@ -84,7 +84,7 @@ const arrow = 'jd-arrow shrink-0 self-center text-[#8B5E34]';
         }
       </ol>
       <p
-        class="jd-card rounded-xl bg-[#0B3D2E] text-white text-center font-heading text-[13px] sm:text-sm font-bold tracking-wide px-4 py-2.5"
+        class="jd-card rounded-xl bg-[#004C25] text-white text-center font-heading text-[13px] sm:text-sm font-bold tracking-wide px-4 py-2.5"
         style={`--i:${steps.length + 1}`}
       >
         {bar}
@@ -101,9 +101,9 @@ const arrow = 'jd-arrow shrink-0 self-center text-[#8B5E34]';
       >
     </span>
 
-    <div class="jd-card rounded-2xl bg-[#0B3D2E] p-4 lg:w-[15%] flex flex-col" style={`--i:${steps.length + 2}`}>
+    <div class="jd-card rounded-2xl bg-[#004C25] p-4 lg:w-[15%] flex flex-col" style={`--i:${steps.length + 2}`}>
       <p class="font-heading text-sm font-semibold text-[#BFD8CC]">{result.label}</p>
-      <p class="mt-1 font-heading text-lg font-extrabold text-[#6CC24A]">{result.title}</p>
+      <p class="mt-1 font-heading text-lg font-extrabold text-[#5FD68B]">{result.title}</p>
       {captions && <p class="mt-1.5 text-[13.5px] leading-snug text-[#BFD8CC]">{result.line}</p>}
     </div>
   </div>
@@ -111,8 +111,10 @@ const arrow = 'jd-arrow shrink-0 self-center text-[#8B5E34]';
 
 <script>
   // Step-in on scroll. Without JS, or with reduced motion, the cards are simply visible (see tailwind.css).
-  const els = document.querySelectorAll<HTMLElement>('[data-journey]');
-  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // Runs on astro:page-load so it also works after a view transition.
+  const run = () => {
+    const els = document.querySelectorAll<HTMLElement>('[data-journey]:not(.jd-in):not(.jd-anim)');
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const io = new IntersectionObserver(
       (entries) =>
         entries.forEach((e) => {
@@ -129,5 +131,6 @@ const arrow = 'jd-arrow shrink-0 self-center text-[#8B5E34]';
       el.classList.add('jd-anim');
       io.observe(el);
     });
-  }
+  };
+  document.addEventListener('astro:page-load', run);
 </script>

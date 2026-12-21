@@ -1,5 +1,5 @@
 import { z, defineCollection } from 'astro:content';
-import { glob } from 'astro/loaders';
+import { file, glob } from 'astro/loaders';
 
 const metadataDefinition = () =>
   z
@@ -65,6 +65,98 @@ const postCollection = defineCollection({
   }),
 });
 
+// Handoff v2.4 §7A item 1: editable site content as typed collections. Every field is required unless marked
+// optional, and objects are strict, so the build fails when an entry is missing a field or has a typo'd key.
+const status = z.enum(['available', 'planned']);
+
+const academyModules = defineCollection({
+  loader: file('src/content/data/academy-modules.json'),
+  schema: z
+    .object({
+      track: z.enum(['foundation', 'chatgpt', 'claude']),
+      order: z.number().int().positive(),
+      title: z.string().min(1),
+      produce: z.string().min(1),
+      status,
+    })
+    .strict(),
+});
+
+const academyLabs = defineCollection({
+  loader: file('src/content/data/academy-labs.json'),
+  schema: z
+    .object({
+      order: z.number().int().positive(),
+      title: z.string().min(1),
+      line: z.string().min(1),
+      icon: z.string().startsWith('tabler:'),
+      status,
+    })
+    .strict(),
+});
+
+const academyFacts = defineCollection({
+  loader: file('src/content/data/academy-facts.json'),
+  schema: z
+    .object({
+      name: z.string(),
+      price: z.number().positive(),
+      currency: z.literal('PHP'),
+      vatInclusive: z.boolean(),
+      seatsMin: z.number().int(),
+      seatsMax: z.number().int(),
+      accessDays: z.number().int(),
+      accessMonths: z.number().int(),
+      workingDays: z.number().int(),
+      hoursPerMonth: z.number().int(),
+      enrollEmail: z.string().email(),
+      tracks: z.array(
+        z.object({ id: z.string(), name: z.string(), label: z.string(), note: z.string() }).strict()
+      ),
+      inclusions: z.array(z.object({ text: z.string(), status }).strict()).min(1),
+      notIncluded: z.array(z.string()).min(1),
+      rubric: z.array(z.object({ label: z.string(), points: z.number().int() }).strict()).min(1),
+      passMark: z.number().int(),
+    })
+    .strict(),
+});
+
+const caseStudies = defineCollection({
+  loader: file('src/content/data/case-studies.json'),
+  schema: z
+    .object({
+      order: z.number().int(),
+      label: z.string(),
+      title: z.string(),
+      summary: z.string(),
+      steps: z.array(z.object({ label: z.string(), text: z.string() }).strict()),
+      kind: z.enum(['client', 'own', 'track']),
+      note: z.string().optional(),
+      stat: z.string().optional(),
+      statLine: z.string().optional(),
+      link: z.string().optional(),
+      linkText: z.string().optional(),
+    })
+    .strict(),
+});
+
+const faqs = defineCollection({
+  loader: file('src/content/data/faqs.json'),
+  schema: z
+    .object({
+      page: z.enum(['home', 'academy']),
+      order: z.number().int(),
+      q: z.string().min(1),
+      a: z.string().min(1),
+    })
+    .strict(),
+});
+
 export const collections = {
   post: postCollection,
+  academyModules,
+  academyLabs,
+  academyFacts,
+  caseStudies,
+  faqs,
 };

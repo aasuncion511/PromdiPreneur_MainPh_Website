@@ -10,14 +10,14 @@ import { SELF_CHECK, SEMINAR_URL, CTA_M2A } from '~/data/offers';
       SELF_CHECK.map((q, i) => (
         <li>
           <fieldset class="m-0 p-0 border-0">
-            <legend class="font-semibold text-[#0B3D2E]">
-              <span class="font-heading text-[#8B5E34] mr-1">{i + 1}.</span>
+            <legend class="font-semibold text-[#004C25]">
+              <span class="font-heading text-[#754000] mr-1">{i + 1}.</span>
               {q.q}
             </legend>
             <div class="mt-2 flex gap-3">
               {['Yes', 'No'].map((a) => (
-                <label class="inline-flex items-center gap-2 min-h-[44px] rounded-full border border-[#cdd4cb] px-4 cursor-pointer has-[:checked]:border-[#0B3D2E] has-[:checked]:bg-[#eaf3e4]">
-                  <input type="radio" name={`q${i}`} value={a.toLowerCase()} class="w-5 h-5 accent-[#0B3D2E]" />
+                <label class="inline-flex items-center gap-2 min-h-[44px] rounded-full border border-[#cdd4cb] px-4 cursor-pointer has-[:checked]:border-[#004C25] has-[:checked]:bg-[#eaf3e4]">
+                  <input type="radio" name={`q${i}`} value={a.toLowerCase()} class="w-5 h-5 accent-[#004C25]" />
                   {a}
                 </label>
               ))}
@@ -32,9 +32,9 @@ import { SELF_CHECK, SEMINAR_URL, CTA_M2A } from '~/data/offers';
     Please answer all four questions.
   </p>
   <div id="pp-selfcheck-result" role="status" aria-live="polite" class="mt-5" tabindex="-1">
-    <div class="hidden rounded-xl bg-[#0B3D2E] text-[#BFD8CC] p-5 md:p-6" data-result>
+    <div class="hidden rounded-xl bg-[#004C25] text-[#BFD8CC] p-5 md:p-6" data-result>
       <p class="text-lg">
-        Your best starting point is <strong class="text-[#6CC24A]" data-stage></strong>. Let’s confirm it at a free
+        Your best starting point is <strong class="text-[#5FD68B]" data-stage></strong>. Let’s confirm it at a free
         Beyond ChatGPT seminar.
       </p>
       <a

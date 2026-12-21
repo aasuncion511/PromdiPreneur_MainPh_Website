@@ -6,7 +6,7 @@ import JsonLd from '~/components/m2a/JsonLd.astro';
 import TrackedLink from '~/components/promdi/TrackedLink.astro';
 import { Icon } from 'astro-icon/components';
 import { CTA_V2 } from '~/data/brand';
-import { CHECKUP_URL, CTA_M2A } from '~/data/offers';
+import { CTA_M2A, SEMINAR_URL } from '~/data/offers';
 
 import type { MetaData } from '~/types';
 
@@ -14,18 +14,30 @@ export interface Props {
   metadata?: MetaData;
   /** JSON-LD Service entries for program pages (Organization is always included). */
   services?: { name: string; description: string; url: string }[];
+  /** Extra JSON-LD nodes (Course, FAQPage, free-offer Service) for this page. */
+  schema?: Record<string, unknown>[];
+  /** Override the phone sticky bar's main button (e.g. the Academy inquiry). */
+  sticky?: { text: string; href: string; event: string; messenger?: boolean };
 }
 
 // Preview builds (PUBLIC_PREVIEW=1, set for Netlify deploy previews/branch deploys) are never indexable.
 const preview = import.meta.env.PUBLIC_PREVIEW === '1';
-const { metadata = {}, services = [] } = Astro.props;
+const { metadata = {}, services = [], schema = [] } = Astro.props;
+// Handoff v2.4 §8: Beyond ChatGPT is the primary corporate CTA, so it leads the phone bar too.
+const sticky = {
+  text: CTA_M2A.short,
+  href: SEMINAR_URL,
+  event: 'cta_beyond_chatgpt_click',
+  messenger: true,
+  ...Astro.props.sticky,
+};
 // Sticky bottom bar on phones (Website v2 §4). Hidden on thank-you pages, where the visitor already acted.
 const showSticky = !/thank-you/.test(Astro.url.pathname);
 const meta: MetaData = preview ? { ...metadata, robots: { index: false, follow: false } } : metadata;
 ---
 
 <Layout metadata={meta}>
-  <JsonLd services={services} slot="head" />
+  <JsonLd services={services} schema={schema} slot="head" />
   {
     preview && (
       <div
@@ -39,7 +51,7 @@ const meta: MetaData = preview ? { ...metadata, robots: { index: false, follow: 
   <a href="#main" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn-primary"
     >Skip to content</a
   >
-  <Header />
+  <Header transition:animate="none" />
   <main id="main" tabindex="-1" class="outline-none">
     <slot />
   </main>
@@ -48,42 +60,54 @@ const meta: MetaData = preview ? { ...metadata, robots: { index: false, follow: 
     showSticky && (
       <>
         <div class="h-20 xl:hidden" aria-hidden="true" />
-        {/* Rebuild v1: sticky bottom bar on phones and tablets — Message us · Free 30-min check-up (not a popup) */}
+        {/* Handoff v2.4: sticky bottom bar on phones and tablets (not a popup). */}
         <aside
           id="sticky-bar"
           aria-label="Quick contact"
           class="xl:hidden fixed motion-safe:transition-transform motion-safe:duration-300 inset-x-0 bottom-0 z-30 flex gap-2 border-t border-[#E3E6DF] bg-white/95 px-3 pt-2.5 pb-[calc(0.625rem+env(safe-area-inset-bottom))] shadow-[0_-6px_20px_rgba(0,0,0,.08)]"
         >
-          <TrackedLink
-            dest="messenger"
-            placement="sticky_mobile"
-            class="btn flex-1 !px-3 !py-2.5 gap-2 text-[15px] bg-white"
-          >
-            <Icon name="tabler:brand-messenger" class="w-5 h-5" aria-hidden="true" />
-            {CTA_V2.messengerShort}
-          </TrackedLink>
+          {sticky.messenger && (
+            <TrackedLink
+              dest="messenger"
+              placement="sticky_mobile"
+              class="btn flex-1 !px-3 !py-2.5 gap-2 text-[15px] bg-white"
+            >
+              <Icon name="tabler:brand-messenger" class="w-5 h-5" aria-hidden="true" />
+              {CTA_V2.messengerShort}
+            </TrackedLink>
+          )}
           <a
-            href={CHECKUP_URL}
-            data-event="checkup_click"
+            href={sticky.href}
+            data-event={sticky.event}
             data-placement="sticky_mobile"
             class="btn-bright flex-[1.4] !px-3 !py-2.5 text-[15px]"
           >
-            {CTA_M2A.checkup}
+            {sticky.text}
           </a>
         </aside>
       </>
     )
   }
   <script is:inline>
+    // Hide the phone bar while the hero's own buttons are on screen. Re-run after each view transition.
     (() => {
-      const bar = document.getElementById('sticky-bar');
-      const hero = document.getElementById('hero-ctas');
-      if (!bar || !hero || !('IntersectionObserver' in window)) return;
-      const set = (hidden) => {
-        bar.style.transform = hidden ? 'translateY(110%)' : '';
-        bar.inert = hidden;
+      if (window.__ppSticky) return;
+      window.__ppSticky = true;
+      let io;
+      const init = () => {
+        io?.disconnect();
+        const bar = document.getElementById('sticky-bar');
+        const hero = document.getElementById('hero-ctas');
+        if (!bar || !hero || !('IntersectionObserver' in window)) return;
+        const set = (hidden) => {
+          bar.style.transform = hidden ? 'translateY(110%)' : '';
+          bar.inert = hidden;
+        };
+        io = new IntersectionObserver(([e]) => set(e.isIntersecting || e.boundingClientRect.top > 0));
+        io.observe(hero);
       };
-      new IntersectionObserver(([e]) => set(e.isIntersecting || e.boundingClientRect.top > 0)).observe(hero);
+      init();
+      document.addEventListener('astro:page-load', init);
     })();
   </script>
 </Layout>

@@ -13,7 +13,7 @@ import freshCrew from '~/assets/images/hub/fresh-start-steam-clean.webp';
 const wrap = 'max-w-[1120px] mx-auto px-5 sm:px-8';
 const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.02em] text-[#10241C]';
 const lead = 'text-lg md:text-[1.2rem] leading-relaxed text-[#3E4A44]';
-const label = 'text-sm font-semibold text-[#8B5E34]';
+const label = 'text-sm font-semibold text-[#754000]';
 
 const THOUGHTS = [
   'Gusto namin gumamit ng AI. Pero saan ba kami magsisimula?',
@@ -113,15 +113,15 @@ const STORY = [
     <ul class="mt-10 grid sm:grid-cols-2 gap-4 m-0 p-0 list-none">
       {
         THOUGHTS.map((t) => (
-          <li class="rounded-2xl bg-[#F4F4F0] p-6 md:p-7">
-            <Icon name="tabler:quote" class="w-6 h-6 text-[#6CC24A]" aria-hidden="true" />
+          <li class="rounded-2xl bg-[#F7F7F3] p-6 md:p-7">
+            <Icon name="tabler:quote" class="w-6 h-6 text-[#5FD68B]" aria-hidden="true" />
             <p class="mt-3 font-heading text-lg md:text-xl font-semibold leading-snug text-[#10241C]">{t}</p>
           </li>
         ))
       }
     </ul>
     <div class="mt-12 grid lg:grid-cols-[1fr_1fr] gap-8 lg:gap-16 items-start">
-      <p class="font-heading text-2xl md:text-[1.9rem] leading-[1.2] font-bold tracking-[-0.015em] text-[#0B3D2E]">
+      <p class="font-heading text-2xl md:text-[1.9rem] leading-[1.2] font-bold tracking-[-0.015em] text-[#004C25]">
         If that sounds like you, the problem isn’t AI. It’s how the work runs today.
       </p>
       <p class={lead}>
@@ -134,18 +134,18 @@ const STORY = [
 </section>
 
 <!-- Free insight: the "virtual Allan" giving value before any call -->
-<section class="bg-[#F4F4F0] py-20 md:py-28" aria-labelledby="s-insights">
+<section class="bg-[#F7F7F3] py-20 md:py-28" aria-labelledby="s-insights">
   <div class={wrap}>
     <h2 id="s-insights" class={`${h2} max-w-3xl`}>Three things I tell every owner before they spend on AI</h2>
     <ol class="mt-12 grid md:grid-cols-3 gap-10 md:gap-8 m-0 p-0 list-none">
       {
         INSIGHTS.map((i) => (
-          <li class="border-t-2 border-[#6CC24A] pt-5">
-            <p class="font-heading text-[2.2rem] font-bold leading-none text-[#0B3D2E] tabular-nums">{i.n}</p>
+          <li class="border-t-2 border-[#18B957] pt-5">
+            <p class="font-heading text-[2.2rem] font-bold leading-none text-[#004C25] tabular-nums">{i.n}</p>
             <h3 class="mt-4 text-xl font-bold text-[#10241C]">{i.t}</h3>
             <p class="mt-3 text-[17px] leading-relaxed text-[#3E4A44]">{i.b}</p>
             <p class="mt-4 text-[15.5px] leading-relaxed text-[#26352E]">
-              <span class="font-semibold text-[#8B5E34]">Typical first win:</span> {i.w}
+              <span class="font-semibold text-[#754000]">Typical first win:</span> {i.w}
             </p>
           </li>
         ))
@@ -159,7 +159,7 @@ const STORY = [
   <div class={`${wrap} grid lg:grid-cols-[1.05fr_1fr] gap-12 lg:gap-16 items-center`}>
     <div>
       <h2 id="s-check" class={h2}>
-        Where should AI start in your business? <span class="text-[#3D8A2A]">Find out in 2 minutes.</span>
+        Where should AI start in your business? <span class="text-[#0E7A3A]">Find out in 2 minutes.</span>
       </h2>
       <p class={`mt-5 ${lead}`}>
         Answer 8 quick questions. You see your score right away, and I send you my readout: what to fix first, and where
@@ -167,10 +167,10 @@ const STORY = [
       </p>
       <p class="mt-4 text-[15px] text-[#4A564F]">Free. No sign-up to see your score.</p>
     </div>
-    <div class="rounded-3xl bg-[#0B3D2E] p-6 md:p-8">
+    <div class="rounded-3xl bg-[#004C25] p-6 md:p-8">
       <p class="text-sm font-semibold text-[#A9C7B8]">AI readiness check · Question 1 of 8</p>
       <div class="mt-2 h-1.5 rounded-full bg-[#14513D]">
-        <div class="h-full w-[12%] rounded-full bg-[#6CC24A]"></div>
+        <div class="h-full w-[12%] rounded-full bg-[#18B957]"></div>
       </div>
       <p class="mt-6 font-heading text-xl md:text-2xl font-bold leading-snug text-white">
         Could your business run a full week without you, with no drop in quality?
@@ -186,7 +186,7 @@ const STORY = [
               href={`/ai-check?q0=${a.v}`}
               data-event="ai_check_start"
               data-placement="home_check"
-              class="rounded-xl border border-[#2C5E4C] px-4 py-3.5 text-[16px] text-[#E4EFE8] hover:border-[#6CC24A] hover:bg-[#14513D] transition-colors"
+              class="rounded-xl border border-[#2C5E4C] px-4 py-3.5 text-[16px] text-[#E4EFE8] hover:border-[#18B957] hover:bg-[#14513D] transition-colors"
             >
               {a.t}
             </a>
@@ -198,7 +198,7 @@ const STORY = [
 </section>
 
 <!-- How I work: Manual → AI in first person -->
-<section class="bg-[#F4F4F0] py-20 md:py-28" aria-labelledby="s-steps">
+<section class="bg-[#F7F7F3] py-20 md:py-28" aria-labelledby="s-steps">
   <div class={wrap}>
     <h2 id="s-steps" class={`${h2} max-w-2xl`}>How I’ll work with you</h2>
     <p class={`mt-5 max-w-2xl ${lead}`}>
@@ -212,7 +212,7 @@ const STORY = [
             <h3 class="mt-1 text-2xl font-bold text-[#10241C]">{s.t}</h3>
             <p class="mt-3 text-[17px] leading-relaxed text-[#3E4A44]">{s.b}</p>
             <p class="mt-3 text-[15.5px] leading-relaxed text-[#26352E]">
-              <span class="font-semibold text-[#0B3D2E]">You get:</span> {s.g}
+              <span class="font-semibold text-[#004C25]">You get:</span> {s.g}
             </p>
           </li>
         ))
@@ -227,7 +227,7 @@ const STORY = [
         {
           RULES.map((r) => (
             <li class="flex gap-3">
-              <Icon name="tabler:circle-check" class="w-6 h-6 shrink-0 text-[#3D8A2A]" aria-hidden="true" />
+              <Icon name="tabler:circle-check" class="w-6 h-6 shrink-0 text-[#0E7A3A]" aria-hidden="true" />
               <div>
                 <p class="font-semibold text-[#10241C]">{r.t}</p>
                 <p class="mt-1 text-[15.5px] leading-relaxed text-[#3E4A44]">{r.b}</p>
@@ -292,7 +292,7 @@ const STORY = [
           />
           <div>
             <h3 class="text-lg font-bold text-[#10241C]">{c.t}</h3>
-            <p class="mt-0.5 text-sm font-semibold text-[#8B5E34]">{c.m}</p>
+            <p class="mt-0.5 text-sm font-semibold text-[#754000]">{c.m}</p>
             <p class="mt-2 text-[15.5px] leading-relaxed text-[#3E4A44]">{c.b}</p>
           </div>
         </article>
@@ -302,7 +302,7 @@ const STORY = [
 </section>
 
 <!-- My story -->
-<section class="bg-[#F4F4F0] py-20 md:py-28" aria-labelledby="s-story">
+<section class="bg-[#F7F7F3] py-20 md:py-28" aria-labelledby="s-story">
   <div class={`${wrap} grid md:grid-cols-[340px_1fr] gap-10 md:gap-14 items-center`}>
     <Image
       src={portrait}
@@ -323,7 +323,7 @@ const STORY = [
         {
           STORY.map((line) => (
             <li class="flex items-start gap-3 text-[16.5px] text-[#26352E]">
-              <span class="mt-[9px] w-2 h-2 shrink-0 rounded-full bg-[#6CC24A]" aria-hidden="true" />
+              <span class="mt-[9px] w-2 h-2 shrink-0 rounded-full bg-[#18B957]" aria-hidden="true" />
               <span>{line}</span>
             </li>
           ))
@@ -355,7 +355,7 @@ const STORY = [
               {f.q}
               <Icon
                 name="tabler:plus"
-                class="mt-1 w-5 h-5 shrink-0 text-[#3D8A2A] transition-transform group-open:rotate-45"
+                class="mt-1 w-5 h-5 shrink-0 text-[#0E7A3A] transition-transform group-open:rotate-45"
                 aria-hidden="true"
               />
             </summary>
@@ -368,9 +368,9 @@ const STORY = [
 </section>
 
 <!-- Final CTA -->
-<section class="bg-[#F4F4F0] py-20 md:py-24" aria-labelledby="s-cta">
+<section class="bg-[#F7F7F3] py-20 md:py-24" aria-labelledby="s-cta">
   <div class={wrap}>
-    <div class="rounded-3xl bg-[#0B3D2E] px-6 py-12 md:px-14 md:py-16">
+    <div class="rounded-3xl bg-[#004C25] px-6 py-12 md:px-14 md:py-16">
       <h2
         id="s-cta"
         class="!text-white text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.02em] max-w-2xl"

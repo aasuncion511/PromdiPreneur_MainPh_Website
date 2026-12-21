@@ -72,14 +72,14 @@ const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.0
     >
   </PageHero>
 
-  <section class="bg-[#F4F4F0] py-20 md:py-28" aria-labelledby="see-title">
+  <section class="bg-[#F7F7F3] py-20 md:py-28" aria-labelledby="see-title">
     <div class={wrap}>
       <h2 id="see-title" class={h2}>A practical preview, in plain language</h2>
       <ul class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-4 m-0 p-0 list-none">
         {
           SEMINAR_SEES.map((s) => (
             <li class="rounded-2xl bg-white border border-[#E6E6E1] p-6">
-              <Icon name={s.icon} class="w-8 h-8 text-[#0B3D2E]" aria-hidden="true" />
+              <Icon name={s.icon} class="w-8 h-8 text-[#004C25]" aria-hidden="true" />
               <h3 class="mt-4 text-xl font-extrabold">{s.title}</h3>
               <p class="mt-2">{s.line}</p>
             </li>
@@ -100,19 +100,19 @@ const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.0
           multi-site service companies.
         </p>
       </div>
-      <ol class="relative m-0 p-0 list-none border-l-[3px] border-[#6CC24A] ml-2">
+      <ol class="relative m-0 p-0 list-none border-l-[3px] border-[#18B957] ml-2">
         {
           SEMINAR_AGENDA.map((a, i) => (
             <li class="relative pl-7 pb-6 last:pb-0">
               <span
-                class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-[#0B3D2E] border-4 border-white"
+                class="absolute -left-[11px] top-1 w-5 h-5 rounded-full bg-[#004C25] border-4 border-white"
                 aria-hidden="true"
               />
               <p class="flex flex-wrap items-baseline gap-x-3">
-                <span class="font-heading text-lg font-extrabold text-[#0B3D2E]">
+                <span class="font-heading text-lg font-extrabold text-[#004C25]">
                   {i + 1}. {a.title}
                 </span>
-                <span class="font-heading text-sm font-bold text-[#8B5E34]">{a.min} min</span>
+                <span class="font-heading text-sm font-bold text-[#754000]">{a.min} min</span>
               </p>
             </li>
           ))
@@ -121,7 +121,7 @@ const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.0
     </div>
   </section>
 
-  <section id="request" class="bg-[#F4F4F0] py-20 md:py-28" aria-labelledby="request-title">
+  <section id="request" class="bg-[#F7F7F3] py-20 md:py-28" aria-labelledby="request-title">
     <div class="max-w-3xl mx-auto px-4 sm:px-6">
       <h2 id="request-title" class={h2}>Request your free seminar</h2>
       <p class="mt-4 text-lg">
@@ -129,14 +129,14 @@ const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.0
       </p>
       <ol class="mt-6 m-0 p-0 list-none grid sm:grid-cols-3 gap-3">
         <li class="rounded-2xl bg-[#eaf3e4] p-4">
-          <span class="block font-heading text-sm font-bold text-[#8B5E34]">1</span>Request a date. It takes 2 minutes.
+          <span class="block font-heading text-sm font-bold text-[#754000]">1</span>Request a date. It takes 2 minutes.
         </li>
         <li class="rounded-2xl bg-[#eaf3e4] p-4">
-          <span class="block font-heading text-sm font-bold text-[#8B5E34]">2</span>We confirm the date and format
+          <span class="block font-heading text-sm font-bold text-[#754000]">2</span>We confirm the date and format
           within one business day.
         </li>
         <li class="rounded-2xl bg-[#eaf3e4] p-4">
-          <span class="block font-heading text-sm font-bold text-[#8B5E34]">3</span>We run the seminar on-site or online
+          <span class="block font-heading text-sm font-bold text-[#754000]">3</span>We run the seminar on-site or online
           for your board.
         </li>
       </ol>
@@ -173,7 +173,7 @@ const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.0
       <h2 id="after-title" class={`${h2} max-w-3xl`}>Most organizations leave with a clear first step</h2>
       <p class="mt-4 text-lg max-w-3xl">If you want help, we’ll show you two ways forward. No obligation.</p>
       <ul class="mt-8 grid md:grid-cols-2 gap-4 m-0 p-0 list-none">
-        <li class="rounded-2xl bg-[#0B3D2E] text-[#e4efe9] p-6">
+        <li class="rounded-2xl bg-[#004C25] text-[#e4efe9] p-6">
           <p class="font-heading text-sm font-bold text-[#E2C29B]">Full program</p>
           <a
             href="/manual-to-ai"
@@ -185,12 +185,12 @@ const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.0
           <p class="mt-2">Review → Fix → Plan → Automate</p>
         </li>
         <li class="rounded-2xl bg-white border border-[#E6E6E1] p-6">
-          <p class="font-heading text-sm font-bold text-[#8B5E34]">AI training only</p>
+          <p class="font-heading text-sm font-bold text-[#754000]">AI training only</p>
           <a
             href="/ai-leap"
             data-event="leap_click"
             data-placement="seminar_after"
-            class="mt-1 block font-heading text-2xl font-extrabold text-[#0B3D2E] underline-offset-4 hover:underline"
+            class="mt-1 block font-heading text-2xl font-extrabold text-[#004C25] underline-offset-4 hover:underline"
             >AI LEAP</a
           >
           <p class="mt-2">Learn → Equip → Automate → Partner</p>
