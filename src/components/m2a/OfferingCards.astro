@@ -19,7 +19,6 @@ const CARDS = [
     cta: 'See Process Improvement',
     href: BPI_URL,
     icon: 'tabler:route',
-    price: false,
   },
   {
     n: '02',
@@ -31,19 +30,17 @@ const CARDS = [
     cta: 'See the AI LEAP Program',
     href: LEAP_URL,
     icon: 'tabler:stairs-up',
-    price: false,
   },
   {
     n: '03',
     offering: 'ai_leap_academy',
     title: 'AI LEAP Academy',
     lead: 'Train your people to use AI well.',
-    body: `Recorded ChatGPT and Claude courses with practice, tests and real work tasks. ${a.priceLabel} per employee, ${a.accessMonths} months of access.`,
+    body: `Recorded ChatGPT and Claude courses with practice, tests and real work tasks. ${a.accessMonths} months of access per employee.`,
     best: 'HR and L&D teams building AI skills across the workforce.',
     cta: 'See the Academy',
     href: ACADEMY_URL,
     icon: 'tabler:school',
-    price: true,
   },
 ];
 ---
@@ -51,10 +48,7 @@ const CARDS = [
 <ul class="grid md:grid-cols-3 gap-5 m-0 p-0 list-none">
   {
     CARDS.map((c) => (
-      <li
-        class="pp-card flex flex-col p-6 md:p-7 border-t-4 !border-t-[#18B957]"
-        data-price-ok={c.price ? '' : undefined}
-      >
+      <li class="pp-card flex flex-col p-6 md:p-7 border-t-4 !border-t-[#18B957]">
         <div class="flex items-center justify-between">
           <Icon name={c.icon} class="w-8 h-8 text-[#004C25]" aria-hidden="true" />
           <span class="font-heading text-sm font-bold text-[#754000] tabular-nums">{c.n}</span>

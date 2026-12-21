@@ -8,8 +8,7 @@ import ProgramVsAcademy from '~/components/m2a/ProgramVsAcademy.astro';
 import LearningCycle from '~/components/academy/LearningCycle.astro';
 import CurriculumAccordion from '~/components/academy/CurriculumAccordion.astro';
 import RubricBars from '~/components/academy/RubricBars.astro';
-import ValueCalculator from '~/components/academy/ValueCalculator.astro';
-import PricingCard from '~/components/academy/PricingCard.astro';
+import SeatsCard from '~/components/academy/SeatsCard.astro';
 import AcademyInquiry from '~/components/academy/AcademyInquiry.astro';
 import classPhoto from '~/assets/images/rebuild/training/class-orange-chairs.jpg';
 import portrait from '~/assets/images/rebuild/allan-portrait-studio.jpg';
@@ -29,7 +28,7 @@ const site = 'https://promdipreneur.com';
 const metadata = {
   title: 'AI LEAP Academy | ChatGPT and Claude Training for Your Employees | PromdiPreneur',
   ignoreTitleTemplate: true,
-  description: `Recorded, self-paced ChatGPT and Claude courses built for Philippine workplaces. Practice, tests and real work tasks. ${a.priceLabel} per employee, ${a.accessMonths} months of access.`,
+  description: `Recorded, self-paced ChatGPT and Claude courses built for Philippine workplaces. Practice, tests and real work tasks. ${a.accessMonths} months of access per employee.`,
   openGraph: { images: [{ url: '~/assets/images/og/ai-leap-academy.png', width: 1200, height: 630 }] },
 };
 const schema = [
@@ -45,12 +44,9 @@ const schema = [
     hasCourseInstance: { '@type': 'CourseInstance', courseMode: 'online' },
     offers: {
       '@type': 'Offer',
-      price: a.price,
-      priceCurrency: a.currency,
       category: 'Paid',
       availability: 'https://schema.org/InStock',
       url: `${site}/ai-leap-academy#inquire`,
-      eligibleQuantity: { '@type': 'QuantitativeValue', minValue: a.seatsMin, maxValue: a.seatsMax },
     },
   },
   {
@@ -191,10 +187,8 @@ const band = 'py-20 md:py-28';
       Recorded, self-paced ChatGPT and Claude courses built for Philippine workplaces. Your employees learn by doing
       real work tasks, then prove they can.
     </p>
-    <ul class="mt-6 flex flex-wrap gap-2 m-0 p-0 list-none" data-price-ok>
-      <li class="rounded-full bg-[#18B957] text-[#003A1C] font-heading font-bold px-4 py-2">
-        {a.priceLabel} per employee
-      </li>
+    <ul class="mt-6 flex flex-wrap gap-2 m-0 p-0 list-none">
+      <li class="rounded-full bg-[#18B957] text-[#003A1C] font-heading font-bold px-4 py-2">Recorded, self-paced</li>
       <li class="rounded-full bg-white/10 border border-white/25 text-white font-heading font-bold px-4 py-2">
         {a.accessMonths} months of access
       </li>
@@ -423,26 +417,13 @@ const band = 'py-20 md:py-28';
     </div>
   </section>
 
-  <!-- 9. Value calculator -->
-  <section class={`bg-white ${band}`} aria-labelledby="ac-value">
-    <div class={wrap}>
-      <p class={eyebrow}>What’s it worth?</p>
-      <h2 id="ac-value" class={`${h2} mt-3`}>Small daily gains <span class="pp-accent">add up fast.</span></h2>
-      <div class="mt-10">
-        <ValueCalculator price={a.price} workingDays={a.workingDays} hoursPerMonth={a.hoursPerMonth} />
-      </div>
-    </div>
-  </section>
-
-  <!-- 10. Pricing -->
+  <!-- 10. Seats -->
   <section id="pricing" class={`bg-[#F7F7F3] ${band}`} aria-labelledby="ac-pricing">
     <div class={wrap}>
-      <p class={eyebrow}>Pricing</p>
+      <p class={eyebrow}>Seats</p>
       <h2 id="ac-pricing" class={`${h2} mt-3`}>One seat. <span class="pp-accent">Both tracks.</span></h2>
       <div class="mt-10">
-        <PricingCard
-          priceLabel={a.priceLabel}
-          seatsLabel={a.seatsLabel}
+        <SeatsCard
           accessDays={a.accessDays}
           accessMonths={a.accessMonths}
           inclusions={a.inclusions}

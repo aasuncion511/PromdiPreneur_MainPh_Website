@@ -28,7 +28,7 @@ const RULES = [
 // Handoff v2.4 guardrail 2: the only public price is the AI LEAP Academy's, held as a number in
 // src/content/data/academy-facts.json and formatted by peso() in src/lib/academy.ts. Source files may not contain a
 // ₱ amount at all; the built site is checked by the stricter dist/ price rule below.
-const stripPricing = (f, text) => (f.endsWith('.html') ? '' : text.replace(/₱4,820/g, ''));
+const stripPricing = (f, text) => (f.endsWith('.html') ? '' : text);
 const TEXT = new Set(['.html', '.js', '.css', '.txt', '.xml', '.astro', '.ts', '.md', '.mjs']);
 const walk = (d) =>
   readdirSync(d).flatMap((f) => {
@@ -63,28 +63,18 @@ for (const dir of ['dist', 'src']) {
 
 const pages = walk(join(root, 'dist')).filter((f) => f.endsWith('.html'));
 
-// Handoff v2.4 §9 item 2: the built site may show only the Academy's ₱4,820. The one exception is the labelled
-// "Illustrative only" value calculator on /ai-leap-academy (§5.4 requires its worked example), which sits between
-// data-vc and data-vc-end and is reported separately so Allan can see it.
-const APPROVED = new Set(['₱4,820']);
+// Allan, 21 Dec 2026 (overrides handoff v2.4 §9 item 2): no prices anywhere on the built site.
+const APPROVED = new Set(); // Allan, 21 Dec 2026: no prices anywhere on the site.
 const badPrices = [];
-const illustrative = new Set();
 for (const f of pages) {
   if (LEGACY_RE.test(relative(root, f))) continue;
-  let html = readFileSync(f, 'utf8').replace(/<script[\s\S]*?<\/script>/g, '');
-  html = html.replace(/data-vc[\s>="][\s\S]*?data-vc-end/g, (m) => {
-    for (const p of m.matchAll(/₱\s?[\d,]+/g)) illustrative.add(p[0].replace(/,$/, ''));
-    return '';
-  });
+  const html = readFileSync(f, 'utf8').replace(/<script[\s\S]*?<\/script>/g, '');
   for (const m of html.matchAll(/₱\s?[\d,]+/g))
     if (!APPROVED.has(m[0].replace(/\s/, '').replace(/,$/, ''))) badPrices.push(`${relative(root, f)} -> ${m[0]}`);
   for (const m of html.matchAll(/\bPHP\s?[\d,]+/g)) badPrices.push(`${relative(root, f)} -> ${m[0]}`);
 }
-console.log(
-  `${badPrices.length ? 'FAIL' : 'PASS'}  dist/: no ₱ amount except the Academy's ₱4,820 (${badPrices.length})`
-);
+console.log(`${badPrices.length ? 'FAIL' : 'PASS'}  dist/: no ₱ or PHP amount anywhere (${badPrices.length})`);
 badPrices.slice(0, 15).forEach((h) => console.log('      ' + h));
-console.log(`INFO  dist/: illustrative calculator amounts (labelled): ${[...illustrative].join(', ') || 'none'}`);
 if (badPrices.length) failed = true;
 
 // Fake-download guard: every PDF link in the built site must point at a file that actually ships.

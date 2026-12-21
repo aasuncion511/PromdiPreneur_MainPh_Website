@@ -1,34 +1,30 @@
 ---
 /**
- * Academy pricing (handoff v2.4 §5.4 section 10): one clear card plus a "larger teams" card, fine print and the
- * not-included list. Every number comes from the academyFacts collection. No volume bands (guardrail 2).
- * data-price-ok: the one approved public price may show here.
+ * Academy seats (handoff v2.4 §5.4 section 10, with Allan's 21 Dec 2026 decision: no prices anywhere on the site).
+ * Shows what one seat includes and what isn't included; every quotation is sent in writing by email.
  */
 import { Icon } from 'astro-icon/components';
 export interface Props {
-  priceLabel: string;
-  seatsLabel: string;
   accessDays: number;
   accessMonths: number;
   inclusions: { text: string; status: 'available' | 'planned' }[];
   notIncluded: string[];
 }
-const { priceLabel, seatsLabel, accessDays, accessMonths, inclusions, notIncluded } = Astro.props;
+const { accessDays, accessMonths, inclusions, notIncluded } = Astro.props;
 ---
 
-<div class="grid lg:grid-cols-[1.35fr_1fr] gap-5" data-price-ok>
+<div class="grid lg:grid-cols-[1.35fr_1fr] gap-5">
   <article
     class="rounded-3xl bg-white border-2 border-[#004C25] p-7 md:p-9 shadow-[0_18px_40px_-24px_rgba(0,76,37,.45)]"
   >
     <p class="font-heading text-sm font-bold uppercase tracking-wide text-[#754000]">AI LEAP Academy · both tracks</p>
-    <p class="mt-3 flex flex-wrap items-baseline gap-x-3">
-      <span class="font-heading text-5xl md:text-6xl font-extrabold text-[#004C25] tracking-tight">{priceLabel}</span>
-      <span class="text-xl font-semibold text-[#10241C]">per employee</span>
+    <p class="mt-3 font-heading text-3xl md:text-4xl font-extrabold text-[#004C25] tracking-tight">
+      One seat per employee
     </p>
     <p class="mt-2 text-lg text-[#3E4A44]">
-      For {seatsLabel} employees · {accessMonths} months ({accessDays} days) of access · VAT inclusive
+      {accessMonths} months ({accessDays} days) of access · both tracks included
     </p>
-    <h3 class="mt-7 font-heading font-bold text-[#10241C]">Includes</h3>
+    <h3 class="mt-7 font-heading font-bold text-[#10241C]">Every seat includes</h3>
     <ul class="mt-3 grid sm:grid-cols-2 gap-x-6 gap-y-2.5 m-0 p-0 list-none">
       {
         inclusions.map((i) => (
@@ -49,22 +45,22 @@ const { priceLabel, seatsLabel, accessDays, accessMonths, inclusions, notInclude
     <a
       href="#inquire"
       data-event="cta_academy_inquiry_click"
-      data-placement="academy_pricing"
+      data-placement="academy_seats"
       class="btn-primary mt-8 w-full sm:w-auto !px-8">Ask about seats</a
     >
   </article>
 
   <div class="flex flex-col gap-5">
     <article class="rounded-3xl bg-[#004C25] text-[#BFD8CC] p-7 md:p-8">
-      <h3 class="!text-white font-heading text-2xl font-extrabold">10 or more employees?</h3>
+      <h3 class="!text-white font-heading text-2xl font-extrabold">A written quotation for your team</h3>
       <p class="mt-3 text-lg">
-        Lower per-employee rates for larger teams. Tell us your headcount and we’ll send a written quote.
+        Tell us how many employees you want to enroll. We reply within one business day with a written quotation.
       </p>
       <a
         href="#inquire"
         data-event="cta_academy_inquiry_click"
         data-placement="academy_team_quote"
-        class="btn-bright mt-6 w-full sm:w-auto !px-7">Request a team quote</a
+        class="btn-bright mt-6 w-full sm:w-auto !px-7">Request a quotation</a
       >
     </article>
     <article class="rounded-3xl bg-[#F7F7F3] border border-[#E6E6E1] p-7">
@@ -79,11 +75,11 @@ const { priceLabel, seatsLabel, accessDays, accessMonths, inclusions, notInclude
           ))
         }
       </ul>
-      <p class="mt-3 text-[15px] text-[#4A564F]">Custom labs and workshops can be quoted separately.</p>
+      <p class="mt-3 text-[15px] text-[#4A564F]">Custom labs and workshops can be scoped separately.</p>
     </article>
   </div>
 </div>
 <p class="mt-5 text-[15px] text-[#4A564F] max-w-3xl">
-  Prices in Philippine pesos, VAT inclusive. Paid by one company invoice before access starts. Can be bundled with
-  Business Process Improvement or the AI LEAP Program in one written quote.
+  Paid by one company invoice before access starts. Can be combined with Business Process Improvement or the AI LEAP
+  Program in one written proposal.
 </p>

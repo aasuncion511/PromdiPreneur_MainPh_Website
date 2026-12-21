@@ -7,7 +7,10 @@ import { getPermalink, trimSlash } from '~/utils/permalinks';
 
 const current = `/${trimSlash(new URL(Astro.url).pathname)}`;
 const isActive = (href?: string) =>
-  !!href && (trimSlash(href) === '' ? current === '/' : current.startsWith(`/${trimSlash(href)}`));
+  !!href &&
+  (trimSlash(href) === ''
+    ? current === '/'
+    : current === `/${trimSlash(href)}` || current.startsWith(`/${trimSlash(href)}/`));
 ---
 
 <header id="site-header" class="sticky top-0 z-40 bg-white border-b border-[#E3E6DF]">
