@@ -1,0 +1,38 @@
+---
+// A parol (Filipino Christmas star lantern), drawn as SVG. Decorative only.
+interface Props {
+  class?: string;
+  glow?: boolean;
+}
+const { class: cls = '', glow = false } = Astro.props;
+const id = `parol-${Math.random().toString(36).slice(2, 8)}`;
+// Five-point star centred at 50,50.
+const pts = Array.from({ length: 10 }, (_, i) => {
+  const r = i % 2 === 0 ? 34 : 14;
+  const a = (Math.PI / 5) * i - Math.PI / 2;
+  return `${(50 + r * Math.cos(a)).toFixed(2)},${(50 + r * Math.sin(a)).toFixed(2)}`;
+}).join(' ');
+---
+
+<svg viewBox="0 0 100 150" class={cls} aria-hidden="true" focusable="false">
+  <defs>
+    <radialGradient id={`${id}-g`} cx="50%" cy="34%" r="50%">
+      <stop offset="0%" stop-color="#FFE7A8" stop-opacity="0.55"></stop>
+      <stop offset="100%" stop-color="#FFE7A8" stop-opacity="0"></stop>
+    </radialGradient>
+    <linearGradient id={`${id}-s`} x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFE3A3"></stop>
+      <stop offset="100%" stop-color="#E2B66B"></stop>
+    </linearGradient>
+  </defs>
+  {glow && <circle class="parol-glow" cx="50" cy="50" r="50" fill={`url(#${id}-g)`} />}
+  <circle cx="50" cy="50" r="42" fill="none" stroke="#E2C29B" stroke-width="2.5"></circle>
+  <polygon points={pts} fill={`url(#${id}-s)`} stroke="#F4DDB3" stroke-width="1.2" stroke-linejoin="round"></polygon>
+  <circle cx="50" cy="50" r="5" fill="#18B957"></circle>
+  <path
+    d="M36 90 C34 104 38 116 33 132 M50 92 C50 108 52 122 50 146 M64 90 C66 104 62 116 67 132"
+    fill="none"
+    stroke="#E2C29B"
+    stroke-width="2"
+    stroke-linecap="round"></path>
+</svg>

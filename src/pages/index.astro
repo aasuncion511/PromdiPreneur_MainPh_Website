@@ -43,6 +43,8 @@ const PROOF_FACTS = [
   { figure: '20+', label: 'years running operations, distribution and service businesses' },
   { figure: 'ISO 9001', label: 'aligned, with readiness reviewed by a licensed Lead Auditor' },
 ];
+import Parol from '~/components/season/Parol.astro';
+import { SEASON_BUILT } from '~/data/season';
 ---
 
 <Layout metadata={metadata} services={services} schema={schema}>
@@ -74,6 +76,14 @@ const PROOF_FACTS = [
       >
       </div>
     </div>
+    {
+      SEASON_BUILT && (
+        <div class="pp-season pp-parol-hang hidden lg:block absolute top-0 right-[2.5%] xl:right-[4%] w-12 xl:w-14">
+          <span class="block mx-auto h-3 w-px bg-[#E2C29B]/60" />
+          <Parol class="block w-full -mt-1" glow />
+        </div>
+      )
+    }
     <div class={`${wrap} relative py-12 md:py-16 lg:py-32 lg:min-h-[640px] lg:flex lg:justify-end lg:items-center`}>
       <div class="lg:w-[45%] lg:max-w-[510px]">
         <p class="pp-eyebrow-dark">Business Transformation &amp; AI Solutions · ISO 9001 aligned</p>

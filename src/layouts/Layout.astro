@@ -22,6 +22,7 @@ export interface Props {
 
 const { metadata = {} } = Astro.props;
 const { textDirection } = I18N;
+import { SEASON } from '~/data/season';
 ---
 
 <!doctype html>
@@ -35,10 +36,28 @@ const { textDirection } = I18N;
     <SiteVerification />
     <Analytics />
     <slot name="head" />
+    <!-- Christmas season (src/data/season.ts): on only between start and end, checked in the browser, so it turns
+         itself off on 7 Jan with no deploy. -->
+    <script is:inline define:vars={{ seasonStart: SEASON.start, seasonEnd: SEASON.end }}>
+      (() => {
+        const on = () => {
+          const now = Date.now();
+          document.documentElement.classList.toggle(
+            'season-on',
+            now >= Date.parse(seasonStart) && now < Date.parse(seasonEnd)
+          );
+        };
+        on();
+        document.addEventListener('astro:after-swap', on);
+      })();
+    </script>
     <!-- Handoff v2.4 §7A item 5: subtle cross-fade between pages. Astro skips the animation under
          prefers-reduced-motion; the CSS below makes sure of it. -->
     <ClientRouter fallback="swap" />
     <style is:global>
+      html:not(.season-on) .pp-season {
+        display: none !important;
+      }
       @media (prefers-reduced-motion: reduce) {
         ::view-transition-group(*),
         ::view-transition-old(*),
