@@ -2,6 +2,7 @@
 import Layout from '~/layouts/Layout.astro';
 import Header from '~/components/promdi/Header.astro';
 import Footer from '~/components/promdi/Footer.astro';
+import SeasonBar from '~/components/season/SeasonBar.astro';
 import JsonLd from '~/components/m2a/JsonLd.astro';
 import TrackedLink from '~/components/promdi/TrackedLink.astro';
 import { Icon } from 'astro-icon/components';
@@ -53,6 +54,7 @@ const meta: MetaData = preview ? { ...metadata, robots: { index: false, follow: 
     class="fixed top-3 left-3 z-50 btn-primary -translate-y-[200%] focus:translate-y-0 transition-transform"
     >Skip to content</a
   >
+  <SeasonBar />
   <Header transition:animate="none" />
   <main id="main" tabindex="-1" class="outline-none">
     <slot />

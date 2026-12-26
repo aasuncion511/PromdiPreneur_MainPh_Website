@@ -220,3 +220,30 @@ summary:focus-visible {
   cursor: not-allowed;
   transform: none;
 }
+
+/* Christmas season (src/data/season.ts): the parol sways slowly and its light breathes. Still under reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .pp-parol-hang {
+    transform-origin: 50% 0;
+    animation: pp-parol-sway 7s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+  }
+  .pp-parol-hang .parol-glow {
+    animation: pp-parol-glow 3.5s ease-in-out infinite alternate;
+  }
+}
+@keyframes pp-parol-sway {
+  from {
+    transform: rotate(-2.5deg);
+  }
+  to {
+    transform: rotate(2.5deg);
+  }
+}
+@keyframes pp-parol-glow {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}

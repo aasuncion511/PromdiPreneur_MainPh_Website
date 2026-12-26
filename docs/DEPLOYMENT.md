@@ -2,6 +2,20 @@
 
 **Rule:** promdipreneur.com, its DNS, the GHL funnels (shop, payroll, kits) and the portfolio are not touched until Allan approves. This repo deploys to a _new_ Netlify site first.
 
+## Netlify credits and batching (Allan, 21 Dec 2026)
+
+The site stays on Netlify's Free plan. Every merge to `feature/website-v2` is a production deploy and uses build
+credits; on 21 Dec 2026 eight merges in one day used up the month's credits and Netlify paused production deploys.
+Deploy previews do not go live.
+
+- Batch changes: keep work on `claude/v5-framework-update`, check it on one deploy preview, and merge to
+  `feature/website-v2` once per batch (aim for one or two production deploys a week).
+- Merge on its own only what can't wait: a wrong claim, a guardrail breach, or a broken page or form.
+- If deploys are paused, the live site stays up. Merged changes publish with the next successful build, after the
+  credits reset or credits are added.
+- Revisit Cloudflare Pages (see HOSTING_OPTIONS.md) if credits run out in a normal month with batching, or if the
+  site starts weekly content updates. The four Netlify Functions and Netlify Blobs storage are the migration work.
+
 ## A. Preview (no production impact)
 
 - [ ] Netlify → Add new site → Import `aasuncion511/PromdiPreneur_MainPh_Website`, branch `feature/promdipreneur-site-v3`. Build settings come from `netlify.toml`.

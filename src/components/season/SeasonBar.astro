@@ -1,0 +1,30 @@
+---
+import Parol from './Parol.astro';
+import { SEASON_BUILT } from '~/data/season';
+import { SEMINAR_URL } from '~/data/offers';
+---
+
+{
+  SEASON_BUILT && (
+    <div class="pp-season bg-[#002B15] text-[#F4E6CF] border-b border-[#E2C29B]/25">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-2 flex items-center justify-center gap-2.5 text-[13.5px] sm:text-sm text-center">
+        <Parol class="h-6 w-4 shrink-0" />
+        <p>
+          <span class="font-heading font-semibold text-[#FFE3A3]">Maligayang Pasko at Manigong Bagong Taon!</span>
+          <span class="hidden sm:inline">
+            {' '}
+            Planning 2027?{' '}
+            <a
+              href={SEMINAR_URL}
+              data-event="cta_beyond_chatgpt_click"
+              data-placement="season_bar"
+              class="underline underline-offset-2 decoration-[#E2C29B]/60 hover:text-white hover:decoration-white"
+            >
+              Book a free Beyond ChatGPT seminar.
+            </a>
+          </span>
+        </p>
+      </div>
+    </div>
+  )
+}

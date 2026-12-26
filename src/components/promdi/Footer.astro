@@ -20,6 +20,8 @@ const LINKS = [
   { text: 'About', href: '/about' },
   { text: 'Free check-up', href: CHECKUP_URL },
 ];
+import Parol from '~/components/season/Parol.astro';
+import { SEASON_BUILT } from '~/data/season';
 ---
 
 <!-- Handoff v2.4 §4/§6: official logo on a light rounded plate (no official white version supplied yet), tagline,
@@ -91,6 +93,14 @@ const LINKS = [
   <div
     class="max-w-7xl mx-auto px-4 sm:px-6 py-4 border-t border-white/10 flex flex-wrap gap-x-6 gap-y-1 justify-between items-center text-sm"
   >
+    {
+      SEASON_BUILT && (
+        <p class="pp-season basis-full flex items-center gap-2 text-[#F4E6CF]">
+          <Parol class="h-6 w-4 shrink-0" />
+          Maligayang Pasko at Manigong Bagong Taon from PromdiPreneur.
+        </p>
+      )
+    }
     <p>© {year} {BRAND.fullName} · Operated by {BRAND.legalName}</p>
     <p class="flex flex-wrap items-center gap-x-4">
       <a
