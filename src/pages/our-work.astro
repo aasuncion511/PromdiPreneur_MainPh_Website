@@ -10,6 +10,7 @@ import minbizTeam from '~/assets/images/rebuild/allan-minbizcon-helpdesk.jpg';
 import minbizCrew from '~/assets/images/rebuild/minbizcon-team.jpg';
 import socriSite from '~/assets/images/hub/socri-site-hero-1200.webp';
 import freshSite from '~/assets/images/hub/freshstart-site-hero-1200.webp';
+import aircon from '~/assets/images/hub/cdo-aircon-site-hero-1200.webp';
 import payrollDash from '~/assets/images/hub/payroll-dashboard-demo.webp';
 import { getCases } from '~/lib/academy';
 import type { DestinationId } from '~/data/brand';
@@ -34,6 +35,7 @@ const LIVE = [
   { c: byId.socri, img: socriSite, alt: 'The live Socri Private Resort website' },
   { c: byId.freshstart, img: freshSite, alt: 'The live Fresh Start Cleaning Services website' },
 ];
+const ac = byId.cdoaircon;
 const TRACK = cases.filter((c) => c.kind === 'track');
 const wrap = 'max-w-[1120px] mx-auto px-5 sm:px-8';
 const h2 = 'text-[2rem] md:text-[2.6rem] leading-[1.12] font-bold tracking-[-0.02em] text-[#10241C]';
@@ -123,6 +125,25 @@ const imgCls = 'w-full aspect-[16/10] object-cover object-top rounded-2xl';
             )}
           </article>
         ))
+      }
+      {
+        ac && (
+          <article class="md:col-span-2 grid md:grid-cols-2 gap-6 md:gap-10 items-center border-t border-[#E6E6E1] pt-10">
+            <Image
+              src={aircon}
+              alt="The CDO Aircon Care booking site, by Fresh Start Cleaning Services"
+              widths={[480, 900]}
+              sizes="(min-width: 768px) 50vw, 100vw"
+              class="w-full aspect-[2/1] object-cover rounded-2xl ring-1 ring-[#E6E6E1]"
+              loading="lazy"
+            />
+            <div>
+              <p class="pp-eyebrow">{ac.label}</p>
+              <h2 class="mt-2 text-2xl md:text-3xl font-extrabold">{ac.title}</h2>
+              <p class="mt-3 text-lg">{ac.summary}</p>
+            </div>
+          </article>
+        )
       }
       {
         SHOW_PAYROLL && (
