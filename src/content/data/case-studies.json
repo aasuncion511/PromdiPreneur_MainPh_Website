@@ -48,11 +48,13 @@
   {
     "id": "cdoaircon",
     "order": 4,
-    "label": "Our own company, launching soon",
+    "label": "Our own company, live",
     "title": "CDO Aircon Care",
-    "summary": "A new booking site for Fresh Start's aircon cleaning and repair in Cagayan de Oro. Customers pick their aircon type or send a photo, get a quotation on their phone, choose a schedule, and pay after the service. Requests and quotations run on Google Sheets and Apps Script, with an admin screen for the team.",
+    "summary": "Fresh Start's new booking site for aircon cleaning and repair in Cagayan de Oro. Customers pick their aircon type or send a photo, get a quotation on their phone, choose a schedule, and pay after the service. Requests and quotations run on Google Sheets and Apps Script, with an admin screen for the team.",
     "steps": [],
-    "kind": "own"
+    "kind": "own",
+    "link": "cdoAircon",
+    "linkText": "cdo-aircon-care.pages.dev"
   },
   {
     "id": "5linx",
