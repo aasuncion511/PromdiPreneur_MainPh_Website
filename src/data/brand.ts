@@ -105,7 +105,8 @@ export type DestinationId =
   | 'discoveryBooking'
   | 'discovery'
   | 'socri'
-  | 'freshStartSite';
+  | 'freshStartSite'
+  | 'cdoAircon';
 
 export interface Destination {
   url: string | null;
@@ -258,8 +259,18 @@ export const DESTINATIONS: Record<DestinationId, Destination> = {
     status: 'verified',
     verifiedAt: '2026-12-06',
   },
+  cdoAircon: {
+    // Allan, 2026-12-31: Fresh Start's live aircon cleaning and repair booking site, linked from the Our Work card.
+    goId: 'dst_cdo_aircon',
+    url: 'https://cdo-aircon-care.pages.dev/',
+    label: 'CDO Aircon Care website',
+    event: 'outbound_cdo_aircon_click',
+    kind: 'site',
+    forwardUtm: false,
+    status: 'verified',
+    verifiedAt: '2026-12-31',
+  },
 };
-
 /** Launch switches. Everything that depends on an unapproved asset or credential stays off until flipped. */
 export const FEATURES = {
   /**
